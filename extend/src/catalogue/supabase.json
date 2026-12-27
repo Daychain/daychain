@@ -1,0 +1,48 @@
+{
+  "name": "supabase",
+  "title": "Supabase",
+  "use": "Agents read the tables, functions and advice of one Supabase project.",
+  "reads": "The form of the database, functions, advice and documentation of one project.",
+  "changes": "As set up here, nothing.",
+  "words": ["database", "postgres", "sql", "backend", "functions"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.supabase.com/mcp?project_ref={project}&read_only=true&features=database,docs,functions,development,debugging"},
+  "asks": [{"name": "project", "label": "The id of the project", "example": "abcdefghijklmnopqrst"}],
+  "signIn": {
+    "kind": "sign_in",
+    "ways": ["browser", "paste"],
+    "scopes": ["organizations:read", "projects:read", "database:read", "edge_functions:read"],
+    "clients": ["registered"]
+  },
+  "tools": {
+    "list_tables": {"does": "Lists tables", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_extensions": {"does": "Lists extensions of the database", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_migrations": {"does": "Lists changes of the database", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_advisors": {"does": "Reads advice on safety and speed", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "generate_typescript_types": {"does": "Makes types from the tables", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_edge_functions": {"does": "Lists functions", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_edge_function": {"does": "Reads a function", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "search_docs": {"does": "Searches the documentation", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_project_url": {"does": "Reads the address of the project", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "execute_sql": {"does": "Runs SQL in the database", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "query_logs": {"does": "Reads logs", "effect": "read", "heavy": false, "about": "data_policy", "on": false},
+    "get_publishable_keys": {"does": "Reads the public keys", "effect": "read", "heavy": false, "about": "data_policy", "on": false},
+    "apply_migration": {"does": "Changes the form of the database", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "deploy_edge_function": {"does": "Puts a function live", "effect": "change", "heavy": true, "about": "release", "on": false},
+    "merge_branch": {"does": "Takes a branch over into the live database", "effect": "change", "heavy": true, "about": "release", "on": false},
+    "reset_branch": {"does": "Throws away what is in a branch", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "delete_branch": {"does": "Deletes a branch", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "create_branch": {"does": "Makes a branch, which costs money", "effect": "change", "heavy": true, "about": "spend_limit", "on": false}
+  },
+  "strangers": true,
+  "licence": "Apache-2.0",
+  "mind": [
+    "Use a project for trying things, never the live one. Supabase says the same.",
+    "\"read_only\" in the address means that Supabase itself refuses changes.",
+    "Running SQL is off: it reads whatever is in the tables, also data of customers."
+  ],
+  "sources": [
+    "https://supabase.com/docs/guides/ai-tools/mcp"
+  ],
+  "tried": null
+}

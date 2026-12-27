@@ -1,0 +1,15 @@
+#!/bin/sh
+# Runs the command from its sources. Needs Bun (https://bun.sh).
+# Bun would read .env, bunfig.toml and tsconfig.json from the folder it is started
+# in, and the last two can run code from there. That folder may be a stranger's
+# project, so each of them is named here or switched off.
+set -e
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in /*) self=$link ;; *) self=$(dirname "$self")/$link ;; esac
+done
+root=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
+# Other programs that are to start this command start this file, and not Bun.
+export DAYCHAIN_COMMAND="${DAYCHAIN_COMMAND:-$root/bin/daychain}"
+exec bun --no-env-file --config="$root/bunfig.toml" --tsconfig-override="$root/tsconfig.json" "$root/src/main.ts" "$@"

@@ -1,0 +1,9 @@
+image: node:26.15.0-trixie-slim
+workdir: /work
+services:
+  - name: web
+    command: ["node", "server.js"]
+    port: 3000
+    ready: /ready
+    readySeconds: 30
+limits: { memoryMb: 128, cpus: 1, pids: 64, minutes: 10 }

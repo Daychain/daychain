@@ -1,0 +1,27 @@
+{
+  "name": "context7",
+  "title": "Context7",
+  "use": "Agents read the current documentation of a library instead of guessing from memory.",
+  "reads": "Public documentation of open-source libraries.",
+  "changes": "Nothing.",
+  "words": ["documentation", "docs", "library", "framework", "api", "examples"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.context7.com/mcp"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "resolve-library-id": {"does": "Finds a library", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "query-docs": {"does": "Reads the documentation of a library", "effect": "read", "heavy": false, "about": "engineering", "on": true}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "It answers from public pages. The words of the question go there.",
+    "Without a key it allows few calls. With a key of your account it allows more: put it in the vault and name it under key.",
+    "Anybody can add a library to it, so its text is not always from the makers."
+  ],
+  "sources": [
+    "https://github.com/upstash/context7"
+  ],
+  "tried": {"at": "2026-12-27", "version": "Context7 4.9.20", "what": "called"}
+}

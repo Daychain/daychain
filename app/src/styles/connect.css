@@ -1,0 +1,297 @@
+/* Connections, the vault and the automations. It comes with their pages. */
+
+.connect {
+  container: connect / inline-size;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* The focus begins at the first words of a sheet, so that Tab goes on from there. Nothing can be done with the words. */
+:is(.connect, .connect-one, .connect-how):focus-visible {
+  outline: none;
+}
+
+/* Each line stands for a service or a key, so it has more room than a line of a list. */
+.connect .page .row-full {
+  min-height: calc(var(--row) * 1.5);
+}
+
+/* The button at the end of a line ends where the fields and the text above it end. */
+:is(.connect, .connect-one, .connect-form) .row-act {
+  padding-right: var(--s-5);
+}
+
+/* A mark and an icon take the same room, so that the names stand below each other. */
+.connect .row-lead {
+  width: 1rem;
+}
+
+.connect-next {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  white-space: nowrap;
+}
+
+/* ── Finding, and words between the parts ─────────────────────────────────── */
+
+.connect-field {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  margin-bottom: var(--s-6);
+}
+
+.connect-field > .field-line {
+  width: 100%;
+}
+
+.connect-list-of > .field-line {
+  margin-bottom: var(--s-6);
+}
+
+.connect-find {
+  margin-top: var(--s-10);
+}
+
+.connect-find .fold {
+  margin-top: var(--s-7);
+}
+
+.connect-more {
+  margin-top: var(--s-5);
+}
+
+.connect-says {
+  max-width: 40rem;
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.connect .section > .connect-says {
+  margin: var(--s-4) 0;
+}
+
+.connect-list {
+  display: grid;
+  gap: var(--s-3);
+  overflow-wrap: anywhere;
+}
+
+.connect-listing {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* What is set stands in buttons below each other. Under a finger they are high, and may not touch. */
+.connect-listing .row-line {
+  padding: var(--s-1) 0;
+}
+
+/* ── One thing, in the sheet at the right ─────────────────────────────────── */
+
+.connect-one {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+}
+
+.connect-one > p,
+.connect-one .section > p {
+  overflow-wrap: anywhere;
+}
+
+.connect-one .section > .connect-says {
+  margin-top: var(--s-5);
+}
+
+.connect-one .section {
+  margin-top: var(--s-4);
+}
+
+.connect-one .facts .when {
+  white-space: normal;
+}
+
+.connect-how {
+  display: flex;
+  gap: var(--s-4);
+}
+
+.connect-how > :first-child {
+  flex: none;
+  margin-top: var(--s-1);
+}
+
+.connect-how b,
+.connect-step b,
+.connect-sum b {
+  font-weight: 500;
+}
+
+/* The one thing that somebody has to do before it goes on. */
+.connect-step {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-7);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+  overflow-wrap: anywhere;
+}
+
+.connect-step a.button {
+  text-decoration: none;
+}
+
+.connect-key {
+  display: flex;
+  gap: var(--s-4);
+}
+
+.connect-key > :first-child {
+  flex: none;
+  margin-top: var(--s-1);
+}
+
+.connect-code {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.connect-code strong {
+  font-family: var(--font-mono);
+  font-size: var(--t-title);
+  font-weight: 500;
+  line-height: var(--l-title);
+  user-select: all;
+}
+
+/* What is set for one thing, as a button that opens the choice. */
+.connect-rule > span {
+  max-width: 14rem;
+}
+
+.connect-part {
+  margin: var(--s-7) 0 var(--s-3);
+  font-size: var(--t-body);
+  font-weight: 500;
+}
+
+/* ── Forms ─────────────────────────────────────────────────────────────────── */
+
+.connect-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+}
+
+.connect-when {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.connect-when > .choices {
+  width: 100%;
+}
+
+.connect-when > * {
+  max-width: 100%;
+}
+
+/* The five ways to say how often fit beside each other in a window. */
+.connect-when .segment {
+  padding: 0 var(--s-4);
+}
+
+.connect-when .every-beside {
+  align-items: end;
+}
+
+.connect-about .field-name {
+  display: block;
+  margin-bottom: var(--s-4);
+}
+
+.connect-sum {
+  color: var(--text-subtle);
+}
+
+.connect-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-6);
+  margin: var(--s-6) 0;
+  padding: var(--s-6) var(--s-7);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.connect-command code {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* With large letters on a small screen what is at the end of a line goes below its words, before they have no room any more. */
+:is(.connect, .connect-one, .connect-form) .row-line:has(> .row-act) {
+  flex-wrap: wrap;
+}
+
+:is(.connect, .connect-one, .connect-form) .row-line:has(> .row-act) > .row-full {
+  flex-basis: 10rem;
+}
+
+:is(.connect, .connect-one, .connect-form) .row-act {
+  margin-left: auto;
+}
+
+.connect-one .facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-6);
+}
+
+.connect-one .facts dt {
+  flex: 0 0 8.5rem;
+}
+
+.connect-one .facts dd {
+  flex: 1 1 9rem;
+}
+
+.connect-say {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.connect-say > .field-line {
+  flex: 1;
+  min-width: 0;
+}
+
+/* On a phone the project stands below the words, which then have the whole width. */
+@container connect (max-width: 30rem) {
+  .connect-next {
+    display: none;
+  }
+
+  .connect .page-head {
+    flex-wrap: wrap;
+  }
+
+  .connect .page-words {
+    flex-basis: 100%;
+  }
+
+  .connect .page-head > .page-act {
+    margin-left: 0;
+  }
+}

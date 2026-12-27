@@ -1,0 +1,76 @@
+[package]
+name = "daychain-shell"
+version = "0.0.0"
+description = "Daychain desktop shell: a window around the local Daychain service"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+# The app itself is the library, so that tests/native.rs can run its windows on the main thread.
+[lib]
+name = "daychain_shell"
+
+[[bin]]
+name = "daychain-shell"
+path = "src/main.rs"
+
+[[test]]
+name = "native"
+harness = false
+
+[build-dependencies]
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+base64 = "0.23"
+# How factories on other computers are reached.
+daychain-connect = { path = "../connect" }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tauri = { version = "=2.13.1", default-features = false, features = ["wry", "compression", "dynamic-acl"] }
+tokio = { version = "1", features = ["rt", "time"] }
+url = "2"
+
+# What Tauri itself is built on, at its versions. They are here for the parts of macOS that Tauri does not reach.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+core-foundation = "0.10"
+muda = { version = "0.22", default-features = false }
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std", "block2", "objc2-core-foundation",
+    "NSAlert", "NSApplication", "NSBitmapImageRep", "NSButton", "NSButtonCell", "NSCell", "NSClipView", "NSColor", "NSControl", "NSDockTile", "NSEvent", "NSFont",
+    "NSGraphics", "NSImage", "NSImageRep", "NSLayoutAnchor", "NSLayoutConstraint", "NSMenu", "NSMenuItem", "NSOpenPanel", "NSPanel",
+    "NSResponder", "NSRunningApplication", "NSSavePanel", "NSScreen", "NSScrollView", "NSSecureTextField", "NSStackView", "NSStatusBar", "NSStatusBarButton",
+    "NSStatusItem", "NSText", "NSTextField", "NSUserInterfaceLayout", "NSView", "NSWindow", "NSWorkspace",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std", "block2", "NSAppleEventDescriptor", "NSAppleEventManager", "NSArray", "NSBundle", "NSData", "NSDictionary", "NSAppleEventDescriptor", "NSAppleEventManager", "NSError", "NSNotification",
+    "NSOperation", "NSProcessInfo", "NSRunLoop", "NSSet", "NSString", "NSThread", "NSURL", "NSUserDefaults",
+] }
+objc2-web-kit = { version = "0.3", default-features = false, features = [
+    "std", "block2", "WKFindConfiguration", "WKFindResult", "WKNavigation", "WKUserContentController", "WKUserScript", "WKWebView", "WKWebViewConfiguration",
+] }
+
+[dev-dependencies]
+tauri = { version = "=2.13.1", default-features = false, features = ["test"] }
+tempfile = "3"
+
+[features]
+# On by default so a plain `cargo build` serves the bundled pages, like the packaged app.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+# For tests: the answer of macOS to "is it you?" is played (src/mac/person.rs). No build for people can have it: src/lib.rs.
+played-person = []
+
+[profile.dev]
+debug = "line-tables-only"
+
+# 11 MB instead of 19, and less of it is read from the disk at each start.
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

@@ -1,0 +1,22 @@
+{
+  "name": "daychain",
+  "owner": {
+    "name": "The Daychain authors"
+  },
+  "description": "Daychain, a software factory that builds with its own agents",
+  "plugins": [
+    {
+      "name": "daychain",
+      "source": "./integrations/package",
+      "description": "Work with your Daychain software factory: give it goals, see how it is doing, answer what it asks and look at what it made.",
+      "category": "development",
+      "license": "Apache-2.0",
+      "keywords": [
+        "agents",
+        "software factory",
+        "mcp",
+        "coding"
+      ]
+    }
+  ]
+}

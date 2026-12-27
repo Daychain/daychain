@@ -1,0 +1,1177 @@
+/* Reset, type and the small shared pieces: buttons, fields, marks, faces, chips, menus, sheets, rows. What is made of several of them has a file of its own, which its component brings along. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font: 400 var(--t-body)/var(--l-body) var(--font-sans);
+  font-feature-settings: "cv11", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dt,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--panel);
+}
+
+/* Focus shows for the keyboard only. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+code,
+kbd {
+  font-family: var(--font-mono);
+}
+
+.mono {
+  font: 400 var(--t-small)/var(--l-small) var(--font-mono);
+}
+
+.truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Quiet scrollbars that take no room from the columns. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--selected) transparent;
+}
+
+.icon {
+  flex: none;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--control);
+  height: var(--control);
+  border-radius: var(--r-control);
+  color: var(--text-meta);
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.icon-button:hover,
+.icon-button[data-open] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.icon-button:active {
+  background: var(--selected);
+}
+
+.icon-button[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.icon-button:is(:disabled, [aria-disabled="true"]) {
+  background: none;
+  color: var(--text-quiet);
+  cursor: default;
+}
+
+.on-canvas .icon-button:hover,
+.on-canvas .icon-button[data-open] {
+  background: var(--canvas-hover);
+}
+
+.on-canvas .icon-button:active {
+  background: var(--canvas-selected);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  flex: none;
+  max-width: 100%;
+  min-height: var(--control);
+  padding: var(--s-2) var(--s-5);
+  border-radius: var(--r-control);
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 500;
+  text-align: center;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.button:hover {
+  background: var(--selected);
+}
+
+.button[aria-pressed="true"] {
+  background: var(--selected);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+/* The one main button of a page that asks nothing. */
+.button-primary {
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+.button-primary:hover {
+  background: var(--solid-hover);
+}
+
+/* The button that sends the answer of a person. Nothing else has the accent. */
+.button-answer {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button-answer:hover {
+  background: var(--accent-hover);
+}
+
+.button-answer:active {
+  background: var(--accent-pressed);
+}
+
+.button-ghost {
+  background: none;
+  color: var(--text-subtle);
+}
+
+.button-ghost:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.button:is(:disabled, [aria-disabled="true"]) {
+  background: var(--hover);
+  color: var(--text-quiet);
+  cursor: default;
+}
+
+.button-ghost:is(:disabled, [aria-disabled="true"]) {
+  background: none;
+}
+
+.text-button {
+  color: var(--text);
+  font-weight: 500;
+  border-radius: var(--r-small);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.1875rem;
+}
+
+.text-button:hover {
+  text-decoration-color: currentColor;
+}
+
+.text-button:is(:disabled, [aria-disabled="true"]) {
+  color: var(--text-quiet);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* ── Fields ────────────────────────────────────────────────────────────────── */
+
+.field {
+  width: 100%;
+  height: var(--field);
+  padding: 0 var(--s-5);
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--text);
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.field::placeholder,
+textarea::placeholder {
+  color: var(--text-quiet);
+  opacity: 1;
+}
+
+.field:hover {
+  box-shadow: inset 0 0 0 1px var(--text-meta);
+}
+
+.field:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+.field:disabled {
+  color: var(--text-quiet);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+textarea.field {
+  height: auto;
+  padding: var(--s-4) var(--s-5);
+  resize: none;
+}
+
+.kbd {
+  flex: none;
+  color: var(--text-meta);
+  font: 500 var(--t-tiny)/var(--l-small) var(--font-sans);
+  white-space: nowrap;
+}
+
+/* On a button the key shows for who asked for it. */
+:root:not([data-hints]) .button .kbd {
+  display: none;
+}
+
+.button .kbd,
+.tip .kbd {
+  color: inherit;
+}
+
+/* ── Buttons beside each other, and the word that shows beside one ─────────── */
+
+/* The button itself is the box: what shows its hint takes no room. */
+.tip-host {
+  display: contents;
+}
+
+.popover.tip {
+  max-width: 18rem;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-chip);
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  overflow-wrap: anywhere;
+}
+
+.tip .kbd {
+  margin-left: var(--s-3);
+}
+
+.popover[data-quiet] {
+  pointer-events: none;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+
+.buttons-aside {
+  display: inline-flex;
+  gap: var(--s-4);
+  margin-left: auto;
+}
+
+.buttons-apart {
+  justify-content: space-between;
+}
+
+/* ── One of a few short words ──────────────────────────────────────────────── */
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 2px;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.segment {
+  min-height: max(1.5rem, var(--control) - 4 * 1px);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-chip);
+  color: var(--text-subtle);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  white-space: nowrap;
+}
+
+.segment:hover {
+  color: var(--text);
+}
+
+.segment[aria-checked="true"] {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.segment-count {
+  margin-left: var(--s-1);
+  color: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Marks ─────────────────────────────────────────────────────────────────── */
+
+.mark {
+  flex: none;
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--state-quiet);
+}
+
+.mark-in_progress,
+.mark-in_review,
+.mark-watching,
+.mark-unproven,
+.mark-read {
+  color: var(--text-subtle);
+}
+
+.mark-waiting {
+  color: var(--state-waiting);
+}
+
+.mark-stuck {
+  color: var(--state-stuck);
+}
+
+.mark-done {
+  color: var(--state-done);
+}
+
+.mark-away {
+  color: var(--state-away);
+}
+
+.mark-wrong {
+  color: var(--state-wrong);
+}
+
+.mark-working rect {
+  fill: var(--state-quiet);
+  animation: working 1.2s steps(1, end) infinite;
+}
+
+.mark-working rect:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.mark-working rect:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes working {
+  0%,
+  33% {
+    fill: var(--state-working);
+  }
+  34%,
+  100% {
+    fill: var(--state-quiet);
+  }
+}
+
+:root[data-motion="less"] .mark-working rect {
+  animation: none;
+  fill: var(--text-meta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-working rect {
+    animation: none;
+    fill: var(--text-meta);
+  }
+}
+
+:root[data-motion="less"] * {
+  animation-duration: 0s !important;
+}
+
+.state-word {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text-subtle);
+}
+
+.tag {
+  flex: none;
+  align-self: center;
+  padding: var(--s-1) var(--s-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  color: var(--text-subtle);
+  font: 500 var(--t-tiny)/var(--l-small) var(--font-sans);
+  white-space: nowrap;
+}
+
+.tag-later {
+  border-style: dashed;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--solid);
+  color: var(--on-solid);
+  font: 600 var(--t-tiny)/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.when {
+  color: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Faces ─────────────────────────────────────────────────────────────────── */
+
+.face {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  user-select: none;
+}
+
+.face > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.face-s {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.face-l {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.face-x {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.face-skin {
+  fill: var(--face-skin);
+}
+
+.face-eyes {
+  fill: var(--face-ink);
+}
+
+.face-shut {
+  fill: none;
+  stroke: var(--face-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* An agent of somebody else has only an edge, and it is not closed. */
+.face-guest .face-skin {
+  fill: none;
+  stroke: var(--face-edge);
+  stroke-width: 2.4;
+  stroke-dasharray: 5 3.6;
+}
+
+.face-guest .face-eyes {
+  fill: var(--text);
+}
+
+.face-guest .face-shut {
+  stroke: var(--text);
+}
+
+.face-person,
+.face-factory {
+  border-radius: var(--r-pill);
+  background: var(--selected);
+  color: var(--text);
+  font: 600 var(--t-small)/1 var(--font-sans);
+}
+
+.face-factory {
+  border-radius: var(--r-control);
+  background: var(--tile-ground);
+  color: var(--tile-ink);
+}
+
+.face-factory.face-s {
+  border-radius: var(--r-small);
+}
+
+:is(.face-person, .face-factory).face-s {
+  font-size: var(--t-nano);
+}
+
+:is(.face-person, .face-factory).face-l {
+  font-size: var(--t-read);
+}
+
+:is(.face-person, .face-factory).face-x {
+  font-size: var(--t-title);
+}
+
+.faces {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.faces > .face + .face {
+  margin-left: calc(-1 * var(--s-2));
+}
+
+.faces-more {
+  margin-left: var(--s-2);
+  color: var(--text-meta);
+  font-size: var(--t-tiny);
+}
+
+/* ── Tiles ─────────────────────────────────────────────────────────────────── */
+
+.tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: var(--tile-ground);
+  color: var(--tile-ink);
+  font-weight: 500;
+  user-select: none;
+}
+
+.tile-16 {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--r-chip);
+  font-size: var(--t-nano);
+  line-height: var(--l-small);
+}
+
+.tile-20 {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--r-chip);
+  font-size: var(--t-tiny);
+  line-height: var(--l-body);
+}
+
+.tile-28 {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--r-control);
+  font-size: var(--t-body);
+  line-height: 1.75rem;
+}
+
+.tile-64 {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.125rem;
+}
+
+.tile-quiet {
+  background: var(--subtle);
+  color: var(--text-quiet);
+}
+
+/* ── Brand ─────────────────────────────────────────────────────────────────── */
+
+.brand-mark {
+  display: block;
+  flex: none;
+  color: var(--text);
+}
+
+.brand-star {
+  fill: var(--brand-star);
+}
+
+.tile-brand {
+  background: var(--subtle);
+}
+
+/* ── Chips ─────────────────────────────────────────────────────────────────── */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+  height: 1.5rem;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-chip);
+  background: var(--subtle);
+  color: var(--text-subtle);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  white-space: nowrap;
+}
+
+.chip > .truncate {
+  min-width: 0;
+}
+
+.task-chip {
+  flex: none;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-chip);
+  background: var(--subtle);
+  color: var(--text-meta);
+  font: 400 var(--t-small)/var(--l-small) var(--font-mono);
+  white-space: nowrap;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.task-chip:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.task-chip:active {
+  background: var(--selected);
+}
+
+.age {
+  flex: none;
+  min-width: 1.75rem;
+  color: var(--text-quiet);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Popover and menu ──────────────────────────────────────────────────────── */
+
+.popover {
+  position: fixed;
+  z-index: 60;
+  border-radius: var(--r-card);
+  background: var(--popover);
+  box-shadow: var(--shadow-popover);
+  animation: pop var(--fast) var(--ease);
+}
+
+.popover-veil {
+  display: none;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.125rem);
+  }
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 14rem;
+  max-width: 22rem;
+  max-height: min(36rem, calc(100dvh - var(--field)));
+  padding: var(--s-3);
+  overflow-y: auto;
+}
+
+/* A long menu scrolls. Its rows never get smaller to fit. */
+.menu > * {
+  flex: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  min-height: var(--row-found);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-chip);
+  color: var(--text);
+}
+
+.menu-item:hover,
+.menu-item:focus-visible,
+.menu-item[aria-selected="true"] {
+  outline: none;
+  background: var(--hover);
+}
+
+/* The keyboard has more than a shade. */
+.menu-item:focus-visible,
+.menu-item[aria-selected="true"] {
+  box-shadow: inset 0 0 0 2px var(--border-strong);
+}
+
+.menu-item > .icon {
+  color: var(--text-meta);
+}
+
+.menu-item:active {
+  background: var(--selected);
+}
+
+.menu-item > .menu-label:empty {
+  display: none;
+}
+
+.menu-item:disabled {
+  background: none;
+  color: var(--text-quiet);
+}
+
+.menu-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-two {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Two lines need room above and below, or one entry runs into the next. */
+.menu-item:has(> .menu-two) {
+  padding-block: var(--s-3);
+}
+
+.menu-says {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.menu-heading {
+  padding: var(--s-4) var(--s-4) var(--s-2);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.menu-hint {
+  flex: none;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.menu-divided {
+  position: relative;
+  margin-top: var(--s-4);
+}
+
+.menu-divided::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--s-2)) var(--s-2) auto;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.menu-note {
+  max-width: 15rem;
+  padding: var(--s-3) var(--s-4);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+/* ── Sheets ────────────────────────────────────────────────────────────────── */
+
+.sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  animation: fade var(--slow) var(--ease);
+}
+
+/* The window can still be moved by its top, but the sheet itself goes over that. */
+.sheet-layer > .window-edge {
+  z-index: auto;
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--ring);
+}
+
+/* It has the focus itself while nothing in it was chosen yet. */
+.sheet:focus-visible {
+  outline: none;
+}
+
+.sheet-left .sheet {
+  width: min(18.75rem, 86vw);
+  background: var(--canvas);
+  animation: from-left var(--slow) var(--ease);
+}
+
+.sheet-right {
+  justify-content: flex-end;
+  padding: var(--gap);
+}
+
+.sheet-right .sheet {
+  width: min(32.5rem, calc(100vw - 2 * var(--gap)));
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  animation: from-right var(--slow) var(--ease);
+}
+
+.sheet-center {
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-7);
+}
+
+.sheet-center .sheet {
+  width: min(27.5rem, 100%);
+  max-height: 100%;
+  border-radius: var(--r-panel);
+  overflow: hidden auto;
+  animation: pop var(--slow) var(--ease);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes from-left {
+  from {
+    transform: translateX(-1rem);
+    opacity: 0;
+  }
+}
+
+@keyframes from-right {
+  from {
+    transform: translateX(1rem);
+    opacity: 0;
+  }
+}
+
+/* ── Rows and groups ───────────────────────────────────────────────────────── */
+
+/* With large text on a small screen the numbers at the end go below the name, and never over it. */
+.group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: var(--field);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.group-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: inherit;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-control);
+}
+
+.group-toggle:hover .group-chevron {
+  color: var(--text);
+}
+
+.group-chevron {
+  color: var(--text-meta);
+}
+
+.group-label {
+  font-weight: 500;
+}
+
+.group-count {
+  color: var(--text-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  height: var(--row);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-control);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.row:hover {
+  background: var(--hover);
+}
+
+.row:active,
+.row[aria-current] {
+  background: var(--selected);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s-4);
+}
+
+.skeleton-bar {
+  height: 0.5rem;
+  border-radius: var(--r-small);
+  background: var(--hover);
+}
+
+.error-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+  padding: var(--s-4);
+  color: var(--text-subtle);
+}
+
+/* The whole window could not be shown: the line stands alone, clear of the window's edge and its buttons. */
+.error-whole {
+  padding: 3.5rem var(--s-9);
+}
+
+.empty-line {
+  padding: var(--s-4);
+  color: var(--text-meta);
+}
+
+.group + .group {
+  margin-top: var(--s-4);
+}
+
+.group-header {
+  margin-bottom: var(--s-1);
+}
+
+.row-show-more {
+  color: var(--text-meta);
+}
+
+/* ── The keyboard and the system's own colours ─────────────────────────────── */
+
+/* Where the system chooses the colours, what is marked by a ground alone gets a line. */
+@media (forced-colors: active) {
+  .row[aria-current],
+  .rail-row[aria-current],
+  .tab[data-active],
+  .segment[aria-checked="true"],
+  .found[aria-selected="true"],
+  .menu-item:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .column,
+  .popover,
+  .sheet {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* A selection is more than a shade where the contrast has to be strong. */
+:root[data-contrast="more"] :is(.row[aria-current], .rail-row[aria-current], .tab[data-active], .segment[aria-checked="true"], .found[aria-selected="true"]) {
+  outline: 1px solid var(--text);
+  outline-offset: -1px;
+}
+
+:root[data-contrast="more"] :is(.column, .popover, .sheet, .card, .proposal) {
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+:root[data-contrast="more"] :is(.count, .tip) {
+  outline: 1px solid var(--border-strong);
+  outline-offset: -1px;
+}
+
+:root[data-contrast="more"] .button:not(.button-ghost, .button-primary) {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+/* ── Phone: small marks inside text keep their size and get a larger area to press ── */
+
+:root[data-view="phone"] {
+  /* Smaller letters make the page of an iPhone jump closer when a field is touched. */
+  .field {
+    font-size: max(1rem, 1em);
+  }
+
+  /* The one that decides is as wide as the page, for either thumb. */
+  .buttons :is(.button-primary, .button-answer) {
+    flex: 1 1 100%;
+  }
+
+  .buttons-aside {
+    margin-left: 0;
+  }
+
+  .segment {
+    min-width: var(--touch);
+  }
+
+  /* There is no keyboard to press them on. */
+  .kbd,
+  .menu-hint {
+    display: none;
+  }
+
+  .menu-item {
+    min-height: var(--touch);
+  }
+
+  /* A menu comes from below, where the thumb is. */
+  .popover:has(> .menu[role="menu"]) {
+    top: auto !important;
+    right: var(--s-4);
+    bottom: max(var(--s-4), env(safe-area-inset-bottom));
+    left: var(--s-4) !important;
+  }
+
+  .popover-veil:has(+ .popover > .menu[role="menu"]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    background: var(--backdrop);
+  }
+
+  .menu[role="menu"] {
+    max-width: none;
+    max-height: 72vh;
+  }
+
+  .group-header {
+    min-height: var(--touch);
+  }
+
+  .task-chip,
+  .text-button {
+    position: relative;
+  }
+
+  .task-chip::after,
+  .text-button::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--s-6)) calc(-1 * var(--s-2));
+  }
+}

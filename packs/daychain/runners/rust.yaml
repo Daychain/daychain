@@ -1,0 +1,11 @@
+description: Rust with cargo.
+instanceShape: { vcpus: 1, memoryGb: 2 }
+platform:
+  os: linux
+  linux: { dockerImage: "rust:1.100.1-bookworm" }
+setupCommands: [cargo fetch]
+x-daychain:
+  checks: { build: [cargo, build], test: [cargo, test] }
+  gate: test
+  env: { CARGO_HOME: /home/computer/.cargo }
+  limits: { pids: 512 }

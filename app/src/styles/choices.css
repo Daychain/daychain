@@ -1,0 +1,210 @@
+/* Answers to choose from, a switch, and one line to write in. It comes with Choices.tsx and Field.tsx, so it is only there once a screen has one. */
+
+.choices {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.choice {
+  border-radius: var(--r-control);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--ring);
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.choice:not([data-chosen]):has(> button:not(:disabled)):hover {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.choice[data-chosen] {
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+.choice > button {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-6);
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--s-5) var(--s-6);
+  border-radius: inherit;
+}
+
+.choice-key,
+.choice-dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 1px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-small);
+  color: var(--text-meta);
+  font: 500 var(--t-tiny)/1 var(--font-sans);
+}
+
+.choice-dot {
+  border-radius: var(--r-pill);
+}
+
+.choice[data-chosen] .choice-key {
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+.choice[data-chosen] .choice-dot {
+  border: 0.3125rem solid var(--solid);
+}
+
+.choice-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.choice-title,
+.choice-says {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.choice-title {
+  font-weight: 500;
+}
+
+.choice-says {
+  color: var(--text-meta);
+}
+
+.choice-inside {
+  padding: 0 var(--s-6) var(--s-6) calc(1.125rem + 2 * var(--s-6));
+}
+
+/* Large text or a small pane: the word at the end goes below. */
+@container (max-width: 20rem) {
+  .choice > button {
+    flex-wrap: wrap;
+  }
+
+  .choice-words {
+    flex-basis: calc(100% - 1.125rem - var(--s-6));
+  }
+
+  .choice .tag {
+    margin-left: calc(1.125rem + var(--s-6));
+  }
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 2.125rem;
+  height: 1.25rem;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  transition: background-color var(--fast) var(--ease);
+}
+
+/* It is drawn small, and there is more to press than to see. */
+.switch::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--s-4));
+}
+
+.switch > span {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+  transition: transform var(--fast) var(--ease);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--solid);
+  box-shadow: none;
+}
+
+.switch[aria-checked="true"] > span {
+  background: var(--on-solid);
+  transform: translateX(0.875rem);
+}
+
+.switch:disabled {
+  background: var(--hover);
+  box-shadow: none;
+}
+
+/* ── One line to write in ──────────────────────────────────────────────────── */
+
+.field-line {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.field-name {
+  font-weight: 500;
+}
+
+.field-box {
+  position: relative;
+  display: grid;
+}
+
+.field-box > .icon {
+  position: absolute;
+  inset: 0 auto 0 var(--s-5);
+  margin: auto 0;
+  color: var(--text-meta);
+  pointer-events: none;
+}
+
+.field-has-icon > .field {
+  padding-left: calc(1rem + var(--s-5) + var(--s-4));
+}
+
+.field[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--state-wrong);
+}
+
+.field-says,
+.field-wrong {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.field-wrong {
+  color: var(--text);
+}
+
+/* ── More than a shade, and the phone ──────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  :is(.choice[data-chosen], .switch[aria-checked="true"]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+:root[data-view="phone"] {
+  .switch {
+    width: 3rem;
+    height: 1.75rem;
+  }
+
+  .switch > span {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .switch[aria-checked="true"] > span {
+    transform: translateX(1.25rem);
+  }
+}

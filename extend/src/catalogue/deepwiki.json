@@ -1,0 +1,27 @@
+{
+  "name": "deepwiki",
+  "title": "DeepWiki",
+  "use": "Agents ask questions about a public repository on GitHub and read a description of how it is built.",
+  "reads": "Descriptions of public repositories, written by a model.",
+  "changes": "Nothing.",
+  "words": ["documentation", "docs", "repository", "github", "open source", "architecture"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.deepwiki.com/mcp"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "read_wiki_structure": {"does": "Lists the topics about a repository", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "read_wiki_contents": {"does": "Reads the description of a repository", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "ask_wiki_question": {"does": "Asks a question about a repository", "effect": "read", "heavy": false, "about": "engineering", "on": true}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "The texts are written by a model and can be wrong. The code itself counts.",
+    "The questions go to the company that runs it."
+  ],
+  "sources": [
+    "https://docs.devin.ai/work-with-devin/deepwiki-mcp"
+  ],
+  "tried": {"at": "2026-12-27", "version": "DeepWiki 4.0.2", "what": "called"}
+}

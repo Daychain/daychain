@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "externalBin": ["binaries/daychaind"],
+    "resources": { "../../app/dist/": "app/" },
+    "macOS": { "files": { "Resources/bin": "binaries/command" } }
+  }
+}

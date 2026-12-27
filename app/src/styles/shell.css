@@ -1,0 +1,396 @@
+/* What lies in and over the window: the token screen, the settings, the lists of keys and devices. The column, the top
+   bar and the phone are in frame.css. */
+
+:root[data-resizing],
+:root[data-resizing] * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
+:root[data-resizing="column"],
+:root[data-resizing="column"] * {
+  cursor: row-resize !important;
+}
+
+.said {
+  position: fixed;
+  z-index: 70;
+  bottom: var(--s-10);
+  left: 50%;
+  max-width: 90vw;
+  padding: var(--s-3) var(--s-6);
+  border-radius: var(--r-pill);
+  background: var(--text);
+  color: var(--panel);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity var(--fast) var(--ease);
+}
+
+.said[data-on] {
+  opacity: 1;
+}
+
+.sheet-center .sheet.question-sheet {
+  width: min(27rem, 100%);
+  height: auto;
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  padding: var(--s-8);
+  overflow-wrap: anywhere;
+}
+
+.question > .device-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.question .button {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--control);
+  padding-block: var(--s-2);
+  white-space: normal;
+}
+
+/* ── Finding a word in the window, in the desktop app ──────────────────────── */
+
+.find-bar {
+  position: fixed;
+  z-index: 60;
+  top: calc(var(--header) + var(--s-6));
+  right: var(--s-7);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: calc(100vw - 2 * var(--s-7));
+  padding: var(--s-3);
+  border-radius: var(--r-card);
+  background: var(--popover);
+  box-shadow: var(--shadow-popover);
+}
+
+.find-bar .field {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+/* A field for files looks like the button around it. */
+
+.check {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--solid);
+}
+
+label.setting {
+  flex-wrap: nowrap;
+  cursor: pointer;
+}
+
+.settings-body > .settings-label {
+  margin-top: var(--s-8);
+}
+
+/* In the desktop shell everything marked data-tauri-drag-region moves the window, except its controls.
+   A browser ignores the mark. */
+.shell[data-shell] [data-tauri-drag-region] {
+  cursor: default;
+  user-select: none;
+}
+
+.window-edge {
+  cursor: default;
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: var(--gap);
+}
+
+.window-edge-tall {
+  height: var(--header);
+}
+
+.resizer {
+  position: relative;
+  flex: none;
+  width: var(--gap);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* The one beside the column lies over the edge of the pane, so that no more than one gap is between them. */
+.shell > .resizer {
+  z-index: 2;
+  margin-right: calc(-1 * var(--gap));
+}
+
+.resizer::after {
+  content: "";
+  position: absolute;
+  inset: var(--s-7) var(--s-1);
+  border-radius: 1px;
+  background: transparent;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.resizer:hover::after,
+:root[data-resizing] .resizer:active::after {
+  background: var(--border-strong);
+}
+
+/* The keyboard focus shows as everywhere else: two pixels in the text colour. */
+.resizer:focus-visible::after {
+  background: var(--text);
+}
+
+.resizer:focus-visible {
+  outline: none;
+}
+
+/* ── Token screen ──────────────────────────────────────────────────────────── */
+
+.gate {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  padding: var(--s-7);
+  overflow-y: auto;
+}
+
+.gate-card {
+  display: flex;
+  flex-direction: column;
+  width: min(23.75rem, 100%);
+  padding: var(--s-9);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+}
+
+.gate-title {
+  margin-top: var(--s-7);
+  font-size: var(--t-title);
+  font-weight: 600;
+  line-height: var(--l-title);
+}
+
+.gate-text {
+  margin-top: var(--s-2);
+  color: var(--text-subtle);
+}
+
+.gate-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-7);
+}
+
+.gate-label {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.gate-code {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gate-error {
+  margin-top: var(--s-6);
+  color: var(--text);
+}
+
+.gate-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-7);
+  margin-top: var(--s-8);
+}
+
+/* ── Settings ──────────────────────────────────────────────────────────────── */
+
+.sheet-center .sheet.keys-sheet {
+  width: min(44rem, 100%);
+  max-height: min(44rem, 100%);
+  overflow: hidden;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-4);
+  min-height: var(--header);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-8);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.settings-title {
+  flex: 1;
+  font-size: var(--t-read);
+  font-weight: 600;
+}
+
+.settings-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s-6);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--s-7) var(--s-8) var(--s-9);
+  overflow-y: auto;
+}
+
+.settings-body > * {
+  flex: none;
+}
+
+.settings-body .field {
+  height: var(--field);
+}
+
+/* One setting: the words at the left, the choice at the right, and under each other where that is too narrow. */
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-8);
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.setting:last-child {
+  border-bottom: 0;
+}
+
+.setting-words {
+  display: flex;
+  flex: 1 1 15rem;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.setting-words .field {
+  margin-top: var(--s-4);
+}
+
+.settings-label,
+.settings-meta {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+/* ── Keys ──────────────────────────────────────────────────────────────────── */
+
+.key-group {
+  padding: var(--s-6) 0 var(--s-2);
+}
+
+.key-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-7);
+  min-height: var(--row);
+  padding: var(--s-3) 0;
+}
+
+.key-row + .key-row {
+  border-top: 1px solid var(--hairline);
+}
+
+.key-main {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.key-keys,
+.key-edit {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-2);
+}
+
+.key-edit {
+  justify-content: flex-end;
+  min-width: 8.5rem;
+}
+
+.key-clash {
+  color: var(--state-stuck);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.key-take {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+  padding: var(--s-4) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.key-take > p {
+  flex: 1 1 12rem;
+}
+
+.device-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+/* ── Phone ─────────────────────────────────────────────────────────────────── */
+
+:root[data-view="phone"] {
+  /* Sheets take the whole screen: a dialog in the middle of a phone is a small screen in a small screen. */
+  .sheet-center {
+    padding: 0;
+  }
+
+  .sheet-center .sheet {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .settings-body {
+    padding-inline: var(--s-7);
+  }
+
+  .segment {
+    padding-inline: var(--s-4);
+  }
+}

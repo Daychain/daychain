@@ -1,0 +1,29 @@
+description: What every factory of Acme begins with.
+networkPolicy: { allowedHosts: [registry.npmjs.org] }
+x-daychain:
+  branch: factory
+  judges: other-model
+  budgets: { dayUsd: 10, taskUsd: 1 }
+  limits: { diffLines: 400 }
+  routing: { explore: 0.05 }
+  autonomy: { lesson: ask }
+  paths:
+    sensitive: ["**/checkout/**"]
+    promises: ["docs/promises/**"]
+    # Prices are in Markdown here, so a change to them needs a test.
+    off: ["**/*.md"]
+    untested: ["docs/**/*.md"]
+  providers:
+    gateway: { speaks: openai, url: "https://models.acme.example/v1", key: ACME_MODELS }
+  models:
+    gateway/house-coder: { contextTokens: 128000, price: { fresh: 0.5, cached: 0.05, output: 1.5 } }
+    gateway/house-judge: { price: { fresh: 1, cached: 0.1, output: 4 } }
+  manner: Short sentences, first names, and no word that a customer would not know.
+  brand: { name: Acme Works, logo: settings/brand/logo.svg, accent: "#1f6feb" }
+  panels:
+    - { name: waiting, title: Waiting for review, ask: tasks, where: { status: in_review }, show: list }
+  enforced:
+    keep: [budgets.dayUsd, limits.diffLines, autonomy.merge, paths.sensitive, paths.promises, judges]
+    providers: [gateway]
+    harnesses: [pi]
+    hosts: [registry.npmjs.org]

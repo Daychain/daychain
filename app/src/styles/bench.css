@@ -1,0 +1,878 @@
+/* The workbench: panes, their tabs, the lines between them, a tab on its way, the box for everything, and the hover card. */
+
+.bench {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.slot {
+  position: absolute;
+  padding: calc(var(--gap) / 2);
+}
+
+.shell-phone .slot {
+  padding: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--r-panel);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.shell-phone .column {
+  border-radius: 0;
+}
+
+/* The pane you are in. Its edge is drawn over what it holds, so a list cannot cover it. */
+.pane {
+  position: relative;
+}
+
+.pane[data-active]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--edge-on);
+  pointer-events: none;
+}
+
+.pane-alone {
+  margin: calc(var(--gap) / 2);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-1);
+  height: var(--header);
+  padding: 0 var(--s-3);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.column-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  container: body / inline-size;
+}
+
+/* It gets the focus so that the arrows scroll, and no key of the person goes to it. The pane itself shows that it is in front. */
+.column-body:focus-visible {
+  outline: none;
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-2);
+  margin-left: auto;
+  padding-left: var(--s-2);
+}
+
+.engine {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-right: var(--s-2);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  white-space: nowrap;
+}
+
+.pane {
+  container: pane / inline-size;
+}
+
+/* The last word that was heard, while nothing is heard. */
+.engine[data-old] {
+  color: var(--text-quiet);
+}
+
+/* Very little room: the names of the tabs need it more than these. The keys, the menus and the box do the same. */
+@container pane (max-width: 22rem) {
+  .tab-new,
+  .column-header .engine,
+  .back-button > .truncate {
+    display: none;
+  }
+
+  .tab {
+    min-width: 3.5rem;
+  }
+
+  .tab-where,
+  .tab:not([data-active]) .tab-action {
+    display: none;
+  }
+}
+
+.pane-name {
+  flex: 0 1 auto;
+  min-width: 2rem;
+  max-width: 10rem;
+  padding: 0 var(--s-4) 0 var(--s-2);
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.back-button,
+.pane-count {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-3);
+  max-width: 9rem;
+  height: var(--control);
+  padding: 0 var(--s-4) 0 var(--s-3);
+  border-radius: var(--r-control);
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.back-button[data-short] > .truncate {
+  display: none;
+}
+
+/* On a phone: the name of the tab in front, and behind it all the others. */
+.tab-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-width: 0;
+  height: var(--control);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-control);
+  font-weight: 500;
+}
+
+.tab-choice > :not(.truncate) {
+  flex: none;
+}
+
+.tab-choice[data-open] {
+  background: var(--hover);
+}
+
+.tab-choice-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.tab-choice-line > :not(.truncate) {
+  flex: none;
+}
+
+.pane-count {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.back-button:hover,
+.pane-count:hover,
+.pane-count[data-open] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.name-field {
+  min-width: 0;
+  max-width: 100%;
+  height: var(--control);
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  box-shadow: inset 0 0 0 1px var(--text);
+  color: var(--text);
+}
+
+.name-field:focus-visible {
+  outline: none;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: var(--s-1);
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* So the tab you are in stands clear of the edge that fades. */
+  scroll-padding-inline: var(--s-8);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Where more tabs are, the row fades out. */
+.tabs[data-before] {
+  mask-image: linear-gradient(to right, transparent, black var(--s-8));
+}
+
+.tabs[data-after] {
+  mask-image: linear-gradient(to left, transparent, black var(--s-8));
+}
+
+.tabs[data-before][data-after] {
+  mask-image: linear-gradient(to right, transparent, black var(--s-8), black calc(100% - var(--s-8)), transparent);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  /* A long title gives way before the row does, and the row scrolls when nothing more can give way. The hover card has all of it. */
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 3rem;
+  max-width: 14rem;
+  height: var(--control);
+  border-radius: var(--r-control);
+  color: var(--text-meta);
+  font-weight: 500;
+  touch-action: pan-x;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+/* The one in front keeps its name. */
+.tab[data-active] {
+  flex-shrink: 0;
+}
+
+/* The name of a group before its tabs, and a line under all of them. No colour: colour says how something is. */
+.tab-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-2);
+  max-width: 10rem;
+  height: var(--control);
+  margin-left: var(--s-3);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-control);
+  color: var(--text-subtle);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.tab-group:hover {
+  background: var(--subtle);
+  color: var(--text);
+}
+
+.tab[data-grouped],
+.tab-group:not([data-folded]) {
+  border-radius: var(--r-control) var(--r-control) 0 0;
+  box-shadow: inset 0 -1px var(--border-strong);
+}
+
+.tab:hover {
+  background: var(--subtle);
+  color: var(--text);
+}
+
+.tab[data-active] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.tab-main {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--s-5);
+  border-radius: var(--r-control);
+  user-select: none;
+}
+
+.tab-main:focus-visible {
+  outline-offset: -2px;
+}
+
+.tab-main > :not(.tab-title, .tab-where) {
+  flex: none;
+}
+
+.tab-title,
+.tab-where {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-where {
+  flex: 0 2 auto;
+  max-width: 6rem;
+  color: var(--text-quiet);
+  font-size: var(--t-small);
+}
+
+.tab-count {
+  color: var(--text-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pinned tabs stand first, and a line parts them from the others. */
+.tab[data-pinned] + .tab:not([data-pinned]) {
+  margin-left: var(--s-4);
+}
+
+.tab[data-pinned] + .tab:not([data-pinned])::before {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: calc(-1 * var(--s-3));
+  width: 1px;
+  background: var(--hairline);
+}
+
+.tab-action {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--r-small);
+  color: var(--text-quiet);
+}
+
+/* With a pointer the way to close a tab lies over the end of its name while you point at it, so a tab is as wide as its name and nothing moves. */
+@media (hover: hover) {
+  .tab-action {
+    position: absolute;
+    right: var(--s-1);
+    background: var(--hover);
+    box-shadow: calc(-1 * var(--s-3)) 0 var(--s-3) var(--hover);
+  }
+
+  .tab:not(:hover) .tab-action {
+    visibility: hidden;
+  }
+}
+
+/* A finger cannot point at anything, so the tab in front always has it. */
+@media (hover: none) {
+  .tab-action {
+    margin: 0 var(--s-1) 0 calc(-1 * var(--s-4));
+  }
+
+  .tab:not([data-active]) .tab-action {
+    display: none;
+  }
+}
+
+.tab-action:hover {
+  background: var(--selected);
+  color: var(--text);
+}
+
+.tab-new,
+.column-header > .tab-new ~ .header-end {
+  margin-left: 0;
+}
+
+/* What can be opened beside the tabs stands at the right end, with the menu of the pane. */
+.tabs + .tab-new,
+.tabs + .icon-button {
+  margin-left: auto;
+}
+
+/* ── Lines between panes ───────────────────────────────────────────────────── */
+
+.divider {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+
+.divider[data-way="row"] {
+  width: var(--gap);
+  margin-left: calc(var(--gap) / -2);
+  cursor: col-resize;
+}
+
+.divider[data-way="column"] {
+  height: var(--gap);
+  margin-top: calc(var(--gap) / -2);
+  cursor: row-resize;
+}
+
+.divider::after {
+  content: "";
+  position: absolute;
+  inset: var(--s-7) calc(50% - 1px);
+  border-radius: 1px;
+  background: transparent;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.divider[data-way="column"]::after {
+  inset: calc(50% - 1px) var(--s-7);
+}
+
+.divider:hover::after,
+:root[data-resizing] .divider:active::after {
+  background: var(--border-strong);
+}
+
+.divider:focus-visible {
+  outline: none;
+}
+
+.divider:focus-visible::after {
+  background: var(--text);
+}
+
+/* ── A tab on its way ──────────────────────────────────────────────────────── */
+
+:root[data-dragging],
+:root[data-dragging] * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.drag-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.drag-mark {
+  position: absolute;
+  border-radius: var(--r-panel);
+  background: var(--land);
+  box-shadow: inset 0 0 0 2px var(--land-edge);
+}
+
+/* It glides from place to place, so the eye follows where the tab would land. */
+.drag-mark[data-on] {
+  transition: all var(--fast) var(--ease);
+}
+
+.drag-line {
+  position: absolute;
+  border-radius: 1px;
+  background: var(--text);
+}
+
+.drag-name {
+  position: absolute;
+  max-width: 14rem;
+  padding: var(--s-2) var(--s-5);
+  overflow: hidden;
+  border-radius: var(--r-control);
+  background: var(--popover);
+  box-shadow: var(--shadow-popover);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translate(var(--s-6), var(--s-6));
+}
+
+.drag-name[data-no] {
+  color: var(--text-quiet);
+}
+
+/* ── The box for everything ────────────────────────────────────────────────── */
+
+.sheet-center .sheet.palette {
+  align-self: flex-start;
+  width: min(calc(var(--w-box) + 6rem), 100%);
+  max-height: 74vh;
+  margin-top: 12vh;
+  background: var(--popover);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}
+
+.finder {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  container: finder / inline-size;
+}
+
+.finder-field {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-5);
+  height: 3.25rem;
+  padding: 0 var(--s-6) 0 var(--s-7);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-quiet);
+}
+
+.finder-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--t-ask);
+}
+
+.finder-input:focus-visible {
+  outline: none;
+}
+
+.finder-input::placeholder {
+  color: var(--text-quiet);
+}
+
+.finder-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: var(--control);
+  height: var(--control);
+  border-radius: var(--r-control);
+}
+
+.finder-close > .kbd {
+  min-width: 1.125rem;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-small);
+}
+
+.finder-close:hover {
+  background: var(--hover);
+}
+
+.finder-signs {
+  display: flex;
+  flex: none;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-6);
+  border-bottom: 1px solid var(--hairline);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.finder-sign {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-3);
+  height: 1.5rem;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-chip);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  white-space: nowrap;
+}
+
+.finder-sign:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.finder-sign[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--text);
+}
+
+.finder-list {
+  flex: 1;
+  min-height: 0;
+  padding: var(--s-2);
+  overflow-y: auto;
+}
+
+/* The rows of one kind stand in the list like all others. */
+.finder-list [role="group"] {
+  display: block;
+}
+
+.finder-group {
+  padding: var(--s-4) var(--s-6) var(--s-2);
+  color: var(--text-quiet);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.found {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  min-height: var(--row-found);
+  padding: 0 var(--s-6);
+  border-radius: var(--r-chip);
+  cursor: pointer;
+}
+
+.found[aria-selected="true"] {
+  background: var(--selected);
+}
+
+.found:active {
+  background: var(--selected);
+}
+
+.found-lead {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1rem;
+}
+
+.found-icon {
+  color: var(--text-meta);
+}
+
+.found-name {
+  flex: 1 1 auto;
+}
+
+/* What it is and where. */
+.found-says {
+  flex: none;
+  max-width: min(12rem, 40%);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  text-align: right;
+}
+
+/* The list, and a look inside what is chosen in it. Both scroll by themselves. */
+.finder-both {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.finder-both:not(:has(> .inside)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.inside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  min-width: 0;
+  padding: var(--s-7);
+  border-left: 1px solid var(--hairline);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.inside h3 {
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.inside p {
+  color: var(--text-subtle);
+  white-space: pre-line;
+}
+
+.inside .inside-quiet {
+  color: var(--text-meta);
+}
+
+.inside-points {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.inside-points li {
+  display: flex;
+  gap: var(--s-4);
+  color: var(--text-subtle);
+}
+
+.inside-points .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.inside-who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+.finder-foot {
+  display: flex;
+  align-items: center;
+  flex: none;
+  justify-content: space-between;
+  gap: var(--s-6);
+  min-height: 2rem;
+  padding: var(--s-2) var(--s-7);
+  border-top: 1px solid var(--hairline);
+  color: var(--text-quiet);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.finder-keys {
+  display: flex;
+  flex: none;
+  gap: var(--s-7);
+}
+
+/* On the page of a new tab it is the page. */
+.new-tab {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}
+
+.new-tab .finder {
+  max-width: 46rem;
+}
+
+.new-tab .finder-list {
+  padding-bottom: var(--s-9);
+}
+
+.new-tab .finder-foot {
+  border-top: 0;
+}
+
+.new-note {
+  padding: var(--s-5) var(--s-5) 0;
+  color: var(--text-subtle);
+}
+
+.new-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding: 0 var(--s-5) var(--s-2);
+}
+
+.new-page {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: var(--field);
+  padding: 0 var(--s-6);
+  border-radius: var(--r-control);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.new-page:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.new-tab .row {
+  padding-inline: var(--s-6);
+}
+
+/* ── The card that says more ───────────────────────────────────────────────── */
+
+.card-pop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  width: max-content;
+  max-width: min(22rem, 90vw);
+  padding: var(--s-6) var(--s-7);
+  pointer-events: none;
+}
+
+.hover-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  color: var(--text-subtle);
+}
+
+.hover-head > .mono,
+.hover-meta {
+  color: var(--text-meta);
+}
+
+.hover-head > .age {
+  margin-left: auto;
+}
+
+.hover-title {
+  color: var(--text);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.hover-text {
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+
+.hover-meta {
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+:root:not([data-view="phone"]) .finder-close > .icon {
+  display: none;
+}
+
+/* ── Phone ─────────────────────────────────────────────────────────────────── */
+
+:root[data-view="phone"] {
+  /* A finger pushes the row along, so a short name is never cut down to its first letter. */
+  .tab {
+    flex-shrink: 0;
+  }
+
+  .sheet-center .sheet.palette {
+    width: 100%;
+    max-height: 100%;
+    margin: 0;
+  }
+
+  .tab-action {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .finder-sign {
+    height: var(--touch);
+    padding: 0 var(--s-6);
+  }
+
+  .finder-keys,
+  .finder-close > .kbd {
+    display: none;
+  }
+}

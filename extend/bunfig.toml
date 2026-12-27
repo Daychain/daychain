@@ -1,0 +1,4 @@
+# Without this, Bun fetches a missing package by itself and runs it at once. What
+# runs here comes from the lock file and only after "bun install --frozen-lockfile".
+[install]
+auto = "disable"

@@ -1,0 +1,37 @@
+{
+  "name": "terraform",
+  "title": "Terraform registry",
+  "use": "Agents read the documentation of providers and modules for Terraform.",
+  "reads": "Public pages of registry.terraform.io.",
+  "changes": "Nothing.",
+  "words": ["infrastructure", "cloud", "modules", "providers", "documentation"],
+  "kind": "image",
+  "start": {
+    "url": "https://registry.terraform.io",
+    "image": {"name": "hashicorp/terraform-mcp-server@sha256:11dd418bba6003dd5777e9d0979b68de59929a155b355f338f407947e00e9d80", "command": ["stdio", "--toolsets=registry"]}
+  },
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "search_providers": {"does": "Searches the documentation of providers", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_provider_details": {"does": "Reads the documentation of a provider", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_latest_provider_version": {"does": "Says the newest version of a provider", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "search_modules": {"does": "Searches modules", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_module_details": {"does": "Reads about a module", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_latest_module_version": {"does": "Says the newest version of a module", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "search_policies": {"does": "Searches policies", "effect": "read", "heavy": false, "about": "engineering", "on": false},
+    "get_policy_details": {"does": "Reads a policy", "effect": "read", "heavy": false, "about": "engineering", "on": false}
+  },
+  "strangers": true,
+  "licence": "MPL-2.0",
+  "mind": [
+    "Its program runs in a sealed container on your machine and reaches only registry.terraform.io.",
+    "Anybody can publish a module.",
+    "This is version 1.4.1 of 23 October 2026."
+  ],
+  "sources": [
+    "https://developer.hashicorp.com/terraform/docs/tools/mcp-server/reference",
+    "https://hub.docker.com/r/hashicorp/terraform-mcp-server"
+  ],
+  "tried": null
+}

@@ -1,0 +1,831 @@
+/* Colleagues: one at work beside its computer, one by itself, one piece of its work, and all of them together. */
+
+.colleague-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  margin-bottom: var(--s-6);
+}
+
+.colleague-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.colleague-head h1 {
+  font-size: var(--t-title);
+  font-weight: 600;
+  line-height: var(--l-title);
+  overflow-wrap: anywhere;
+}
+
+.colleague-head p,
+.colleague-since {
+  color: var(--text-meta);
+}
+
+.colleague-now {
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  overflow-wrap: anywhere;
+}
+
+.colleague-since {
+  margin-top: var(--s-2);
+}
+
+/* ── At work: the story at the left, the computer at the right ─────────────── */
+
+.mate {
+  container: mate / inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.mate > .last-heard {
+  flex: none;
+  margin: 0;
+  padding: var(--s-4) var(--s-7);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mate-main {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.28fr);
+  min-height: 0;
+}
+
+.mate-story {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding-top: var(--s-7);
+}
+
+.mate-story > :not(.mate-past) {
+  flex: none;
+  margin-inline: var(--s-7);
+}
+
+.mate-past {
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--s-6);
+  padding: 0 var(--s-7) var(--s-7);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* What came last stands over the story, when the reader is further up. */
+.mate-back {
+  position: absolute;
+  bottom: var(--s-6);
+  left: var(--s-7);
+  border-radius: var(--r-control);
+  box-shadow: var(--shadow-popover);
+}
+
+.mate-computer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--hairline);
+}
+
+/* One below the other: then the whole page scrolls, and the computer has a height of its own. */
+.mate[data-shape="tall"] .mate-main {
+  display: block;
+  overflow: hidden auto;
+}
+
+.mate[data-shape="tall"] .mate-past {
+  overflow: visible;
+}
+
+.mate[data-shape="tall"] .mate-computer {
+  height: 30rem;
+  border-top: 1px solid var(--hairline);
+  border-left: 0;
+}
+
+/* Beside others: a sentence, and the computer. */
+.mate[data-shape="small"] > .mate-computer {
+  flex: 1;
+  border-top: 1px solid var(--hairline);
+  border-left: 0;
+}
+
+.mate-brief {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--s-6);
+  width: 100%;
+  padding: var(--s-6) var(--s-7);
+  text-align: left;
+}
+
+.mate-brief:hover {
+  background: var(--subtle);
+}
+
+.mate-brief:focus-visible {
+  outline-offset: -2px;
+}
+
+.mate-brief > span:last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.mate-brief b {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Two lines of the last words, always at the same height, so that nothing below them moves while they change. */
+.mate-brief b + span {
+  display: -webkit-box;
+  min-height: var(--l-body);
+  overflow: hidden;
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+/* ── The story ─────────────────────────────────────────────────────────────── */
+
+.mate-steps {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 calc(-1 * var(--s-3));
+}
+
+.mate-before {
+  margin: 0 0 var(--s-2) calc(-1 * var(--s-4));
+}
+
+.mate-step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  width: 100%;
+  min-height: max(var(--row-line), calc(var(--l-body) + 2 * var(--s-2)));
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-chip);
+  text-align: left;
+}
+
+button.mate-step-head:hover {
+  background: var(--hover);
+}
+
+.mate-step-head > .mark {
+  margin-top: 0.1875rem;
+}
+
+.mate-step-words {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mate-step-title,
+.mate-step-last,
+.mate-line {
+  display: block;
+}
+
+.mate-step-last,
+.mate-step-head > .when,
+.mate-step-turn {
+  color: var(--text-meta);
+}
+
+.mate-step-last {
+  white-space: pre-line;
+}
+
+.mate-step-head > .when {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.mate-step-turn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 0.75rem;
+  height: var(--l-body);
+  margin-left: calc(-1 * var(--s-3));
+}
+
+.mate-step-turn > .icon {
+  transition: transform var(--fast) var(--ease);
+}
+
+.mate-step-head[aria-expanded="true"] .icon {
+  transform: rotate(90deg);
+}
+
+.mate-note .mate-step-title {
+  font-weight: 500;
+  white-space: pre-line;
+}
+
+.mate-step-inside {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-2) var(--s-3) var(--s-6) calc(0.875rem + var(--s-5) + var(--s-3));
+  color: var(--text-subtle);
+}
+
+.mate-step-inside > p {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.mate-step-inside > ul {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.mate-step-inside li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.mate-step-inside li > .mark {
+  margin-top: 0.125rem;
+}
+
+.mate-step-inside li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.mate-step-inside code {
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  overflow-wrap: anywhere;
+}
+
+.mate-step-inside pre,
+.mate-printed {
+  max-height: 14rem;
+  margin-top: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  color: var(--text-subtle);
+  font: 400 var(--t-small)/1.6 var(--font-mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mate-quiet {
+  margin-top: var(--s-7);
+  color: var(--text-meta);
+}
+
+.mate-late {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  margin-top: var(--s-7);
+  color: var(--text-meta);
+}
+
+.mate-late .last-heard {
+  margin: 0;
+}
+
+/* ── The computer ──────────────────────────────────────────────────────────── */
+
+.mate-parts-head {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  min-height: var(--header);
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mate-parts-head h2 {
+  padding-left: var(--s-3);
+  font-weight: 600;
+}
+
+.mate-live {
+  margin-left: auto;
+  padding-right: var(--s-3);
+  color: var(--text-meta);
+}
+
+.mate-taken {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-5);
+  padding: var(--s-5) var(--s-6);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mate-taken > p {
+  flex: 1 1 16rem;
+}
+
+.mate-taken-act {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.mate-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  background: var(--subtle);
+}
+
+.mate-body > .alone,
+.mate-body > .loading {
+  padding: var(--s-7);
+}
+
+.mate-body .last-heard {
+  margin-bottom: var(--s-5);
+}
+
+.mate-none {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  max-width: 34rem;
+  padding: var(--s-7);
+  color: var(--text-subtle);
+}
+
+.mate-body .button:not(.button-primary, .button-ghost) {
+  background: var(--panel);
+}
+
+.mate-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-5);
+  padding: var(--s-7);
+}
+
+.mate-screen-says {
+  max-width: 100%;
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.mate-screen-says > span {
+  display: block;
+  color: var(--text-quiet);
+  font-size: var(--t-small);
+}
+
+.mate-picture {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--r-card);
+  cursor: zoom-in;
+}
+
+.mate-picture > img,
+.mate-large > img {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--r-card);
+  box-shadow: 0 0 0 1px var(--ring);
+}
+
+/* All of it at once where it fits, and never larger than it is. The lines above it need the rest. */
+.mate[data-shape="wide"] .mate-body {
+  container-type: size;
+}
+
+.mate[data-shape="wide"] .mate-picture > img {
+  max-height: max(16rem, calc(100cqh - 7.5rem));
+}
+
+.mate-screen > .fold {
+  align-self: stretch;
+}
+
+.mate-printed {
+  background: var(--panel);
+}
+
+.mate-terminal {
+  flex: 1;
+  min-height: 0;
+  padding: var(--s-7);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.mate-terminal:focus-visible,
+.mate-code:focus-visible {
+  outline-offset: -2px;
+}
+
+.mate-terminal pre {
+  margin: 0;
+  font: 400 var(--t-small)/1.7 var(--font-mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mate [data-tone="good"] {
+  color: var(--state-done);
+}
+
+.mate [data-tone="bad"] {
+  color: var(--state-wrong);
+}
+
+.mate [data-tone="warn"] {
+  color: var(--state-stuck);
+}
+
+.mate [data-tone="dim"] {
+  color: var(--text-meta);
+}
+
+.mate [data-tone="bold"] {
+  font-weight: 600;
+}
+
+.mate-running {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+  color: var(--text-meta);
+}
+
+.mate-running > .mark {
+  margin-top: 0.1875rem;
+}
+
+.mate-running code {
+  font-size: var(--t-small);
+  overflow-wrap: anywhere;
+}
+
+.mate-files {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  min-height: 0;
+}
+
+.mate-tree {
+  padding: var(--s-5);
+  overflow: auto;
+  border-right: 1px solid var(--hairline);
+}
+
+.mate-tree ul ul {
+  padding-left: var(--s-6);
+}
+
+.mate-tree button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: var(--control);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-chip);
+  font-size: var(--t-small);
+  text-align: left;
+}
+
+.mate-tree button:hover {
+  background: var(--hover);
+}
+
+.mate-tree button[aria-current] {
+  background: var(--selected);
+}
+
+.mate-tree .icon {
+  color: var(--text-meta);
+}
+
+.mate-tree .icon:first-child {
+  transition: transform var(--fast) var(--ease);
+}
+
+.mate-tree [aria-expanded="true"] > .icon:first-child {
+  transform: rotate(90deg);
+}
+
+.mate-tree-room {
+  flex: none;
+  width: 0.75rem;
+}
+
+.mate-tree .truncate {
+  flex: 1;
+}
+
+.mate-tree-note,
+.mate-tree-says {
+  color: var(--text-meta);
+  font-size: var(--t-tiny);
+}
+
+.mate-tree-says {
+  padding: var(--s-3);
+  font-size: var(--t-small);
+}
+
+.mate-file {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mate-file-name {
+  flex: none;
+  padding: var(--s-5) var(--s-7) 0;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  overflow-wrap: anywhere;
+}
+
+.mate-code {
+  flex: 1;
+  padding: var(--s-5) 0;
+  overflow: auto;
+  font: 400 var(--t-small)/1.7 var(--font-mono);
+  tab-size: 2;
+}
+
+.mate-code-line {
+  display: block;
+  padding-right: var(--s-7);
+}
+
+/* The number is no part of the text, so it is not copied with it. */
+.mate-code-line::before {
+  display: inline-block;
+  width: 3rem;
+  padding-right: var(--s-6);
+  color: var(--text-quiet);
+  content: attr(data-line);
+  text-align: right;
+}
+
+.mate-code [data-ink="remark"] {
+  color: var(--text-meta);
+}
+
+.mate-code [data-ink="text"] {
+  color: var(--added);
+}
+
+.mate-code [data-ink="word"] {
+  font-weight: 600;
+}
+
+.mate-code [data-ink="number"] {
+  color: var(--state-stuck);
+}
+
+.mate-so-far {
+  display: grid;
+  gap: var(--s-6);
+  justify-items: start;
+  padding: var(--s-7);
+}
+
+.mate-so-far ul {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+}
+
+.mate-so-far li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+}
+
+.mate-so-far li > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mate-count {
+  flex: none;
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── At the bottom ─────────────────────────────────────────────────────────── */
+
+.mate-foot {
+  flex: none;
+  padding: var(--s-5) var(--s-7) var(--s-7);
+  border-top: 1px solid var(--hairline);
+}
+
+/* Somebody who may only look has nothing to do here. */
+.mate-foot-act:empty {
+  display: none;
+}
+
+.mate-foot > .goal-outcome {
+  margin-top: 0;
+}
+
+.mate-ended {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding-bottom: var(--s-5);
+}
+
+.mate-ended > p {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Where the field is one line, what is asked gives way to the buttons. */
+.mate-foot .writing textarea {
+  flex: 1;
+  min-width: 0;
+}
+
+/* One line until somebody writes in it. */
+.mate[data-shape="small"] {
+  .mate-foot {
+    padding: var(--s-4) var(--s-5) var(--s-5);
+  }
+
+  .writing[data-empty]:not(:focus-within) {
+    display: flex;
+    align-items: center;
+    padding: var(--s-2) var(--s-2) var(--s-2) var(--s-6);
+  }
+
+  .writing[data-empty]:not(:focus-within) .writing-reader {
+    display: none;
+  }
+
+  .writing[data-empty]:not(:focus-within) textarea::placeholder {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mate-body > :is(.mate-terminal, .mate-screen, .mate-none, .mate-so-far) {
+    padding: var(--s-6) var(--s-7);
+  }
+}
+
+/* ── A colleague by itself, a piece of its work, and what it was told ──────── */
+
+.mate-about {
+  max-width: 40rem;
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.mate-about + :is(.rows, .mate-chips),
+.rows + .mate-about,
+.mate-about + .mate-about {
+  margin-top: var(--s-4);
+}
+
+.mate-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.mate-chips span {
+  color: var(--text-meta);
+}
+
+.mate-handed {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.mate-handed li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  overflow-wrap: anywhere;
+}
+
+.mate-handed .mark {
+  margin-top: 0.1875rem;
+}
+
+.mate-handed + .mate-about,
+.mate-about + .mate-handed {
+  margin-top: var(--s-5);
+}
+
+.mate-told {
+  display: grid;
+  gap: var(--s-7);
+  color: var(--text-subtle);
+}
+
+.mate-told h3 {
+  margin-bottom: var(--s-3);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mate-told section li {
+  padding: var(--s-2) 0;
+  overflow-wrap: anywhere;
+}
+
+.mate-told section li > span,
+.mate-parts-kept {
+  color: var(--text-meta);
+}
+
+.mate-parts-kept {
+  font-size: var(--t-small);
+  overflow-wrap: anywhere;
+}
+
+/* ── All of them ───────────────────────────────────────────────────────────── */
+
+.mate-job {
+  color: var(--text-meta);
+  font-weight: 400;
+}
+
+/* ── Little room ───────────────────────────────────────────────────────────── */
+
+@container mate (max-width: 34rem) {
+  .mate-files {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(6rem, 40%) minmax(0, 1fr);
+  }
+
+  .mate-tree {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .mate-code-line::before {
+    width: 2.25rem;
+    padding-right: var(--s-4);
+  }
+}
+
+:root[data-view="phone"] {
+  .mate-foot {
+    padding: var(--s-4) var(--s-5);
+  }
+
+  .mate-step-head {
+    min-height: var(--touch);
+    padding-block: var(--s-4);
+  }
+
+  .mate-past {
+    padding-bottom: var(--s-6);
+  }
+}

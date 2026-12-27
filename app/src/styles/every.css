@@ -1,0 +1,865 @@
+/* Every operation: the list, what stands beside it, and the forms that are made from the catalogue. It comes with the box. */
+
+/* How high the room is, counted in letters, so that large text in a high window counts as a low one. */
+.sheet-center:has(> .every-sheet) {
+  container: every-room / size;
+}
+
+.sheet-center .sheet.every-sheet {
+  align-self: flex-start;
+  width: min(calc(var(--w-box) + 6rem), 100%);
+  max-height: 74vh;
+  margin-top: calc(12vh - var(--s-7));
+  background: var(--popover);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}
+
+.every {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  container: every / inline-size;
+}
+
+.every[data-page] {
+  height: 100%;
+  container: every every-room / size;
+}
+
+.every-head {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-5);
+  min-height: 3.25rem;
+  padding: var(--s-3) var(--s-6) var(--s-3) var(--s-7);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-meta);
+}
+
+.every-head > .finder-input {
+  height: var(--field);
+  font-size: var(--t-ask);
+}
+
+.every-head > h2 {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.every-back {
+  display: none;
+}
+
+.every-sign {
+  margin-right: calc(-1 * var(--s-3));
+  color: var(--text);
+  font-size: var(--t-ask);
+}
+
+.every-halves {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.every-list,
+.every-side,
+.every-main {
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.every-list {
+  padding: var(--s-3);
+}
+
+.every-list [role="group"] + [role="group"] {
+  margin-top: var(--s-3);
+}
+
+/* 380 rows: what is not in sight is not laid out. */
+.every-list .found {
+  content-visibility: auto;
+  contain-intrinsic-height: var(--row-found);
+  padding: 0 var(--s-4);
+}
+
+.every-list .found-name {
+  flex: 1 1 0;
+}
+
+.every-list .found[data-later] .found-name {
+  color: var(--text-subtle);
+}
+
+.every-list .found :is(code, small) {
+  flex: none;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.every-side {
+  position: relative;
+  padding: var(--s-7);
+  border-left: 1px solid var(--hairline);
+  container-type: inline-size;
+}
+
+.every-side .every-star {
+  float: right;
+  margin: calc(-1 * var(--s-3)) calc(-1 * var(--s-4)) 0 var(--s-4);
+}
+
+/* In a form the star stands in its head. */
+.every-halves[data-form] .every-star {
+  display: none;
+}
+
+.every-star[data-on] .icon-button {
+  color: var(--text);
+}
+
+.every-foot {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-7);
+  min-height: 2.125rem;
+  padding: var(--s-4) var(--s-7);
+  border-top: 1px solid var(--hairline);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.every-count {
+  margin-left: auto;
+}
+
+/* ── What something is ─────────────────────────────────────────────────────── */
+
+.every-about > h3 {
+  margin-bottom: var(--s-3);
+  font-weight: 600;
+}
+
+.every-about > p {
+  color: var(--text-subtle);
+}
+
+.every-about > .facts > div {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.every-about .facts .text-button {
+  font-weight: 400;
+  text-align: left;
+}
+
+.every-ways {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.every-ways > h4 {
+  margin: 0;
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+.every-way {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  margin-top: var(--s-4);
+}
+
+.every-way > span:first-child {
+  grid-column: 1 / -1;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.every-way > code {
+  max-height: 12rem;
+  padding: var(--s-3) 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* A browser would break it after its two hyphens. */
+.every-flag {
+  white-space: nowrap;
+}
+
+/* ── The form ──────────────────────────────────────────────────────────────── */
+
+.every-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.every-main:focus-visible {
+  outline: none;
+}
+
+.every-main > .every-note {
+  margin: var(--s-7) var(--s-7) 0;
+}
+
+.every-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--s-7);
+}
+
+.every-body {
+  display: grid;
+  align-content: start;
+  flex: 1;
+  gap: var(--s-7);
+}
+
+.every-body > p {
+  color: var(--text-subtle);
+}
+
+.every-fields,
+.every-part {
+  display: grid;
+  align-content: start;
+  gap: var(--s-7);
+  min-width: 0;
+}
+
+.every-part {
+  padding-left: var(--s-6);
+  border-left: 2px solid var(--hairline);
+}
+
+.every-groups {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.every-field {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.every-field > :is(.field, .choices, .every-select, .every-part, .every-groups, .every-pairs, .every-beside) {
+  width: 100%;
+}
+
+.every-free {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.every-switch {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-7);
+}
+
+.every-switch > span {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.every-note {
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  color: var(--text-subtle);
+}
+
+.every-as {
+  justify-self: start;
+  color: var(--text-meta);
+  font-weight: 400;
+  font-size: var(--t-small);
+}
+
+.every-long {
+  min-height: calc(3 * var(--l-body));
+  max-height: 24rem;
+  overflow-y: auto;
+}
+
+/* The button is always in sight, however long the form is. */
+.every-press {
+  position: sticky;
+  bottom: 0;
+  margin: var(--s-7) calc(-1 * var(--s-7)) calc(-1 * var(--s-7));
+  padding: var(--s-5) var(--s-7) var(--s-6);
+  border-top: 1px solid var(--hairline);
+  background: var(--popover);
+}
+
+.every[data-page] .every-press {
+  background: var(--panel);
+}
+
+/* A field that somebody comes to with the keyboard stops above it. */
+.every-main:has(.every-press),
+.every-halves:has(.every-press) {
+  scroll-padding-bottom: 15rem;
+}
+
+/* On a low screen, or with large text, it would cover the fields. There it comes after them. */
+@container every-room (max-height: 36rem) {
+  .every-press {
+    position: static;
+  }
+
+  .every-main:has(.every-press),
+  .every-halves:has(.every-press) {
+    scroll-padding-bottom: var(--s-7);
+  }
+}
+
+.every-press > .buttons {
+  margin-top: 0;
+}
+
+.every-press small {
+  color: var(--text-meta);
+}
+
+/* ── Its fields ────────────────────────────────────────────────────────────── */
+
+.every-choose {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  text-align: left;
+}
+
+.every-choose > [data-empty] {
+  color: var(--text-quiet);
+}
+
+.every-choose > .icon {
+  flex: none;
+  color: var(--text-meta);
+}
+
+.every-choose[data-wrong] {
+  box-shadow: inset 0 0 0 2px var(--state-wrong);
+}
+
+.every-options {
+  padding: var(--s-3);
+}
+
+.every-options-inside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 16rem;
+  max-width: 100%;
+}
+
+.every-options-list {
+  max-height: 18rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.every-options .found {
+  justify-content: space-between;
+  padding: var(--s-2) var(--s-4);
+}
+
+.every-option {
+  display: grid;
+  min-width: 0;
+}
+
+.every-option > small {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.every-more {
+  margin: var(--s-3) var(--s-4);
+}
+
+.every-chips,
+.every-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.every-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 100%;
+  min-height: var(--control);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--text-subtle);
+}
+
+.every-chip:hover {
+  background: var(--hover);
+}
+
+.every-chip[aria-pressed="true"] {
+  background: var(--selected);
+  box-shadow: inset 0 0 0 1px var(--text);
+  color: var(--text);
+}
+
+/* It looks like the button that opens a list of things. */
+.every-select {
+  position: relative;
+  display: grid;
+}
+
+.every-select > .field {
+  padding-right: calc(var(--s-5) + 1rem);
+  appearance: none;
+}
+
+.every-select > .field[data-empty] {
+  color: var(--text-quiet);
+}
+
+.every-select > .icon {
+  position: absolute;
+  inset: 0 var(--s-5) 0 auto;
+  margin: auto 0;
+  color: var(--text-meta);
+  pointer-events: none;
+}
+
+.every-field > .every-moment {
+  width: 16rem;
+  max-width: 100%;
+}
+
+.every-clock,
+.every-beside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.every-at {
+  color: var(--text-meta);
+}
+
+.every-beside > .field,
+.every-clock > .field {
+  width: auto;
+}
+
+.every-number {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text-meta);
+}
+
+.every-number > .field {
+  width: 7rem;
+}
+
+.every-number[data-wide] > .field {
+  width: 12rem;
+}
+
+.every-unit {
+  color: var(--text-meta);
+}
+
+.every-pairs {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+.every-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--s-4);
+  width: 100%;
+}
+
+.every-file {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  max-width: 100%;
+}
+
+/* ── What would happen, and what became of it ──────────────────────────────── */
+
+.every-shown {
+  padding: var(--s-6) var(--s-7);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+}
+
+/* It stands with the button, so nobody presses without having it before their eyes. */
+.every-would-box {
+  max-height: 11rem;
+  margin-bottom: var(--s-5);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+@container every-room (max-height: 36rem) {
+  .every-would-box {
+    max-height: none;
+  }
+}
+
+.every-would-box[data-stops] > h3 {
+  color: var(--state-stuck);
+}
+
+.every-would-box > h3,
+.every-shown > h3,
+.every-body h3 {
+  margin-bottom: var(--s-2);
+  font-weight: 600;
+}
+
+.every-would-box > p {
+  color: var(--text-subtle);
+}
+
+.every-would-box > p + p {
+  margin-top: var(--s-3);
+}
+
+.every-would {
+  padding-left: var(--s-7);
+  list-style: disc;
+}
+
+.every-would > li + li {
+  margin-top: var(--s-2);
+}
+
+.every-would small {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: 1;
+}
+
+.every-with {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.every-today {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  overflow-wrap: anywhere;
+}
+
+/* Facts inside of a fact stand as close as the others. */
+.every-form .facts .facts {
+  margin: 0;
+}
+
+/* Something with parts of its own stands below its name and not beside it: three columns in this window are none. */
+.every-form .facts > div:has(> dd > .facts) {
+  grid-template-columns: 1fr;
+  gap: var(--s-3);
+}
+
+.every-form .facts > div > dd:has(> .facts) {
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--hairline);
+}
+
+.every-told {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+
+.every-told h3 {
+  font-weight: 600;
+}
+
+.every-told p {
+  color: var(--text-subtle);
+}
+
+.every-told > :first-child {
+  margin-top: var(--s-1);
+}
+
+.every-part-done {
+  width: 100%;
+  margin-top: var(--s-5);
+  accent-color: var(--solid);
+}
+
+.every-answer {
+  margin-top: var(--s-7);
+}
+
+.every-answer:first-child {
+  margin-top: 0;
+}
+
+.every-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.every-plain > li + li {
+  margin-top: var(--s-2);
+}
+
+.every-things > li {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.every-things > li:last-child {
+  border-bottom: 0;
+}
+
+.every-things summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-5);
+  padding: var(--s-4) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.every-things summary::-webkit-details-marker {
+  display: none;
+}
+
+.every-things summary:hover .every-thing {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.1875rem;
+}
+
+.every-things summary > .icon {
+  flex: none;
+  align-self: center;
+  color: var(--text-meta);
+}
+
+.every-things details[open] > summary > .icon {
+  transform: rotate(90deg);
+}
+
+.every-things summary small {
+  flex: none;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+/* A long name leaves room for what was done. */
+.every-things summary .every-who {
+  flex: 0 1 auto;
+  max-width: 30%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.every-thing {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A title of many lines shows whole once it is opened. */
+.every-things details:not([open]) .every-thing {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.every-inside {
+  padding: 0 0 var(--s-5) var(--s-6);
+}
+
+.every-inside > .facts:first-child {
+  margin-top: 0;
+}
+
+.every-raw {
+  position: relative;
+}
+
+.every-raw > pre,
+.every-file-change > pre {
+  max-height: 20rem;
+  padding: var(--s-5);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.every-raw > :not(pre) {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+}
+
+.every-once {
+  margin-bottom: var(--s-7);
+  padding: var(--s-6) var(--s-7);
+  border-radius: var(--r-card);
+  box-shadow: inset 0 0 0 1px var(--state-waiting);
+}
+
+.every-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+
+.every-copy > code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── No room for two halves ────────────────────────────────────────────────── */
+
+@container every (max-width: 40rem) {
+  .every-halves {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .every-list,
+  .every-side,
+  .every-main {
+    overflow: visible;
+  }
+
+  .every-side {
+    border-top: 1px solid var(--hairline);
+    border-left: 0;
+  }
+
+  /* In the list there is only the list. What something is stands under its form. */
+  .every-halves:not([data-form]) > .every-side,
+  .every-list .found code {
+    display: none;
+  }
+}
+
+/* Very large text on a phone: the title gets a line of its own. */
+@container every (max-width: 18rem) {
+  .every-head:has(> h2) {
+    flex-wrap: wrap;
+  }
+
+  .every-head > h2 {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .every-head > h2 + .every-star {
+    margin-left: auto;
+  }
+}
+
+/* ── Phone ─────────────────────────────────────────────────────────────────── */
+
+:root[data-view="phone"] {
+  .sheet-center .sheet.every-sheet {
+    width: 100%;
+    max-height: 100%;
+    margin: 0;
+  }
+
+  .every-foot {
+    display: none;
+  }
+
+  /* The whole sentence stands above what is said about it. */
+  .every-head > h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .every[data-page] .every-head {
+    min-height: var(--touch);
+    padding-block: 0;
+  }
+
+  .every[data-page] .every-head > h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    clip-path: inset(50%);
+  }
+
+  .every-back {
+    display: block;
+    flex: 1;
+    color: var(--text-subtle);
+  }
+
+  .every-list .found {
+    flex-wrap: nowrap;
+    min-height: var(--touch);
+  }
+
+  .every-list .found-name {
+    display: -webkit-box;
+    order: 0;
+    /* Not padding: the line that was cut off would show in it. */
+    margin: var(--s-3) 0;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .every-chip {
+    min-height: var(--touch);
+  }
+}

@@ -1,0 +1,977 @@
+/* Rooms, threads and everything that stands in them. It comes with the parts of src/messages/. The pane they stand in is
+   the one of a goal, in goal.css. */
+
+.room {
+  display: contents;
+}
+
+/* ── Whose room it is ──────────────────────────────────────────────────────── */
+
+.talk-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-5);
+  min-height: var(--header);
+  padding: var(--s-4) var(--s-6) var(--s-4) var(--s-7);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.talk-lead {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 1.5rem;
+  color: var(--text-meta);
+}
+
+.talk-head > div {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.talk-head h1 {
+  font-size: var(--t-read);
+  font-weight: 600;
+  line-height: var(--l-body);
+}
+
+.talk-head p {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.talk-head p > .talk-task {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* What a colleague does now, and the way there. */
+.room-work {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  max-width: 45%;
+  min-height: var(--control);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-control);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.room-work:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.room-work > .icon {
+  flex: none;
+}
+
+/* A sign in the place of a face. */
+.room-sign {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--text-meta);
+}
+
+/* The talk of a goal has its name above it already: only who reads it, and the menu. */
+.talk-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  width: 100%;
+  max-width: calc(var(--w-text) + 2 * var(--s-9));
+  margin: 0 auto;
+  padding: var(--s-2) var(--s-6) var(--s-2) var(--s-8);
+}
+
+.talk-who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-width: 0;
+  min-height: var(--control);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-control);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.talk-who:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Nobody has said anything: it stands in the middle and not beside the field. */
+.room-empty {
+  display: grid;
+  flex: 1;
+  align-content: center;
+}
+
+/* ── One message ───────────────────────────────────────────────────────────── */
+
+.msg {
+  position: relative;
+  display: flex;
+  gap: var(--s-6);
+  margin: 0 calc(-1 * var(--s-5));
+  padding: var(--s-4) var(--s-5) var(--s-3);
+  border-radius: var(--r-control);
+}
+
+.msg[data-follows] {
+  padding-top: var(--s-1);
+}
+
+/* The time of one that goes on stands where its face would be, for who points at it. */
+.msg[data-follows] > .when {
+  flex: none;
+  width: 2.25rem;
+  color: var(--text-meta);
+  font-size: var(--t-nano);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--l-read);
+  text-align: right;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.msg:is(:hover, :focus-visible, :focus-within)[data-follows] > .when {
+  opacity: 1;
+}
+
+.msg[data-message]:is(:hover, :focus-visible, :has(.msg-acts :focus-visible), :has([data-open])) {
+  background: var(--subtle);
+}
+
+.msg > .face {
+  flex: none;
+  margin-top: var(--s-1);
+}
+
+.msg-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.msg header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-4);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-body);
+}
+
+.msg header > b {
+  color: var(--text);
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.msg-gone {
+  padding: var(--s-3) 0 var(--s-3) var(--talk-in);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.msg-edited {
+  display: block;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+/* What it answers. One line, and the way there. */
+.msg-quotes {
+  display: block;
+  width: 100%;
+  margin: var(--s-1) 0 var(--s-2);
+  padding-left: var(--s-5);
+  overflow: hidden;
+  border-left: 2px solid var(--hairline);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msg-quotes b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* In a window it says what the window is about, so it stands apart from what is asked. */
+.window-inside > .msg-quotes {
+  margin: 0 0 var(--s-6);
+}
+
+.window-inside:has(> .msg-quotes) > :is(.field-line + .choices, .choices + .field-line, .talk-first + .field-line) {
+  margin-top: var(--s-5);
+}
+
+.window-inside:has(> .msg-quotes) > .choices + .talk-first {
+  margin-top: var(--s-3);
+}
+
+button.msg-quotes:hover {
+  border-left-color: var(--border-strong);
+  color: var(--text);
+}
+
+/* Six lines of a long one, then all of it on request. */
+.msg-long:not([data-all]) {
+  max-height: calc(6 * var(--l-read));
+  overflow: hidden;
+}
+
+.msg-long[data-cut] {
+  mask-image: linear-gradient(black calc(100% - var(--l-read)), transparent);
+}
+
+.msg-long + .button {
+  margin-top: var(--s-2);
+}
+
+.msg-files,
+.msg-signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+.msg-files > .chip {
+  max-width: 100%;
+}
+
+.msg-size {
+  color: var(--text-meta);
+}
+
+.msg-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 2.25rem;
+  height: 1.5rem;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--text-subtle);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--l-small);
+}
+
+.msg-sign:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.msg-sign[aria-pressed="true"] {
+  background: var(--selected);
+  box-shadow: none;
+  color: var(--text);
+}
+
+.msg-replies {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  margin: var(--s-2) 0 0 calc(-1 * var(--s-3));
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-chip);
+  color: var(--text-subtle);
+  font-size: var(--t-small);
+  font-weight: 500;
+  line-height: var(--l-list);
+}
+
+.msg-replies:hover {
+  background: var(--selected);
+  color: var(--text);
+}
+
+.msg-replies > .when {
+  color: var(--text-meta);
+  font-weight: 400;
+}
+
+.msg-replies b,
+.lined-thread em {
+  color: var(--text);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.msg-change {
+  margin: var(--s-3) 0;
+}
+
+/* What can be done with it. It lies over the end of the first line and takes no room. */
+.msg-acts {
+  position: absolute;
+  top: calc(-1 * var(--s-5));
+  right: var(--s-4);
+  display: flex;
+  border-radius: var(--r-control);
+  background: var(--popover);
+  box-shadow: var(--shadow-popover);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.msg:is(:hover, :focus-visible, :focus-within) > .msg-acts,
+.msg-acts:has([data-open]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The first one in sight has nothing above it that it could lie over. */
+.talk > li:first-child .msg-acts {
+  top: var(--s-2);
+}
+
+/* It is on its way. The words are as good as sent, and only the line below says that they are not. */
+.msg[data-leaving] .words {
+  color: var(--text-subtle);
+}
+
+/* From here on you have not read it. */
+.msg-new {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  margin: var(--s-5) 0 var(--s-3);
+  color: var(--text);
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: var(--l-small);
+}
+
+.msg-new::before,
+.msg-new::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border-strong);
+}
+
+.msg-new > .button {
+  order: 1;
+}
+
+/* ── The words ─────────────────────────────────────────────────────────────── */
+
+.words {
+  display: grid;
+  gap: var(--s-4);
+  max-width: var(--w-text);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  overflow-wrap: anywhere;
+}
+
+.words > :is(ul, ol) {
+  display: grid;
+  gap: var(--s-1);
+  padding-left: var(--s-8);
+  list-style: disc;
+}
+
+.words > ol {
+  list-style: decimal;
+}
+
+.words > :is(ul, ol) > li::marker {
+  color: var(--text-meta);
+}
+
+.words strong {
+  font-weight: 600;
+}
+
+.words code {
+  padding: 0 var(--s-2);
+  border-radius: var(--r-small);
+  background: var(--hover);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+}
+
+.words pre {
+  max-height: 22rem;
+  padding: var(--s-5) var(--s-6);
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  line-height: var(--l-list);
+  white-space: pre;
+}
+
+.words pre > code {
+  padding: 0;
+  background: none;
+}
+
+.msg:hover .words pre {
+  background: var(--panel);
+}
+
+.words-known,
+.words-web {
+  display: inline;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.1875rem;
+}
+
+.words-known > .mark {
+  display: inline-block;
+  margin-right: var(--s-2);
+  vertical-align: -0.125rem;
+}
+
+:is(.words-known, .words-web):hover {
+  text-decoration-color: currentColor;
+}
+
+.words-name {
+  font-weight: 600;
+}
+
+/* A character that nobody sees, by its number. It must not look like the words around it. */
+.words-hidden {
+  padding: 0 var(--s-2);
+  border-radius: var(--r-small);
+  background: var(--selected);
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--t-tiny);
+  unicode-bidi: isolate;
+}
+
+.words-address {
+  margin-bottom: var(--s-5);
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+  overflow-wrap: anywhere;
+}
+
+.window-inside > .buttons > a.button {
+  text-decoration: none;
+}
+
+/* ── The quiet line below a message ────────────────────────────────────────── */
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-5);
+  margin-top: var(--s-1);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+  overflow-wrap: anywhere;
+}
+
+.under > span {
+  min-width: 0;
+}
+
+.under > .button {
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+}
+
+.under[data-bad] > span {
+  color: var(--state-stuck);
+}
+
+.held > .writing {
+  margin: var(--s-4) 0;
+}
+
+/* ── One line each: a talk of colleagues, steps, a task, a quiet day ───────── */
+
+/* Its sign stands under the faces, and its words under the words. */
+.exchange,
+.lined,
+.lined-thread {
+  margin: var(--s-1) 0;
+}
+
+.exchange-line {
+  display: flex;
+  align-items: center;
+}
+
+.exchange-go,
+.lined-go,
+.lined-thread {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--row-line);
+  padding: var(--s-1) 0 var(--s-1) calc(var(--talk-in) - 0.875rem - var(--s-4));
+  border-radius: var(--r-control);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+  text-align: left;
+}
+
+.exchange-go {
+  flex: 1;
+  width: auto;
+}
+
+:is(.exchange-go, .lined-go, .lined-thread):hover {
+  background: var(--subtle);
+  color: var(--text-subtle);
+}
+
+:is(.exchange-go, .lined-go) > .icon {
+  flex: none;
+  transition: rotate var(--fast) var(--ease);
+}
+
+:is(.exchange-go, .lined-go)[aria-expanded="true"] > .icon {
+  rotate: 90deg;
+}
+
+.exchange-go > .faces {
+  flex: none;
+}
+
+/* One line: the words get shorter, and how it stands does not. */
+.exchange-says {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exchange-go[aria-expanded="true"] > .exchange-says {
+  white-space: normal;
+}
+
+:is(.exchange-says, .lined-go, .lined-thread) b {
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+/* The only part that a colleague wrote. */
+.exchange-says > q {
+  unicode-bidi: isolate;
+  quotes: "“" "”";
+}
+
+.exchange-stands {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+/* The time stands at the end of the line, for all of them below each other. */
+:is(.exchange-go, .lined-thread) > .when {
+  flex: none;
+  margin-left: auto;
+}
+
+.exchange-line > .icon-button {
+  width: var(--row-line);
+  height: var(--row-line);
+  margin-right: calc(-1 * var(--row-line));
+}
+
+.exchange-line > .icon-button:not([data-open]) {
+  color: var(--text-quiet);
+}
+
+.exchange-inside {
+  margin: var(--s-2) 0 var(--s-6) var(--talk-in);
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-box);
+  background: var(--subtle);
+}
+
+.exchange-inside > ol {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.exchange-inside b {
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.exchange-inside .when {
+  margin-left: var(--s-3);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.exchange-inside .words {
+  font-size: var(--t-body);
+  line-height: var(--l-body);
+}
+
+.exchange-means {
+  margin-top: var(--s-6);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.exchange > .under {
+  margin-left: var(--talk-in);
+}
+
+.lined-inside {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 var(--s-5) var(--talk-in);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+}
+
+.lined-inside > li {
+  display: flex;
+  gap: var(--s-5);
+}
+
+.lined-inside .when {
+  flex: none;
+  min-width: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lined-day {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Two quiet days beside each other share the line between them. */
+li:has(> .lined-day) + li > .lined-day {
+  border-top: 0;
+  margin-top: calc(-1 * var(--s-1));
+}
+
+.lined-day-inside {
+  padding-bottom: var(--s-5);
+}
+
+.lined-thread > .mark {
+  flex: none;
+}
+
+.lined-thread > b {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lined-thread > :is(span, em) {
+  flex: none;
+}
+
+/* ── The field ─────────────────────────────────────────────────────────────── */
+
+.say {
+  display: grid;
+}
+
+.say > .under {
+  margin: 0 0 var(--s-4);
+}
+
+.say-which {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+  margin-bottom: var(--s-3);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+}
+
+.say-which > span {
+  flex: 1 1 100%;
+}
+
+.say-answers {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin: 0 var(--s-5);
+  padding: var(--s-1) var(--s-2) var(--s-1) var(--s-5);
+  border-radius: var(--r-control) var(--r-control) 0 0;
+  background: var(--subtle);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.say-answers > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.say-answers b {
+  font-weight: 500;
+}
+
+/* Who reads it, with the way to press that away. They are one thing. */
+.say-whom {
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-width: 100%;
+}
+
+.say-whom > .button {
+  min-width: 0;
+}
+
+.say-whom > .button > span {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.say-whom > .icon-button {
+  width: 1.5rem;
+  margin-left: calc(-1 * var(--s-3));
+}
+
+/* The last answer, beside the work it is about. */
+.last-word {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-1);
+  padding: 0 var(--s-2) var(--s-5);
+}
+
+.last-word-says {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+/* ── The list ──────────────────────────────────────────────────────────────── */
+
+.room-line[data-quiet]:not([data-new]) .rail-name {
+  color: var(--text-quiet);
+}
+
+.room-line[data-new] .rail-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Something in it is for you. The others only have something new. */
+.room-new {
+  display: contents;
+}
+
+.room-new:not([data-for-you]) > .count {
+  background: none;
+  color: var(--text-meta);
+}
+
+.room-elsewhere {
+  padding: var(--s-2) var(--s-5) var(--s-3);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+}
+
+/* On the page of all rooms it stands in line with the field under it. */
+.page .room-elsewhere {
+  padding-inline: 0;
+}
+
+.room-elsewhere > .text-button {
+  color: var(--text);
+}
+
+/* What was said last, and not all of it. */
+.room-list .row-says {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.room-ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.room-ask > .chip[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--text);
+}
+
+/* ── A narrow pane ─────────────────────────────────────────────────────────── */
+
+@container (max-width: 34rem) {
+  .room-work > .truncate,
+  .exchange-go > .when,
+  .lined-thread > .when {
+    display: none;
+  }
+}
+
+@container (max-width: 17rem) {
+  .msg {
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+
+  .msg-gone,
+  .exchange-inside,
+  .lined-inside {
+    margin-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* ── Phone ─────────────────────────────────────────────────────────────────── */
+
+:root[data-view="phone"] {
+  .msg {
+    gap: var(--s-5);
+  }
+
+  /* A finger cannot point. Everything that can be done is behind this one sign. */
+  .msg-acts {
+    top: var(--s-1);
+    right: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .msg-acts > :not([aria-haspopup]) {
+    display: none;
+  }
+
+  .msg-acts > .icon-button {
+    width: var(--touch);
+    height: 2rem;
+    color: var(--text-quiet);
+  }
+
+  .msg[data-follows] > .msg-acts {
+    top: 0;
+  }
+
+  .msg header {
+    padding-right: var(--touch);
+  }
+
+  .exchange-go,
+  .lined-go,
+  .lined-thread {
+    min-height: var(--touch);
+  }
+
+  .exchange-line > .icon-button {
+    width: var(--touch);
+    height: var(--touch);
+    margin-right: calc(-1 * var(--s-5));
+  }
+
+  /* There is room for it once the talk is open. */
+  .exchange:not([data-open]) .exchange-line > .icon-button {
+    display: none;
+  }
+
+  .msg-sign,
+  .room-ask > .chip {
+    height: 2rem;
+  }
+
+  .under > .button,
+  .msg-replies {
+    min-height: 2rem;
+  }
+
+  .under:has(.button) {
+    align-items: center;
+  }
+
+  /* The name stands above it already, in the line of the frame. */
+  .talk-head {
+    min-height: var(--touch);
+    padding: 0 var(--s-4) 0 var(--s-6);
+  }
+
+  .talk-lead:not(:has(.mark)) {
+    display: none;
+  }
+
+  .talk-head h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .talk-bar {
+    padding: 0 var(--s-4) 0 var(--s-5);
+  }
+
+  .talk-who {
+    min-height: var(--touch);
+  }
+}
+
+:root[data-contrast="more"] :is(.msg-sign, .exchange-inside) {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}

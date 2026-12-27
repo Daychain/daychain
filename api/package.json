@@ -1,0 +1,15 @@
+{
+  "name": "@daychain/api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./contract": "./contract.ts",
+    "./operations": "./operations/index.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "../engine/node_modules/.bin/tsc --noEmit"
+  }
+}

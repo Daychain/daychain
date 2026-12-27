@@ -1,0 +1,31 @@
+{
+  "name": "linear",
+  "title": "Linear",
+  "use": "Agents read issues and projects, so that a task has its whole story.",
+  "reads": "Issues, comments, projects and documents that your key can see.",
+  "changes": "As set up here, nothing.",
+  "words": ["issues", "tickets", "projects", "tracker", "planning"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.linear.app/mcp/readonly"},
+  "asks": [],
+  "signIn": {
+    "kind": "key",
+    "suggest": "LINEAR",
+    "put": {"header": "authorization", "before": "Bearer "},
+    "url": "https://linear.app/settings/account/security",
+    "steps": ["Make a key that may only read.", "Limit it to the teams that agents need."],
+    "check": {"method": "GET", "url": "https://mcp.linear.app/mcp/readonly"}
+  },
+  "tools": {},
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "Linear does not list its tools on its pages. After it was tried you see them here and choose.",
+    "Issues can hold text by people outside, for example from a form or an e-mail.",
+    "To let agents write a comment after your yes, take \"/readonly\" out of the address and make a key that may write."
+  ],
+  "sources": [
+    "https://linear.app/docs/mcp"
+  ],
+  "tried": null
+}

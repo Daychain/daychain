@@ -1,0 +1,12 @@
+{
+  "name": "daychain-shell",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "bundle": "tauri build --ci --bundles app --config src-tauri/tauri.bundle.conf.json -- --locked"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

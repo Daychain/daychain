@@ -1,0 +1,6 @@
+#!/bin/sh
+# Starts daychaind, the Daychain control plane. Needs Bun (https://bun.sh).
+# Usage: tools/daychaind serve | token | pair | status. Run it without arguments for help.
+set -e
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+exec bun "$root/server/src/main.ts" "$@"

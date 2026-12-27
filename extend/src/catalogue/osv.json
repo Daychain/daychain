@@ -1,0 +1,26 @@
+{
+  "name": "osv",
+  "title": "Known weaknesses (OSV)",
+  "use": "Agents look whether a package has known weaknesses before they add it.",
+  "reads": "Public reports about weaknesses in open-source packages.",
+  "changes": "Nothing.",
+  "words": ["security", "vulnerability", "cve", "ghsa", "packages", "dependencies", "audit", "npm", "pypi"],
+  "kind": "own",
+  "start": {"url": "https://api.osv.dev/"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "check_package": {"does": "Looks for known weaknesses of one package", "effect": "read", "heavy": false, "about": "dependency", "on": true},
+    "check_packages": {"does": "Looks for known weaknesses of up to 100 packages", "effect": "read", "heavy": false, "about": "dependency", "on": true},
+    "get_weakness": {"does": "Reads all about one weakness", "effect": "read", "heavy": false, "about": "dependency", "on": true}
+  },
+  "strangers": true,
+  "licence": "Apache-2.0",
+  "mind": [
+    "The names and versions of the packages you use go there."
+  ],
+  "sources": [
+    "https://google.github.io/osv.dev/api/"
+  ],
+  "tried": {"at": "2026-12-27", "version": "Daychain's own", "what": "called"}
+}

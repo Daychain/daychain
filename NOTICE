@@ -1,0 +1,80 @@
+Daychain
+Copyright 2026 The Daychain authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+------------------------------------------------------------------------
+
+This product includes design values adapted from Buzz.
+
+  Project:   Buzz (https://github.com/block/buzz)
+  Copyright: Copyright 2026 Block, Inc.
+  Licence:   Apache License, Version 2.0
+             (http://www.apache.org/licenses/LICENSE-2.0)
+
+What was adapted, in app/src/styles/tokens.css:
+
+  - the neutral colour ramp for dark and light surfaces, borders and text;
+  - the citrus colour steps used for the accent and its hover, pressed
+    and tint values;
+  - the green, amber and red steps used for status and for added and
+    removed lines;
+  - the type roles (sizes, line heights and the two weights) and the
+    easing curve for motion.
+
+These values were changed: they are mapped to a smaller set of roles with
+new names, several were re-tuned for contrast, and they are combined with
+values that are original to this project. No Buzz source code, component,
+name, logo, icon or image is included.
+
+------------------------------------------------------------------------
+
+This product includes the schemas of the Open Factory Spec, unchanged.
+
+  Project:   Open Factory Spec 0.2.0
+             (https://github.com/warpdotdev/open-factory-spec)
+  Commit:    131a6e04ef01c287967a0470a55a9cf48b05b907
+  Copyright: Copyright (c) 2026 Warp
+  Licence:   MIT License, in factory/spec/0.2.0/LICENSE
+
+What was copied: the twelve JSON Schema files in
+factory/spec/0.2.0/schemas. Nothing else of that project is included.
+Daychain is a separate project and is not endorsed by Warp.
+
+------------------------------------------------------------------------
+
+The QR code of the app, in app/src/people/qr.ts, follows a library that
+others made.
+
+  Project:   QR Code generator library, by Project Nayuki
+             (https://www.nayuki.io/page/qr-code-generator-library)
+  Copyright: Copyright (c) Project Nayuki
+  Licence:   MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------
+
+The program also carries packages that others made, among them the client
+of the Model Context Protocol and what it needs. Each of them with its
+licence is inside the program: `daychain licences` prints them.
+
+------------------------------------------------------------------------
+
+Claude, Codex, GitHub, Warp, Factory, Droid and Buzz belong to their owners. Daychain is not affiliated with them.

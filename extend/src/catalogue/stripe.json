@@ -1,0 +1,31 @@
+{
+  "name": "stripe",
+  "title": "Stripe",
+  "use": "Agents look up how Stripe works, and read payments when you turn that on.",
+  "reads": "The form of its interface. Payments and customers only when you turn it on.",
+  "changes": "Money and customers, each after your yes. All of it is off.",
+  "words": ["payments", "billing", "money", "subscriptions", "invoices"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.stripe.com/"},
+  "asks": [],
+  "signIn": {"kind": "sign_in", "ways": ["browser", "paste"], "scopes": ["mcp"], "clients": ["registered"]},
+  "tools": {
+    "stripe_api_details": {"does": "Reads how a part of Stripe is used", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "stripe_api_read": {"does": "Reads payments, customers and the like", "effect": "read", "heavy": false, "about": "data_policy", "on": false},
+    "stripe_api_write": {"does": "Changes something at Stripe", "effect": "change", "heavy": true, "about": "spend_limit", "on": false},
+    "send_money": {"does": "Sends money", "effect": "change", "heavy": true, "about": "spend_limit", "on": false},
+    "transfer_money": {"does": "Moves money", "effect": "change", "heavy": true, "about": "spend_limit", "on": false},
+    "convert_currency": {"does": "Changes money into another currency", "effect": "change", "heavy": true, "about": "spend_limit", "on": false},
+    "setup_recipient": {"does": "Adds somebody who can receive money", "effect": "change", "heavy": true, "about": "spend_limit", "on": false}
+  },
+  "strangers": true,
+  "licence": "MIT",
+  "mind": [
+    "Sign in to a sandbox of Stripe, not to the live account.",
+    "Data of customers and payments is personal. It then goes to the model you use."
+  ],
+  "sources": [
+    "https://docs.stripe.com/mcp"
+  ],
+  "tried": null
+}

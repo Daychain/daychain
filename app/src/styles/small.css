@@ -1,0 +1,33 @@
+/* What changes where there is very little room: a phone with the largest text. This file comes last, so it has the last word. */
+
+@container pane (max-width: 17rem) {
+  .column-header {
+    padding-inline: var(--s-1);
+    gap: 0;
+  }
+
+  .tab-choice {
+    gap: var(--s-2);
+    padding-inline: var(--s-2);
+  }
+
+  .tab-choice > :first-child:not(.truncate) {
+    display: none;
+  }
+}
+
+/* In a very narrow pane the name is what matters. */
+@container finder (max-width: 17rem) {
+  .found {
+    height: auto;
+    padding-block: var(--s-4);
+  }
+
+  .found-name {
+    white-space: normal;
+  }
+
+  .found-says {
+    display: none;
+  }
+}

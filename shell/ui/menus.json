@@ -1,0 +1,585 @@
+[
+ {
+  "name": "app",
+  "items": [
+   {
+    "id": "app.settings",
+    "title": "Settings",
+    "key": "mod+,"
+   },
+   {
+    "id": "app.devices",
+    "title": "Signed-in devices"
+   },
+   {
+    "id": "app.record",
+    "title": "Record of changes"
+   }
+  ]
+ },
+ {
+  "name": "file",
+  "items": [
+   {
+    "id": "chat.new",
+    "title": "New talk with Quin",
+    "key": "mod+n"
+   },
+   {
+    "id": "tab.new",
+    "title": "New tab",
+    "key": "mod+t"
+   },
+   {
+    "id": "window.new",
+    "title": "New window"
+   },
+   {
+    "line": true
+   },
+   {
+    "id": "project.add",
+    "title": "Add a project"
+   },
+   {
+    "line": true
+   },
+   {
+    "id": "tab.close",
+    "title": "Close the tab",
+    "key": "mod+w",
+    "off": true
+   },
+   {
+    "id": "tab.reopen",
+    "title": "Bring back the closed tab",
+    "key": "shift+mod+t",
+    "off": true
+   },
+   {
+    "line": true
+   },
+   {
+    "id": "app.leave",
+    "title": "Sign out"
+   }
+  ]
+ },
+ {
+  "name": "edit",
+  "items": [
+   {
+    "id": "page.find",
+    "title": "Find in this window",
+    "key": "mod+f"
+   }
+  ]
+ },
+ {
+  "name": "view",
+  "items": [
+   {
+    "id": "rail.toggle",
+    "title": "Show or hide the column",
+    "key": "mod+b",
+    "off": true
+   },
+   {
+    "id": "look.theme",
+    "title": "Dark or light"
+   },
+   {
+    "id": "look.larger",
+    "title": "Larger text",
+    "key": "mod+="
+   },
+   {
+    "id": "look.smaller",
+    "title": "Smaller text",
+    "key": "mod+-"
+   },
+   {
+    "id": "look.normal",
+    "title": "Normal text size",
+    "key": "mod+0"
+   }
+  ]
+ },
+ {
+  "name": "Go",
+  "items": [
+   {
+    "id": "box.open",
+    "title": "Find or do anything",
+    "key": "mod+k"
+   },
+   {
+    "id": "go.tasks",
+    "title": "Tasks"
+   },
+   {
+    "id": "go.changes",
+    "title": "Changes"
+   },
+   {
+    "id": "go.team",
+    "title": "What everybody says"
+   },
+   {
+    "id": "go.settings",
+    "title": "How this project is set up"
+   },
+   {
+    "id": "go.spend",
+    "title": "Spend"
+   },
+   {
+    "id": "go.back",
+    "title": "Back",
+    "key": "mod+[",
+    "off": true
+   },
+   {
+    "id": "go.forward",
+    "title": "Forward",
+    "key": "mod+]",
+    "off": true
+   },
+   {
+    "id": "go.connections",
+    "title": "Connections"
+   },
+   {
+    "id": "go.vault",
+    "title": "Vault"
+   },
+   {
+    "id": "go.automations",
+    "title": "Automations"
+   },
+   {
+    "id": "go.every",
+    "title": "Every operation"
+   },
+   {
+    "id": "go.factories",
+    "title": "Factories"
+   },
+   {
+    "id": "go.projects",
+    "title": "Projects"
+   },
+   {
+    "id": "go.factory",
+    "title": "How this factory works"
+   },
+   {
+    "id": "go.foryou",
+    "title": "For you"
+   },
+   {
+    "id": "go.home",
+    "title": "Home",
+    "key": "shift+mod+h"
+   },
+   {
+    "id": "go.improvements",
+    "title": "Improvements"
+   },
+   {
+    "id": "go.github",
+    "title": "GitHub"
+   },
+   {
+    "id": "go.messages",
+    "title": "Messages"
+   },
+   {
+    "id": "go.people",
+    "title": "People"
+   },
+   {
+    "id": "go.guests",
+    "title": "Outside agents"
+   },
+   {
+    "id": "go.live",
+    "title": "Live"
+   },
+   {
+    "id": "go.version",
+    "title": "Version and copies"
+   },
+   {
+    "id": "go.help",
+    "title": "Help"
+   },
+   {
+    "id": "go.setting",
+    "title": "All settings"
+   },
+   {
+    "id": "go.start",
+    "title": "A new project"
+   },
+   {
+    "id": "go.colleagues",
+    "title": "Team"
+   },
+   {
+    "id": "go.trouble",
+    "title": "What is wrong"
+   },
+   {
+    "id": "go.work",
+    "title": "Work"
+   },
+   {
+    "line": true
+   },
+   {
+    "id": "waits.next",
+    "title": "Go to what waits for you",
+    "key": "shift+mod+a"
+   },
+   {
+    "id": "pause.all",
+    "title": "Pause everything in this factory"
+   },
+   {
+    "id": "improve.report",
+    "title": "Say what is not right, or what you wish"
+   },
+   {
+    "id": "live.log",
+    "title": "What the product wrote",
+    "off": true
+   },
+   {
+    "id": "live.place",
+    "title": "Addresses and where it runs",
+    "off": true
+   },
+   {
+    "id": "report",
+    "title": "Report a problem with Daychain",
+    "key": "shift+mod+r"
+   },
+   {
+    "id": "tour",
+    "title": "Show me around"
+   },
+   {
+    "id": "news",
+    "title": "What is new in Daychain"
+   },
+   {
+    "line": true
+   },
+   {
+    "id": "chat.open",
+    "title": "Talk with Quin"
+   }
+  ]
+ },
+ {
+  "name": "Work",
+  "items": [
+   {
+    "id": "goal.keep",
+    "title": "Keep at the top of the column"
+   },
+   {
+    "id": "work.pause",
+    "title": "Pause the project"
+   },
+   {
+    "id": "work.resume",
+    "title": "Let the project go on",
+    "off": true
+   },
+   {
+    "id": "goal.different",
+    "title": "Say what should be different"
+   },
+   {
+    "id": "goal.pause",
+    "title": "Pause this goal",
+    "off": true
+   },
+   {
+    "id": "goal.resume",
+    "title": "Let this goal go on",
+    "off": true
+   },
+   {
+    "id": "goal.stop",
+    "title": "Stop this goal…"
+   },
+   {
+    "id": "goal.try",
+    "title": "Try it"
+   },
+   {
+    "id": "goal.new",
+    "title": "Say what you want",
+    "key": "ctrl+shift+g"
+   }
+  ]
+ },
+ {
+  "name": "Tab",
+  "items": [
+   {
+    "id": "tab.others",
+    "title": "Close the others",
+    "off": true
+   },
+   {
+    "id": "tab.rename",
+    "title": "Rename the tab",
+    "key": "f2"
+   },
+   {
+    "id": "tab.pin",
+    "title": "Unpin the tab"
+   },
+   {
+    "id": "tab.next",
+    "title": "Next tab",
+    "key": "ctrl+tab"
+   },
+   {
+    "id": "tab.last",
+    "title": "Previous tab",
+    "key": "ctrl+shift+tab"
+   },
+   {
+    "id": "tab.earlier",
+    "title": "Move the tab to the left",
+    "off": true
+   },
+   {
+    "id": "tab.later",
+    "title": "Move the tab to the right"
+   },
+   {
+    "id": "tab.group",
+    "title": "Begin a group with the tab",
+    "off": true
+   },
+   {
+    "id": "tab.join",
+    "title": "Add the tab to “a group”",
+    "off": true
+   },
+   {
+    "id": "tab.ungroup",
+    "title": "Take the tab out of its group",
+    "off": true
+   },
+   {
+    "id": "tab.group-name",
+    "title": "Name the group",
+    "off": true
+   },
+   {
+    "id": "tab.group-fold",
+    "title": "Fold the group",
+    "off": true
+   },
+   {
+    "id": "tab.group-close",
+    "title": "Close the group",
+    "off": true
+   },
+   {
+    "id": "tab.hide",
+    "title": "Hide this page",
+    "off": true
+   },
+   {
+    "id": "tab.window",
+    "title": "Open the tab in a new window"
+   },
+   {
+    "id": "tab.to-left",
+    "title": "Move the tab to the pane at the left",
+    "key": "alt+shift+mod+left"
+   },
+   {
+    "id": "tab.to-right",
+    "title": "Move the tab to the pane at the right",
+    "key": "alt+shift+mod+right"
+   },
+   {
+    "id": "tab.to-up",
+    "title": "Move the tab to the pane above",
+    "key": "alt+shift+mod+up"
+   },
+   {
+    "id": "tab.to-down",
+    "title": "Move the tab to the pane below",
+    "key": "alt+shift+mod+down"
+   },
+   {
+    "id": "tab.link",
+    "title": "Copy a link to this tab"
+   }
+  ]
+ },
+ {
+  "name": "Panes",
+  "items": [
+   {
+    "id": "pane.right",
+    "title": "Split to the right",
+    "key": "mod+d"
+   },
+   {
+    "id": "pane.down",
+    "title": "Split down",
+    "key": "shift+mod+d"
+   },
+   {
+    "id": "pane.full",
+    "title": "Full size",
+    "key": "shift+mod+enter",
+    "off": true
+   },
+   {
+    "id": "pane.talk",
+    "title": "Only the conversation",
+    "key": "alt+mod+b",
+    "off": true
+   },
+   {
+    "id": "pane.go-left",
+    "title": "Go to the pane at the left",
+    "key": "alt+mod+left",
+    "off": true
+   },
+   {
+    "id": "pane.go-right",
+    "title": "Go to the pane at the right",
+    "key": "alt+mod+right",
+    "off": true
+   },
+   {
+    "id": "pane.go-up",
+    "title": "Go to the pane above",
+    "key": "alt+mod+up",
+    "off": true
+   },
+   {
+    "id": "pane.go-down",
+    "title": "Go to the pane below",
+    "key": "alt+mod+down",
+    "off": true
+   },
+   {
+    "id": "part.next",
+    "title": "To the next part of the window",
+    "key": "f6"
+   },
+   {
+    "id": "part.before",
+    "title": "To the part before",
+    "key": "shift+f6"
+   },
+   {
+    "id": "pane.back",
+    "title": "Back to the last pane",
+    "off": true
+   },
+   {
+    "id": "pane.grow-left",
+    "title": "Wider to the left",
+    "key": "ctrl+mod+left",
+    "off": true
+   },
+   {
+    "id": "pane.grow-right",
+    "title": "Wider to the right",
+    "key": "ctrl+mod+right",
+    "off": true
+   },
+   {
+    "id": "pane.grow-up",
+    "title": "Taller to the top",
+    "key": "ctrl+mod+up",
+    "off": true
+   },
+   {
+    "id": "pane.grow-down",
+    "title": "Taller to the bottom",
+    "key": "ctrl+mod+down",
+    "off": true
+   },
+   {
+    "id": "pane.even",
+    "title": "Even out",
+    "key": "alt+mod+e",
+    "off": true
+   },
+   {
+    "id": "pane.rename",
+    "title": "Name the pane"
+   },
+   {
+    "id": "pane.close",
+    "title": "Close the pane",
+    "key": "shift+mod+x",
+    "off": true
+   },
+   {
+    "line": true
+   },
+   {
+    "id": "layout.talk",
+    "title": "Arrange: Talk",
+    "key": "alt+mod+1"
+   },
+   {
+    "id": "layout.follow",
+    "title": "Arrange: Follow",
+    "key": "alt+mod+2"
+   },
+   {
+    "id": "layout.review",
+    "title": "Arrange: Review",
+    "key": "alt+mod+3"
+   },
+   {
+    "id": "layout.wide",
+    "title": "Arrange: Wide",
+    "key": "alt+mod+4"
+   },
+   {
+    "id": "layout.keep",
+    "title": "Keep this arrangement"
+   },
+   {
+    "id": "layout.begin",
+    "title": "Arrange as it was in the beginning",
+    "off": true
+   },
+   {
+    "id": "layout.back",
+    "title": "Put back as it was",
+    "key": "alt+mod+z",
+    "off": true
+   }
+  ]
+ },
+ {
+  "name": "help",
+  "items": [
+   {
+    "id": "app.keys",
+    "title": "All keys",
+    "key": "mod+/"
+   }
+  ]
+ }
+]

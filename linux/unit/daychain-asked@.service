@@ -1,0 +1,19 @@
+# Does what factory %i asks of its server. Runs as administrator, knows six requests and no
+# others, and takes a program only with Daychain's signature. Written by server:install.
+
+[Unit]
+Description=Do what Daychain factory %i asks of its server
+After=local-fs.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/opt/daychain/bin/daychain server:asked --factory %i
+# Killed in the middle, it comes back to say how it ended.
+Restart=on-failure
+RestartSec=3
+RestartSteps=5
+RestartMaxDelaySec=5min
+Nice=10
+IOSchedulingClass=idle
+UMask=0077

@@ -1,0 +1,222 @@
+/* Lines of a list, and what was agreed, point by point. It comes with Row.tsx and Points.tsx, so it is only there once a screen has one. */
+
+/* The words of a row stand under the words of the page, and its ground reaches a little further. */
+.rows {
+  margin: 0 calc(-1 * var(--s-5));
+}
+
+.row-line {
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-control);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.row-line:has(> .row:not(.row-still)):is(:hover, :focus-within) {
+  background: var(--hover);
+}
+
+.row-line[data-selected] {
+  background: var(--selected);
+}
+
+.row-full {
+  flex: 1;
+  align-items: flex-start;
+  gap: var(--s-5);
+  min-width: 0;
+  height: auto;
+  min-height: var(--row);
+  /* One line stands in the middle, and what is in front of it stays at the first line of several. */
+  padding: max(var(--s-4), (var(--row) - var(--l-body)) / 2) var(--s-5);
+}
+
+.row-full,
+.row-full:is(:hover, :active, [aria-current]) {
+  background: none;
+}
+
+.row-lead {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 0.875rem;
+  min-height: var(--l-body);
+  color: var(--text-meta);
+}
+
+.row-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title,
+.row-says {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* Titles are other people's words, and one of them does not push the rest of a list away. The whole of it stands on its own page. */
+.row-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.row-says {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  overflow: hidden;
+}
+
+.row-says,
+.row-end {
+  color: var(--text-meta);
+}
+
+.row-end {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  gap: var(--s-5);
+  white-space: nowrap;
+}
+
+.row-act {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding-right: var(--s-3);
+}
+
+.row-act .icon-button {
+  opacity: 0;
+}
+
+.row-line:is(:hover, :focus-within) .icon-button,
+.row-act .icon-button[data-open] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .row-act .icon-button {
+    opacity: 1;
+  }
+}
+
+@container (max-width: 34rem) {
+  .row-end .when,
+  .row-end .faces {
+    display: none;
+  }
+}
+
+/* ── What was agreed, point by point ───────────────────────────────────────── */
+
+.points {
+  border-top: 1px solid var(--hairline);
+}
+
+.points > li {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.point {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  width: 100%;
+  min-height: var(--row);
+  padding: max(var(--s-4), (var(--row) - var(--l-body)) / 2) 0;
+}
+
+.point > .mark {
+  margin-top: 0.1875rem;
+}
+
+.point-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+button.point:hover .point-title {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+
+.point-how {
+  flex: none;
+  max-width: 50%;
+  color: var(--text-meta);
+  text-align: right;
+}
+
+.point > .icon {
+  margin-top: 0.1875rem;
+  color: var(--text-meta);
+}
+
+.point-turn,
+.fold-name .icon {
+  transition: transform var(--fast) var(--ease);
+}
+
+.point[aria-expanded="true"] .point-turn,
+.fold-name[aria-expanded="true"] .icon {
+  transform: rotate(90deg);
+}
+
+.point-proof {
+  padding: var(--s-2) 0 var(--s-7) 1.5rem;
+  color: var(--text-subtle);
+}
+
+.point-marks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* No room for both: how it was seen goes below the promise. */
+@container (max-width: 34rem) {
+  .point {
+    flex-wrap: wrap;
+  }
+
+  .point-title {
+    flex-basis: calc(100% - 4rem);
+  }
+
+  .point-how {
+    order: 1;
+    flex: 1 0 100%;
+    max-width: none;
+    margin-top: calc(-1 * var(--s-4));
+    padding-left: 1.5rem;
+    text-align: left;
+  }
+}
+
+/* ── More than a shade ─────────────────────────────────────────────────────── */
+
+:root[data-contrast="more"] .row-line[data-selected] {
+  outline: 1px solid var(--text);
+  outline-offset: -1px;
+}
+
+:root[data-contrast="more"] .row-line > .row-full:not(:focus-visible) {
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  .row-line[data-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

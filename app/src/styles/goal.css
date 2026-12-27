@@ -1,0 +1,711 @@
+/* A goal and its parts. It comes with the parts of src/goal/, so it is only there once one of them is. */
+
+/* One part in its pane: what is in it scrolls, and the field to write in stays at the bottom. */
+.goal-pane {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.goal-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.goal-body .last-heard {
+  margin-bottom: var(--s-6);
+}
+
+.goal-foot {
+  flex: none;
+  width: 100%;
+  max-width: calc(var(--w-text) + 2 * var(--s-9));
+  margin: 0 auto;
+  padding: 0 var(--s-9) var(--s-7);
+}
+
+.goal-quiet:has(> .mark) {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.goal-quiet {
+  margin-top: var(--s-6);
+  color: var(--text-meta);
+}
+
+/* Why nothing new begins in the whole project. */
+.goal-held {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  margin: var(--s-4) 0;
+  color: var(--text-subtle);
+}
+
+.goal-held .mark {
+  flex: none;
+  align-self: start;
+  margin-top: var(--s-1);
+}
+
+/* What became of something that was sent, when it is not simply done. */
+.goal-outcome {
+  margin: var(--s-5) 0;
+  color: var(--text-subtle);
+}
+
+/* What the factory does only after a proven yes: what it would do, the code, and the way there. */
+.goal-foot > .goal-outcome {
+  margin: 0 0 var(--s-5);
+}
+
+/* Who and when: a small face and one line. */
+.goal-by {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  color: var(--text-meta);
+}
+
+.goal-by > .face {
+  flex: none;
+}
+
+.goal-by > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.goal-lead {
+  color: var(--text-subtle);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.goal-lead + .section {
+  margin-top: var(--s-9);
+}
+
+.goal-bullets {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.goal-bullets > li {
+  position: relative;
+  padding-left: var(--s-7);
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+
+.goal-bullets > li::before {
+  content: "";
+  position: absolute;
+  top: 0.5625rem;
+  left: var(--s-2);
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: var(--r-pill);
+  background: var(--text-meta);
+}
+
+/* ── The result ────────────────────────────────────────────────────────────── */
+
+.goal-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-9);
+  margin-bottom: var(--s-8);
+}
+
+.goal-hero-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-hero-words > p {
+  color: var(--text-subtle);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  text-wrap: pretty;
+}
+
+.goal-shots {
+  display: flex;
+  flex: none;
+  gap: var(--s-5);
+  max-width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.goal-shots > .picture {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.goal-shots > .picture-window {
+  width: 20rem;
+}
+
+/* Several stand beside each other and their words below them. */
+.goal-hero:is([data-count="2"], [data-count="3"]) {
+  flex-direction: column;
+  gap: var(--s-7);
+}
+
+.goal-hero[data-count="2"] .picture-window,
+.goal-hero[data-count="3"] .picture-window {
+  flex: 1 0 13rem;
+  max-width: 15rem;
+}
+
+/* Something in a page or a talk that leads on: a question, a list, a change. */
+.goal-leads {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: var(--s-4);
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-box);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  text-align: left;
+}
+
+.goal-leads:hover {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.goal-leads > .icon {
+  flex: none;
+  color: var(--text-meta);
+}
+
+.goal-leads > .mark {
+  flex: none;
+}
+
+.goal-leads > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.goal-leads b {
+  display: block;
+  font-weight: 500;
+}
+
+.goal-leads b + span {
+  display: block;
+  color: var(--text-meta);
+}
+
+.goal-leads + .section {
+  margin-top: var(--s-9);
+}
+
+/* What was seen for one point. */
+.goal-proof {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-7);
+}
+
+.goal-proof > .picture {
+  flex: none;
+}
+
+.goal-proof > .picture-window {
+  width: 11rem;
+}
+
+.goal-proof > .picture-phone {
+  width: 7rem;
+}
+
+.goal-proof-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-proof-words > .goal-by {
+  margin-top: var(--s-4);
+}
+
+.goal-proof-none {
+  margin-top: var(--s-4);
+}
+
+.goal-proof-repairs {
+  margin-top: var(--s-6);
+}
+
+.goal-lines {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.goal-lines > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-4);
+  color: var(--text-meta);
+}
+
+.goal-proof-text {
+  max-height: 60vh;
+  padding: var(--s-6);
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  font: var(--t-small) / var(--l-list) var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.goal-next {
+  display: grid;
+  gap: var(--s-3);
+  counter-reset: step;
+}
+
+.goal-next > li {
+  display: flex;
+  gap: var(--s-5);
+  color: var(--text-subtle);
+  counter-increment: step;
+}
+
+.goal-next > li::before {
+  content: counter(step);
+  min-width: 0.875rem;
+  color: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-wish {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.goal-wish::before {
+  content: "“";
+}
+
+.goal-wish::after {
+  content: "”";
+}
+
+/* A picture at its full size, over the page. */
+.sheet-center .goal-large {
+  width: min(72rem, 100%);
+  max-height: 100%;
+}
+
+.goal-large-inside {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.goal-large-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-6) var(--s-6) var(--s-6) var(--s-8);
+}
+
+.goal-large-head h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-ask);
+  font-weight: 600;
+  line-height: var(--l-ask);
+  overflow-wrap: anywhere;
+}
+
+.goal-large-count {
+  color: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.goal-large-picture {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--s-8);
+  overflow-y: auto;
+  place-items: start center;
+}
+
+.goal-large-picture > .picture-window {
+  width: 100%;
+}
+
+.goal-large-picture > .picture-phone {
+  width: min(24rem, 100%);
+}
+
+/* All of it, not only its top. */
+.goal-large-picture > .picture > .picture-frame {
+  aspect-ratio: auto;
+  min-height: 12rem;
+}
+
+.goal-large-picture .picture img {
+  height: auto;
+  object-fit: contain;
+}
+
+.goal-large-says {
+  flex: none;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-6) var(--s-8) var(--s-8);
+}
+
+/* ── Plan, task, team ──────────────────────────────────────────────────────── */
+
+.goal-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.goal-tools + .section {
+  margin-top: var(--s-8);
+}
+
+.goal-stands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+}
+
+.goal-job {
+  color: var(--text-meta);
+  font-weight: 400;
+}
+
+.goal-say {
+  display: grid;
+  gap: var(--s-6);
+}
+
+/* ── The talk ──────────────────────────────────────────────────────────────── */
+
+/* A short talk stands at the bottom, beside the field, where the next word will be. */
+.talk-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100%;
+}
+
+.talk-page > .page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: var(--s-7);
+}
+
+.talk-day {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  margin: var(--s-7) 0 var(--s-5);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.talk-day::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--hairline);
+}
+
+.talk > li:first-child > .talk-day {
+  margin-top: 0;
+}
+
+.talk-said {
+  display: flex;
+  gap: var(--s-6);
+  padding: var(--s-5) 0;
+}
+
+.talk-said > .face {
+  flex: none;
+}
+
+.talk-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.talk-said header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-4);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-body);
+}
+
+.talk-said header > b {
+  color: var(--text);
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+/* Which piece of work it is about. A quiet word that leads there. */
+.talk-task {
+  position: relative;
+  min-width: 0;
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.talk-task:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+}
+
+/* A finger needs more room than the word has. */
+.talk-task::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--s-4)) 0;
+}
+
+.talk-text {
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  overflow-wrap: anywhere;
+}
+
+.talk-plain {
+  white-space: pre-line;
+}
+
+/* What nobody said, such as what came of trying every point, stands under the words and not at their edge. */
+.talk-page {
+  --talk-in: calc(2.25rem + var(--s-6));
+}
+
+.talk > li > .goal-leads,
+.talk > li > .goal-tried {
+  width: calc(100% - var(--talk-in));
+  margin: var(--s-4) 0 var(--s-5) var(--talk-in);
+}
+
+.goal-asks {
+  margin: var(--s-5) 0;
+}
+
+/* What waits in a talk stands under the words, as if somebody had just asked it. */
+.talk-page > .page > :is(.goal-asks, .goal-leads) {
+  width: auto;
+  margin-left: var(--talk-in);
+}
+
+.talk-page .goal-asks > .ask {
+  padding: var(--s-7);
+}
+
+.goal-tried {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-6);
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-box);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+/* So small that only the sign has room. */
+.goal-tried-picture .picture-none > span:last-child {
+  display: none;
+}
+
+.goal-tried-picture {
+  flex: none;
+  width: 6rem;
+}
+
+.goal-tried-picture > .picture {
+  width: 100%;
+}
+
+.goal-tried-words {
+  display: grid;
+  flex: 1 1 10rem;
+  gap: var(--s-3);
+}
+
+.goal-tried-words > b {
+  font-weight: 500;
+}
+
+.goal-tried-words > span:last-child {
+  color: var(--text-meta);
+}
+
+/* The way to the latest stands above the field, on the line of the words. */
+.talk-down {
+  position: absolute;
+  right: var(--s-8);
+  bottom: var(--s-7);
+  z-index: 1;
+  display: grid;
+  border-radius: var(--r-control);
+  background: var(--popover);
+  box-shadow: var(--shadow-popover);
+}
+
+.talk-down[data-foot] {
+  bottom: 8rem;
+}
+
+.talk-earlier {
+  display: grid;
+  justify-items: center;
+  margin-bottom: var(--s-4);
+}
+
+/* Whose talk it is, or what it is about. It stands at the top, also above a short talk. */
+.talk-page > .page > :is(.colleague-head, .talk-about) {
+  margin-bottom: auto;
+  padding-bottom: var(--s-7);
+}
+
+.talk-about,
+.talk-first {
+  color: var(--text-meta);
+}
+
+.talk-first {
+  margin-bottom: var(--s-6);
+}
+
+/* ── A narrow pane ─────────────────────────────────────────────────────────── */
+
+@container (max-width: 38rem) {
+  .goal-hero {
+    flex-direction: column;
+    gap: var(--s-7);
+  }
+}
+
+@container (max-width: 28rem) {
+  .goal-tried-picture {
+    width: 4.5rem;
+  }
+
+  .goal-tried-words {
+    flex-basis: 7rem;
+  }
+
+  .goal-proof {
+    flex-direction: column;
+    gap: var(--s-5);
+  }
+}
+
+/* So narrow, or with letters so large, that nothing has room beside something else any more. */
+@container (max-width: 17rem) {
+  .talk-page > .page > :is(.goal-asks, .goal-leads) {
+    margin-left: 0;
+  }
+
+  .talk > li > .goal-leads,
+  .talk > li > .goal-tried {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .talk-said {
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+
+  .goal-foot {
+    padding: 0 var(--s-5) var(--s-5);
+  }
+
+  .goal-foot .writing-foot {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .goal-foot .writing-reader {
+    flex-basis: 100%;
+  }
+}
+
+/* ── Phone ─────────────────────────────────────────────────────────────────── */
+
+:root[data-view="phone"] {
+  .goal-foot {
+    padding: 0 var(--s-6) var(--s-5);
+  }
+
+  .goal-leads {
+    min-height: var(--touch);
+  }
+
+  .talk-page {
+    --talk-in: calc(2.25rem + var(--s-5));
+  }
+
+  .talk-said {
+    gap: var(--s-5);
+  }
+
+  .talk-page .goal-asks > .ask {
+    padding: var(--s-5);
+  }
+
+  /* The field is one line until it is touched. Who reads it can be chosen after that. */
+  .goal-foot .writing[data-empty]:not(:focus-within) .button {
+    display: none;
+  }
+}
+
+:root[data-contrast="more"] :is(.goal-leads, .goal-tried) {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}

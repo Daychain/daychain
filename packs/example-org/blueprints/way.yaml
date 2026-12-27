@@ -1,0 +1,7 @@
+extends: { source: daychain/daychain@v0.1.0, path: packs/daychain, name: way }
+staffing: { review: reviewer, sign: signer }
+gateOverrides:
+  land:
+    a_look_first:
+      prompt: Show what changes for a customer, in a picture or three sentences. Ask whether it may go in.
+      outputs: "'yes', or 'send back' with a reason."

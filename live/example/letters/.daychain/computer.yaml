@@ -1,0 +1,11 @@
+image: oven/bun:1.4.5
+workdir: /work
+services:
+  - name: web
+    command: ["bun", "web.ts"]
+    port: 3000
+    ready: /ready
+    readySeconds: 30
+  - name: worker
+    command: ["bun", "worker.ts"]
+limits: { memoryMb: 192, cpus: 1, pids: 64, minutes: 10 }

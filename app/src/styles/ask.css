@@ -1,0 +1,436 @@
+/* What waits for a person, and what became of the answer. It comes with the files of ask/, so it is only there once a screen has one. */
+
+.ask {
+  min-width: 0;
+  padding: var(--s-8);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+  container-type: inline-size;
+}
+
+.ask:focus {
+  outline: none;
+}
+
+.ask:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: -2px;
+}
+
+.ask h3 {
+  font-size: var(--t-ask);
+  font-weight: 600;
+  line-height: var(--l-ask);
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.ask-from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-4);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.ask-from > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The point between two of them. */
+.ask-from > i {
+  flex: none;
+  width: 0.125rem;
+  height: 0.125rem;
+  border-radius: var(--r-pill);
+  background: currentColor;
+}
+
+.ask-goal {
+  /* High enough to hit, and the line stays where it stood. */
+  margin-block: -0.25rem;
+  padding-block: 0.25rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: var(--r-small);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.1875rem;
+  overflow-wrap: anywhere;
+}
+
+.ask-goal:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.ask-why,
+.ask-text {
+  margin-top: var(--s-3);
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+
+/* The words of an agent, with its own line breaks. */
+.ask-text {
+  white-space: pre-line;
+}
+
+.ask-news {
+  margin-top: var(--s-6);
+  padding-left: var(--s-6);
+  border-left: 2px solid var(--text);
+  overflow-wrap: anywhere;
+}
+
+.ask-news b,
+.ask-goes b {
+  font-weight: 500;
+}
+
+.ask .choices,
+.ask > .ask-own {
+  margin-top: var(--s-7);
+}
+
+.ask-own {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.ask-own .field {
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.ask-goes {
+  margin-top: var(--s-6);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  overflow-wrap: anywhere;
+}
+
+.ask .fold {
+  margin-top: var(--s-6);
+}
+
+/* What a yes sends to a service outside, word for word. A long text scrolls in itself, so the answers stay near. */
+.ask-sends {
+  display: grid;
+  gap: var(--s-5);
+  margin-top: var(--s-5);
+  overflow-wrap: anywhere;
+}
+
+.ask-does {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.ask-sends dl {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.ask-sends dt {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.ask-sends dt span::before {
+  content: " · ";
+}
+
+.ask-sends dd {
+  max-height: 16rem;
+  margin-top: var(--s-2);
+  padding-left: var(--s-6);
+  border-left: 2px solid var(--border-strong);
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.ask-mind {
+  color: var(--text-subtle);
+}
+
+/* ── Agreeing with a list ──────────────────────────────────────────────────── */
+
+.agree-list {
+  margin-top: var(--s-6);
+}
+
+.agree-point {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.agree-at {
+  min-width: 1rem;
+  color: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--l-list);
+}
+
+.agree-point textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--row);
+  padding: calc((var(--row) - var(--l-list)) / 2) var(--s-2);
+  border: 0;
+  border-radius: var(--r-small);
+  background: none;
+  line-height: var(--l-list);
+  resize: none;
+  overflow: hidden;
+}
+
+.agree-point textarea:not(:read-only):hover {
+  background: var(--hover);
+}
+
+:root[data-view="phone"] {
+  /* Smaller letters make the page of an iPhone jump closer when a field is touched. */
+  .agree-point textarea {
+    font-size: max(1rem, 1em);
+    line-height: 1.4;
+  }
+}
+
+.agree-gone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.agree-add {
+  display: flex;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+
+.agree-add > .field-line {
+  flex: 1;
+}
+
+.agree-how {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.agree-how b {
+  display: block;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.ask-open {
+  color: var(--text-meta);
+}
+
+.ask-open {
+  margin-top: var(--s-7);
+}
+
+.ask-open h4 {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.ask-open li {
+  margin-top: var(--s-2);
+  overflow-wrap: anywhere;
+}
+
+/* ── What became of the answer ─────────────────────────────────────────────── */
+
+.ask-mine {
+  margin-top: var(--s-4);
+  font-size: var(--t-read);
+  font-weight: 500;
+  line-height: var(--l-read);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.ask-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-8);
+  margin-top: var(--s-6);
+  color: var(--text-meta);
+}
+
+.ask-steps > li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.ask-steps > li[data-done] {
+  color: var(--text);
+}
+
+/* Pressed, and it still waits for a proof that it is you. */
+.ask-needs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  margin-top: var(--s-6);
+  padding-left: var(--s-6);
+  border-left: 2px solid var(--text);
+}
+
+.ask-needs b {
+  font-weight: 500;
+}
+
+/* In a talk it stands below the words of who asked, and those say why. */
+.ask-in-talk {
+  margin-top: var(--s-5);
+}
+
+.ask-settled {
+  margin-top: var(--s-5);
+  color: var(--text-meta);
+}
+
+.ask-settled b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── A request, a proposal, new rules ──────────────────────────────────────── */
+
+.ask-facts {
+  margin-top: var(--s-7);
+}
+
+.ask-facts li + li {
+  margin-top: var(--s-2);
+}
+
+.ask-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+  margin-top: var(--s-6);
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.ask-code strong {
+  font: 500 var(--t-title) / var(--l-title) var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+/* What is said beside the button for a yes: where else it waits, and what is missing here. */
+.ask-elsewhere {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  max-width: 62ch;
+  margin-top: var(--s-4);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+.ask-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-6);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.ask-command code {
+  color: var(--text);
+  font-family: var(--font-mono);
+  user-select: all;
+}
+
+.ask-list {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+
+.ask-list > li {
+  padding-left: var(--s-6);
+  border-left: 2px solid var(--border-strong);
+  overflow-wrap: anywhere;
+}
+
+/* ── All of it ─────────────────────────────────────────────────────────────── */
+
+/* The words of the card stand under the words of the rows. */
+.waits > .ask {
+  margin: var(--s-4) calc(-1 * var(--s-5));
+}
+
+.ask-unknown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  margin-bottom: var(--s-6);
+  color: var(--text-subtle);
+}
+
+.ask-unknown > span:not(.mark) {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.ask-unknown b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── The phone ─────────────────────────────────────────────────────────────── */
+
+/* One thumb: the answer is as wide as the screen, and what else can be done stands below it. */
+:root[data-view="phone"] .ask {
+  padding: var(--s-7);
+}
+
+/* One below the other, or the last of the three would stand alone in a second line. */
+:root[data-view="phone"] .ask-steps {
+  flex-direction: column;
+}
+
+:root[data-view="phone"] .ask .button:is(.button-answer, .button-primary) {
+  width: 100%;
+}
+
+/* The window for a yes lies over everything, so it has the ground of what lies over a page. */
+.sheet-center .ask-window {
+  background: var(--popover);
+}

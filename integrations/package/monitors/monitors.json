@@ -1,0 +1,8 @@
+[
+  {
+    "name": "daychain",
+    "command": "command -v daychain >/dev/null 2>&1 && daychain watch --lines || true",
+    "description": "Tells when the factory needs the person or has finished a goal",
+    "when": "on-skill-invoke:daychain"
+  }
+]

@@ -1,0 +1,13 @@
+schemaVersion: "0.2.0"
+displayName: Daychain, the factory in the box
+bundles:
+  # What a new project takes.
+  standard:
+    blueprints: [way]
+    settings: [standard]
+    workers: [foreman, explorer, planner, tester, coder, senior, reviewer, signer, rescuer, user_tester]
+    runners: [node, python, rust]
+    skills: [cutting-a-goal, designing-a-screen, failing-test-first, finding-the-cases, guarding-the-edges, handing-over, making-skills, reporting-a-finding, tracing-a-change, trying-it-like-a-customer, updating-dependencies]
+  # Judges finished work and costs a little on every run. Daychain shows these and does not run them yet.
+  measuring:
+    scorers: [honest-handover, useful-review, right-question]

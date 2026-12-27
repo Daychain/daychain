@@ -1,0 +1,500 @@
+/* The frame around the panes: the column at the left, the bar at the top, the head of a goal, and on a phone the line at
+   the top and the five places at the bottom. */
+
+.shell {
+  display: flex;
+  height: 100dvh;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stage > .bench,
+.stage > .gate {
+  margin: calc(var(--gap) / -2) calc(var(--gap) / 2) calc(var(--gap) / 2);
+}
+
+.stage > .window-line {
+  margin: 0 var(--gap) var(--gap);
+}
+
+.stage > .room-head {
+  flex: none;
+}
+
+/* The first stop of the Tab key. It shows only there. */
+.skip {
+  position: fixed;
+  z-index: 80;
+  top: var(--s-3);
+  left: var(--s-3);
+  height: var(--field);
+  padding: 0 var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--solid);
+  color: var(--on-solid);
+  font-weight: 500;
+}
+
+.skip:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-200%);
+}
+
+/* ── The column ────────────────────────────────────────────────────────────── */
+
+.rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--rail-w);
+  min-height: 0;
+  padding: var(--s-4) 0 var(--s-4) var(--s-4);
+}
+
+/* The buttons of the window come first, and the name stands level with them. */
+.rail-window {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-4);
+  height: var(--control);
+  margin: calc(-1 * var(--s-3)) 0 var(--s-3);
+  padding-left: max(var(--s-4), calc(var(--window-buttons) - var(--s-4)));
+}
+
+.rail-brand {
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.rail-factory {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-5);
+  min-width: 0;
+  min-height: var(--touch);
+  margin-bottom: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  text-align: left;
+}
+
+.rail-factory > :not(.rail-factory-words) {
+  flex: none;
+}
+
+.rail-factory > .icon {
+  color: var(--text-meta);
+}
+
+.rail-factory-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.rail-factory-words > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-factory-words > b {
+  font-weight: 600;
+  line-height: var(--l-list);
+}
+
+.rail-factory-words > span {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-tiny);
+}
+
+.rail-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  width: 100%;
+  min-height: var(--row-rail);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-control);
+  color: var(--text-subtle);
+  font-weight: 500;
+  text-align: left;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.rail-factory:hover,
+.rail-factory[data-open],
+.rail-row:hover,
+.rail-row[data-open] {
+  background: var(--canvas-hover);
+}
+
+.rail-row:hover {
+  color: var(--text);
+}
+
+.rail-row:active,
+.rail-row[aria-current],
+.rail-sign[data-current] > .rail-row {
+  background: var(--canvas-selected);
+  color: var(--text);
+}
+
+.rail-row:focus-visible,
+.rail-factory:focus-visible {
+  outline-offset: -2px;
+}
+
+.rail-row[data-quiet] {
+  color: var(--text-meta);
+  font-weight: 400;
+}
+
+.rail-icon,
+.rail-lead {
+  flex: none;
+  color: var(--text-meta);
+}
+
+.rail-lead {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+}
+
+.rail-row[aria-current] > .rail-icon {
+  color: inherit;
+}
+
+.rail-name {
+  flex: 1;
+}
+
+.rail-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: var(--s-2) var(--s-1);
+  overflow-y: auto;
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+
+.rail-scroll:hover,
+.rail-scroll:focus-within {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.rail-group {
+  margin-top: var(--s-7);
+}
+
+.rail-group-head {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  padding-left: var(--s-2);
+}
+
+.rail-group .field-line {
+  margin: var(--s-1) var(--s-1) var(--s-3);
+}
+
+.rail-fold {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: var(--s-3);
+  min-height: var(--control);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-chip);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.rail-fold:hover {
+  color: var(--text);
+}
+
+.rail-fold > svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.rail-fold[aria-expanded="true"] > svg {
+  transform: rotate(90deg);
+}
+
+.rail-says {
+  padding: var(--s-2) var(--s-5);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.rail-foot {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-1);
+  padding: var(--s-3) 0 0 var(--s-1);
+}
+
+.rail-foot > .rail-person {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch);
+  padding-left: var(--s-3);
+}
+
+.rail .icon-button:hover {
+  background: var(--canvas-hover);
+}
+
+/* Only signs: each has its name beside it when the pointer rests on it. */
+.rail-small {
+  align-items: center;
+  width: var(--w-rail-small);
+  padding: var(--s-4) 0;
+  gap: var(--s-2);
+}
+
+.rail-small[data-shell] {
+  padding-top: var(--header);
+}
+
+:root[data-full] .rail-small[data-shell] {
+  padding-top: var(--s-4);
+}
+
+.rail-small .rail-pages {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.rail-small .rail-factory,
+.rail-small .rail-row,
+.rail-small > span > .icon-button {
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.rail-small .count {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.rail-small > hr {
+  width: 1.5rem;
+  margin: var(--s-2) 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.rail-space {
+  flex: 1;
+}
+
+.rail-over {
+  width: 100%;
+  padding: var(--s-6);
+}
+
+.rail-title {
+  padding: 0 var(--s-4) var(--s-5);
+  font-size: var(--t-title);
+  font-weight: 600;
+  line-height: var(--l-title);
+}
+
+/* ── The bar at the top ────────────────────────────────────────────────────── */
+
+.top {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-1);
+  height: var(--header);
+  padding: 0 var(--gap);
+}
+
+/* Without the column the buttons of the window stand before it, on the same line. */
+.top[data-controls] {
+  padding-left: max(var(--gap), var(--window-buttons));
+}
+
+/* Beside the small one they reach over a part of it. */
+.rail-small[data-shell] ~ .stage > .top {
+  padding-left: max(var(--gap), calc(var(--window-buttons) - var(--w-rail-small)));
+}
+
+.top[data-controls],
+.rail-small[data-shell] ~ .stage > .top {
+  padding-bottom: max(0rem, min(var(--header) - 2 * var(--window-buttons-middle), var(--header) - var(--control)));
+}
+
+.top .icon-button:hover,
+.top .button-ghost:hover,
+.top .button-ghost[data-open] {
+  background: var(--canvas-hover);
+}
+
+.top-side {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  justify-content: flex-end;
+  gap: var(--s-1);
+}
+
+/* It takes what it needs, so the name of the box gives way before the numbers do. */
+.top-end {
+  min-width: max-content;
+}
+
+.top-find {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: var(--s-4);
+  width: min(26rem, 40%);
+  min-width: 0;
+  height: var(--control);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--text-meta);
+  text-align: left;
+}
+
+.top-find > .truncate {
+  flex: 1;
+}
+
+.top-find:hover {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--text);
+}
+
+.top-find > svg {
+  flex: none;
+}
+
+/* ── The phone ─────────────────────────────────────────────────────────────── */
+
+.shell-phone {
+  flex-direction: column;
+  background: var(--panel);
+}
+
+.shell-phone > .bench {
+  margin: 0;
+}
+
+.shell-phone > .window-line {
+  margin: 0 var(--s-5) var(--s-4);
+}
+
+.phone-head {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-4);
+  min-height: 3.25rem;
+  padding: 0 var(--s-5);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* A large text makes this form of a window on a Mac, too. */
+.shell-phone[data-shell] > .phone-head {
+  padding-left: max(var(--s-5), var(--window-buttons));
+}
+
+.phone-head > h1 {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--t-read);
+  font-weight: 600;
+  line-height: var(--l-read);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.phone-head .icon-button,
+.phone-head .rail-factory {
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  margin: 0;
+  padding: 0;
+}
+
+.phone-bar {
+  display: flex;
+  flex: none;
+  padding: var(--s-2) var(--s-2) max(var(--s-2), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hairline);
+}
+
+.phone-tab {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: var(--s-1);
+  min-width: 0;
+  min-height: 3rem;
+  border-radius: var(--r-control);
+  color: var(--text-meta);
+  font-size: var(--t-tiny);
+  font-weight: 500;
+  line-height: var(--l-tiny);
+}
+
+.phone-tab[aria-current] {
+  color: var(--text);
+}
+
+.phone-tab[aria-current] > svg {
+  stroke-width: 2.25;
+}
+
+.phone-tab:active {
+  background: var(--hover);
+}
+
+.phone-tab > .count {
+  position: absolute;
+  top: var(--s-1);
+  left: calc(50% + var(--s-4));
+}
+
+/* Five parts beside each other: their names need the room. */
+.shell-phone .tab-main > .icon {
+  display: none;
+}
+
+.shell-phone .tab {
+  min-width: 0;
+}

@@ -1,0 +1,657 @@
+/* The settings. It comes with their page, so the first start does not carry it. */
+
+.set {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.set-nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--hairline);
+}
+
+.set-nav > .field-line {
+  flex: none;
+  padding: var(--s-6) var(--s-4) var(--s-2);
+}
+
+.set-places {
+  flex: 1;
+  min-height: 0;
+  padding: var(--s-2) var(--s-4) var(--s-9);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.set-group {
+  padding: var(--s-6) var(--s-4) var(--s-2);
+  overflow: hidden;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.set-place {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  min-height: var(--control);
+  padding: var(--s-1) var(--s-4);
+  border-radius: var(--r-control);
+  color: var(--text-subtle);
+  text-align: left;
+}
+
+.set-place > svg {
+  color: var(--text-meta);
+}
+
+.set-place:hover {
+  background: var(--subtle);
+}
+
+.set-place[aria-current] {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.set-project {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 100%;
+  min-height: var(--control);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-control);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.set-project:hover {
+  background: var(--subtle);
+  color: var(--text);
+}
+
+.set-main {
+  container-type: inline-size;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.set-main:focus-visible {
+  outline: none;
+}
+
+/* Beside the list, text begins near it and not in the middle of a wide window. */
+.set-main > .page {
+  margin-left: max(0rem, min(5rem, calc((100cqw - var(--w-text)) / 2 - var(--s-10))));
+}
+
+/* A page that scrolls by itself. */
+.set-whole-page {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.set-back,
+.set-name {
+  display: none;
+}
+
+/* ── One thing that can be set ─────────────────────────────────────────────── */
+
+.set-lines {
+  display: grid;
+}
+
+.set-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-9);
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.set-line:last-child {
+  border-bottom: 0;
+}
+
+/* Two lists that read as one. */
+.set-lines + .set-lines {
+  border-top: 1px solid var(--hairline);
+}
+
+.set-words {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.set-title {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.set-title .tag {
+  margin-left: var(--s-4);
+  vertical-align: middle;
+}
+
+.set-which {
+  color: var(--text-meta);
+  font-weight: 400;
+}
+
+.set-says {
+  display: block;
+  max-width: 36rem;
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+
+.set-from {
+  display: block;
+  margin-top: var(--s-1);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  overflow-wrap: anywhere;
+}
+
+.set-from > span + span::before {
+  content: "·";
+  margin: 0 var(--s-3);
+}
+
+.set-from .text-button {
+  color: inherit;
+  font-weight: 400;
+}
+
+.set-from .text-button:hover {
+  color: var(--text);
+}
+
+.set-value {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-4);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.set-read {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 100%;
+  color: var(--text-meta);
+}
+
+.set-short {
+  display: block;
+  max-width: min(18rem, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.set-value .button > span {
+  min-width: 0;
+}
+
+.set-pick {
+  gap: var(--s-3);
+  max-width: 100%;
+}
+
+/* ── A number ──────────────────────────────────────────────────────────────── */
+
+.set-number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-3) var(--s-4);
+}
+
+.set-save {
+  display: inline-flex;
+  gap: var(--s-2);
+}
+
+.set-stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.set-stepper:focus-within {
+  outline: 1px solid var(--border-strong);
+}
+
+.set-stepper[data-wrong] {
+  outline: 1px solid var(--state-stuck);
+}
+
+.set-typed {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--s-2);
+  min-width: 3.5rem;
+}
+
+.set-typed > input {
+  min-width: var(--control);
+  min-height: var(--control);
+  padding: var(--s-2) 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  field-sizing: content;
+}
+
+.set-typed > input:focus {
+  outline: none;
+}
+
+.set-typed > span {
+  color: var(--text-meta);
+}
+
+.set-wrong {
+  flex-basis: 100%;
+  color: var(--state-stuck);
+  font-size: var(--t-small);
+  text-align: right;
+}
+
+/* ── Below a row ───────────────────────────────────────────────────────────── */
+
+.set-editor,
+.set-more,
+.set-line > .start-wrong,
+.set-line > .set-news {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.set-editor,
+.set-more {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-4) 0;
+}
+
+.set-editor textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.set-whole {
+  max-height: 26rem;
+  padding: var(--s-6);
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.set-layer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+}
+
+.set-layer > .buttons {
+  margin: 0;
+}
+
+.set-news {
+  max-width: 40rem;
+  margin-top: var(--s-4);
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.set-under {
+  display: grid;
+  gap: var(--s-4);
+  padding: 0 var(--s-4) var(--s-6) calc(var(--s-4) + 0.875rem + var(--s-6));
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+
+.set-hours {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.set-hours > label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text-meta);
+}
+
+.set-hours .field {
+  width: auto;
+}
+
+.set-file {
+  position: relative;
+  overflow: hidden;
+}
+
+.set-file > input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.set-file:focus-within {
+  outline: 2px solid var(--border-strong);
+}
+
+/* ── What it used ──────────────────────────────────────────────────────────── */
+
+.set-uses {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.set-use > span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+
+.set-use > span > b {
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.set-use > span > span {
+  flex: none;
+  color: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.set-use > meter {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.375rem;
+  margin-top: var(--s-3);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--selected);
+}
+
+.set-use > meter::-webkit-meter-inner-element {
+  display: block;
+  height: 100%;
+}
+
+.set-use > meter::-webkit-meter-bar {
+  height: 100%;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--selected);
+}
+
+.set-use > meter::-webkit-meter-optimum-value {
+  border-radius: var(--r-pill);
+  background: var(--text-subtle);
+}
+
+.set-use > meter::-webkit-meter-suboptimum-value {
+  border-radius: var(--r-pill);
+  background: var(--state-stuck);
+}
+
+.set-use > meter::-moz-meter-bar {
+  border-radius: var(--r-pill);
+  background: var(--text-subtle);
+}
+
+.set-money {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.set-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  margin: var(--s-5) 0;
+}
+
+.set-tools > .field-line {
+  flex: 1 1 14rem;
+}
+
+/* ── Tables, the log, and parts of the old sheet ───────────────────────────── */
+
+.set-table {
+  overflow-x: auto;
+}
+
+.set-table > table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+}
+
+.set-table th,
+.set-table td {
+  padding: var(--s-5) var(--s-6) var(--s-5) 0;
+  border-bottom: 1px solid var(--hairline);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.set-table tbody th {
+  font-weight: 500;
+}
+
+.set-table thead th {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.set-log {
+  max-height: 26rem;
+  padding: var(--s-5) var(--s-6);
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  line-height: var(--l-list);
+}
+
+.set-log > li {
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+
+.set-log b {
+  font-weight: 500;
+}
+
+.set-log time {
+  color: var(--text-meta);
+}
+
+.set-log > [data-level="warning"] b {
+  color: var(--state-stuck);
+}
+
+.set-log > [data-level="error"] b {
+  color: var(--state-wrong);
+}
+
+.set-raw {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  overflow-wrap: anywhere;
+}
+
+.set-pages + .set-lines,
+.set-lines + .set-pages,
+.set-main .section + .set-lines {
+  margin-top: var(--s-7);
+}
+
+.set-before,
+.set-keys {
+  display: grid;
+  gap: var(--s-6);
+}
+
+/* The list of keys is the same one as in the sheet of the frame. Here it stands as the other settings do. */
+.set-keys .setting > .setting-words > span:first-child,
+.set-keys .key-name {
+  font-weight: 500;
+}
+
+.set-keys .key-group {
+  color: var(--text);
+  font-size: var(--t-body);
+  font-weight: 600;
+  line-height: var(--l-body);
+}
+
+.set-keys .key-row {
+  padding: var(--s-5) 0;
+}
+
+/* ── Narrow: the list is a page of its own ─────────────────────────────────── */
+
+@container body (max-width: 44rem) {
+  .set {
+    display: block;
+    overflow: hidden auto;
+  }
+
+  .set-nav {
+    border-right: 0;
+  }
+
+  .set-places {
+    overflow: visible;
+  }
+
+  .set-place {
+    min-height: max(var(--row), 2.75rem);
+    gap: var(--s-6);
+  }
+
+  .set-main {
+    height: auto;
+    overflow: visible;
+  }
+
+  .set-main > .page {
+    margin-left: 0;
+    padding: var(--s-6) var(--s-7) var(--s-11);
+  }
+
+  .set[data-shows="list"] > .set-main,
+  .set[data-shows="page"] > .set-nav,
+  .set[data-shows="found"] .set-places {
+    display: none;
+  }
+
+  .set[data-shows="page"] .set-back {
+    display: block;
+    margin: 0 0 var(--s-2) calc(-1 * var(--s-5));
+  }
+
+  /* Here the list is the page, so it has a name. */
+  .set[data-shows="list"] .set-name {
+    display: block;
+    padding: var(--s-6) var(--s-7) 0;
+    font-size: var(--t-title);
+    font-weight: 600;
+    line-height: var(--l-title);
+  }
+
+  /* With large letters a long word has to break rather than leave the page. */
+  .set-main :is(.segment, .button) {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .set-main .row-act {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .set-lines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .set-whole-page {
+    height: 100%;
+  }
+
+  .set[data-shows="page"]:has(> .set-whole-page) {
+    overflow: hidden;
+  }
+
+  .set[data-shows="page"] .set-whole-page > .set-back {
+    margin-left: var(--s-2);
+  }
+
+  /* A switch stays beside its name. Everything wider goes below, and begins where the text does. */
+  .set-value {
+    justify-content: flex-start;
+  }
+
+  .set-line:has(> .set-value > .switch:only-child) > .set-words,
+  .set-keys .key-main {
+    flex-basis: 10rem;
+  }
+
+  .set-keys .key-edit {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,686 @@
+/* The improvements: the list, one of them, and the window on GitHub. It comes with these pages. */
+
+.improve {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.improve-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.improve-scroll:focus-visible {
+  outline: none;
+}
+
+.improve-foot {
+  container-type: inline-size;
+  flex: none;
+  width: 100%;
+  max-width: calc(var(--w-text) + 2 * var(--s-7));
+  margin: 0 auto;
+  padding: 0 var(--s-7) var(--s-6);
+}
+
+.improve-foot > .start-wrong {
+  margin: 0 0 var(--s-5);
+}
+
+.improve-quiet,
+.improve-about,
+.improve-count {
+  color: var(--text-meta);
+}
+
+.improve-text,
+.improve-lead {
+  max-width: 38rem;
+  overflow-wrap: anywhere;
+}
+
+.improve-text + .improve-text {
+  margin-top: var(--s-3);
+}
+
+.improve-text b,
+.improve-line b,
+.improve-reads b,
+.improve-asks b {
+  font-weight: 500;
+}
+
+/* ── Above the list ────────────────────────────────────────────────────────── */
+
+.improve-shall {
+  margin-bottom: var(--s-8);
+}
+
+.improve-lines {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+
+.improve-lines:empty {
+  display: none;
+}
+
+.improve-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+
+.improve-line > .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.improve-line > p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.improve-line > .text-button {
+  flex: none;
+}
+
+.improve-tools {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+/* On a phone the parts are wider than the page. They scroll by themselves, and the page does not. */
+.improve-parts {
+  max-width: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.improve-parts .segmented {
+  flex-wrap: nowrap;
+  max-width: none;
+}
+
+.improve-parts .segment {
+  flex: none;
+}
+
+.improve-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+}
+
+.improve-find > .field-line {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+}
+
+.improve-like {
+  display: inline-flex;
+  align-items: center;
+  max-width: 18rem;
+  min-width: 0;
+  padding-left: var(--s-5);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.improve-note {
+  margin-top: var(--s-6);
+  color: var(--text-meta);
+}
+
+/* ── With several of them ──────────────────────────────────────────────────── */
+
+.improve-chosen {
+  position: sticky;
+  z-index: 2;
+  top: var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding: var(--s-4) var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+  /* The second one is the page around it, so that no line looks out above the bar while they run below it. */
+  box-shadow: inset 0 0 0 1px var(--border-strong), 0 0 0 var(--s-4) var(--panel);
+}
+
+.improve-chosen > b {
+  font-weight: 500;
+}
+
+.improve-space {
+  flex: 1;
+}
+
+.improve-names {
+  padding-left: var(--s-7);
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+
+.improve-left {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.improve-left > li {
+  display: grid;
+  gap: var(--s-1);
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+
+.improve-left > li > span {
+  color: var(--text-meta);
+}
+
+.improve-left > li > .button {
+  margin-top: var(--s-3);
+}
+
+.improve-which {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  max-height: 22rem;
+  /* What scrolls cuts off the ring of the focus, unless there is room for it. */
+  margin: calc(-1 * var(--s-2));
+  padding: var(--s-2);
+  overflow-y: auto;
+}
+
+.improve-which > .choices {
+  width: 100%;
+}
+
+/* ── The lines ─────────────────────────────────────────────────────────────── */
+
+.improve-count {
+  margin-right: var(--s-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.improve-order {
+  margin-top: var(--s-10);
+}
+
+.improve-order .row-line {
+  position: relative;
+}
+
+.improve-why {
+  display: block;
+  margin-top: var(--s-1);
+}
+
+/* It lies over the mark, and is there for who points at the line, for the keyboard, and as long as something is chosen. */
+.improve-check {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-2);
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.75rem;
+  border-radius: var(--r-chip);
+  background: var(--panel);
+  opacity: 0;
+}
+
+.improve-check > span {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--r-small);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.improve-check:hover > span {
+  box-shadow: inset 0 0 0 1px var(--text-meta);
+}
+
+.improve-check[aria-checked="true"] > span {
+  background: var(--solid);
+  box-shadow: none;
+  color: var(--on-solid);
+}
+
+.row-line:is(:hover, :focus-within) .improve-check,
+.improve-order[data-choosing] .improve-check {
+  opacity: 1;
+}
+
+.row-line:is(:hover, :focus-within) .improve-check {
+  background: var(--hover);
+}
+
+.row-line[data-selected] .improve-check {
+  background: var(--selected);
+}
+
+.improve-more {
+  margin-left: calc(-1 * var(--s-3));
+}
+
+/* ── One of them ───────────────────────────────────────────────────────────── */
+
+.improve .page-head:has(+ .improve-stands) {
+  margin-bottom: var(--s-5);
+}
+
+.improve-stands {
+  color: var(--text-meta);
+}
+
+.improve-lead {
+  margin-top: var(--s-3);
+  color: var(--text-subtle);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+}
+
+.improve-lead.improve-quiet {
+  color: var(--text-meta);
+}
+
+.improve-lead + .improve-text {
+  margin-top: var(--s-4);
+}
+
+.improve-lead ~ .improve-shall {
+  margin-block: var(--s-8) 0;
+}
+
+.improve-deeds,
+.improve-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.improve-deeds {
+  margin-top: var(--s-7);
+}
+
+.improve-deeds:empty,
+.improve-ways:empty {
+  display: none;
+}
+
+.improve .last-heard {
+  margin-bottom: var(--s-5);
+}
+
+.improve-ways {
+  gap: var(--s-4) var(--s-7);
+  margin-top: var(--s-5);
+}
+
+.improve-judge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  margin-block: var(--s-5);
+}
+
+.improve-verdict {
+  margin-bottom: var(--s-3);
+}
+
+.improve-counted {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--s-5);
+  margin-block: var(--s-4) var(--s-5);
+}
+
+.improve-counted > div {
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.improve-counted dt {
+  color: var(--text-meta);
+}
+
+.improve-counted dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.improve-points {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.improve-points > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+
+.improve-points .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.improve-points span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.improve-reports {
+  display: grid;
+  gap: var(--s-7);
+  margin-bottom: var(--s-5);
+}
+
+.improve-report {
+  min-width: 0;
+}
+
+.improve-report > .text-button {
+  margin-top: var(--s-2);
+}
+
+.improve-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-5);
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.improve-who > b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* The words of others, with their own line breaks. */
+.improve-said {
+  margin: var(--s-2) 0 0;
+  padding-left: var(--s-6);
+  border-left: 2px solid var(--hairline);
+}
+
+.improve-said > p {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.improve-said > [data-cut] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
+
+.improve-went > li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding-block: var(--s-4);
+}
+
+.improve-went > li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.improve-went > li > span > span {
+  display: block;
+}
+
+.improve-went .when {
+  flex: none;
+  color: var(--text-meta);
+}
+
+.improve-form {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.improve-form > .start-wrong {
+  margin-top: 0;
+}
+
+.improve-text + .improve-names,
+.improve-text + .improve-form,
+.improve-form + .buttons {
+  margin-top: var(--s-6);
+}
+
+/* ── GitHub ────────────────────────────────────────────────────────────────── */
+
+.improve-place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+
+.improve-place p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* In the middle of a sentence a day may break, or the full stop after it begins the next line. */
+.improve-place .when {
+  white-space: normal;
+}
+
+.improve-asks,
+.improve-reads {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+
+.improve-asks {
+  margin-top: var(--s-6);
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+}
+
+:is(.improve-asks, .improve-reads) > .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.improve-switches > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8);
+  padding-block: var(--s-7);
+}
+
+.improve-switches > li:first-child {
+  padding-top: 0;
+}
+
+.section-head + .improve-switches > li:first-child {
+  padding-top: var(--s-4);
+}
+
+.improve-switches > li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.improve-switches b {
+  font-weight: 500;
+}
+
+.improve-switches p {
+  max-width: 34rem;
+  color: var(--text-meta);
+}
+
+.improve-switches > li > div {
+  min-width: 0;
+}
+
+.improve-issues {
+  margin-top: var(--s-4);
+}
+
+.improve-right {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  color: var(--text-subtle);
+  counter-reset: right;
+}
+
+.improve-right > li {
+  display: flex;
+  gap: var(--s-7);
+  counter-increment: right;
+}
+
+.improve-right > li::before {
+  color: var(--text-meta);
+  content: counter(right);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A text as it goes out. Nothing of it is left out, and nothing in it is more than letters. */
+.improve-out {
+  margin-top: var(--s-5);
+}
+
+.improve-out > figcaption {
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.improve-out > p:not(.improve-quiet),
+.improve-out > pre {
+  padding: var(--s-5) var(--s-6);
+  background: var(--subtle);
+  overflow-wrap: anywhere;
+}
+
+.improve-out > p:not(.improve-quiet) {
+  margin-top: var(--s-2);
+  border-radius: var(--r-control) var(--r-control) 0 0;
+}
+
+.improve-out > pre {
+  margin-top: var(--s-2);
+  border-radius: var(--r-control);
+  font: inherit;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+/* The letters of the app draw an arrow where a text has two of these signs next to each other. Here every sign counts. */
+:is(.improve-out, .improve-marks, .improve-marks p) {
+  font-feature-settings: "calt" 0;
+  font-variant-ligatures: none;
+}
+
+.improve-out > p:not(.improve-quiet) + pre {
+  margin-top: 0;
+  padding-top: 0;
+  border-radius: 0 0 var(--r-control) var(--r-control);
+}
+
+.improve-marks {
+  margin-top: var(--s-5);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.improve-sent + .improve-sent {
+  margin-top: var(--s-7);
+}
+
+/* ── Little room ───────────────────────────────────────────────────────────── */
+
+@container (max-width: 34rem) {
+  .improve-how {
+    display: none;
+  }
+}
+
+/* What stands at the end goes below the words where both do not fit, or a title would have no room left. */
+@container (max-width: 26rem) {
+  .improve .row-full {
+    flex-wrap: wrap;
+  }
+
+  /* A share of the line and no length: with letters of double size a length is wider than the page, and the mark would stand alone. */
+  .improve .row-words {
+    flex: 1 1 60%;
+  }
+
+  .improve-place {
+    flex-wrap: wrap;
+  }
+
+  .improve-place > div {
+    flex: 1 1 60%;
+    min-width: 0;
+  }
+
+  .improve .row-end:not(:has(> :not(.when))) {
+    display: none;
+  }
+}
+
+/* Where nobody can point at a line, its menu begins to choose. A box that cannot be seen must not be there for a finger. */
+@media (hover: none) {
+  .improve-order:not([data-choosing]) .improve-check {
+    display: none;
+  }
+}
+
+:root[data-view="phone"] {
+  .improve-foot {
+    padding: 0 var(--s-5) var(--s-5);
+  }
+
+  .improve-shall {
+    margin-bottom: var(--s-7);
+  }
+
+  .improve-check {
+    top: 0;
+    left: 0;
+    width: calc(var(--s-5) + 0.875rem + var(--s-5));
+    height: var(--touch);
+  }
+}
+
+@media (forced-colors: active) {
+  .improve-said {
+    border-left-color: CanvasText;
+  }
+}

@@ -1,0 +1,59 @@
+#!/bin/sh
+# Every test that needs no containers, no models and no network. This is what has to pass before work on Daychain is done.
+#
+#   tools/check            all groups
+#   tools/check engine cli only these
+#   tools/check --types    the type checks as well
+#
+# As many groups run side by side as there are processors: more makes tests fail that only wait too long.
+# It shows the failures and one line for each group. The whole output of each group is in the folder that it names at the end.
+cd "$(dirname "$0")/.." || exit 2
+logs=$(mktemp -d "${TMPDIR:-/tmp}/daychain-check-XXXXXX")
+types=; wanted=; seen=; order=100
+for word in "$@"; do case "$word" in --types) types=yes ;; -*) echo "tools/check knows only --types and the names of groups." >&2; exit 2 ;; *) wanted="$wanted $word" ;; esac; done
+
+processors() {
+  # A container can have fewer than the machine: "200000 100000" is two.
+  if [ -r /sys/fs/cgroup/cpu.max ]; then
+    read -r most each </sys/fs/cgroup/cpu.max
+    [ "$most" = max ] || { [ "$most" -lt "$each" ] && echo 1 || echo $((most / each)); return; }
+  fi
+  getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2
+}
+
+group() { # name, folder, command
+  name=$1 folder=$2; shift 2
+  [ -d "$folder" ] || return 0
+  seen="$seen ${name%%-*}"
+  case " $wanted " in "  " | *" ${name%%-*} "*) ;; *) return 0 ;; esac
+  order=$((order + 1))
+  printf 'cd "%s" && %s >"%s.txt" 2>&1; echo $? >"%s.code"\n' "$PWD/$folder" "$*" "$logs/$name" "$logs/$name" >"$logs/$order.sh"
+}
+
+# The slow ones first, so that none of them is left alone at the end.
+for part in linux server integrations api extend; do [ -f "$part/package.json" ] && group "$part" "$part" bun test; done
+for part in core plan route loop publish tools harness context memory git look; do [ -d "engine/test/$part" ] && group "engine-$part" engine bun test "test/$part"; done
+for part in factory cli vault live; do [ -f "$part/package.json" ] && group "$part" "$part" bun test; done
+[ -d app/node_modules ] && group app app npx vitest run
+[ -d shell/ui ] && group shell shell/ui bun test
+if [ -n "$types" ]; then
+  for part in engine server factory cli linux vault extend api integrations live; do [ -f "$part/tsconfig.json" ] && group "$part-types" "$part" "\"$PWD/engine/node_modules/.bin/tsc\"" --noEmit; done
+  [ -d app/node_modules ] && group app-types app npm run --silent typecheck
+fi
+find "$logs" -name '*.sh' | sort | xargs -n 1 -P "$(processors)" sh
+rm -f "$logs"/*.sh
+
+bad=0
+for word in $wanted; do case " $seen " in *" $word "*) ;; *) bad=1; echo "FAILED  there is no group called $word" ;; esac; done
+for code in "$logs"/*.code; do
+  [ -f "$code" ] || continue
+  name=$(basename "$code" .code) log="${code%.code}.txt"
+  if [ "$(cat "$code")" = 0 ]; then
+    echo "ok      $name $(grep -E '^ *[0-9]+ (pass|skip)|^ *Tests |^Ran [0-9]+ tests in ' "$log" | tr -s ' \n' ' ')"
+  else
+    bad=1; echo "FAILED  $name"
+    { grep -E -B25 '^\(fail\)|error TS|FAIL ' "$log" | grep -vE '^\(pass\)' || tail -40 "$log"; } | head -150
+  fi
+done
+echo "Everything the groups said: $logs"
+exit $bad

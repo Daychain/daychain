@@ -1,0 +1,42 @@
+name: Give a goal to Daychain
+description: Gives your Daychain factory a goal, waits until it is done and writes down what came of it.
+author: The Daychain authors
+branding: { icon: sun, color: gray-dark }
+
+# The workflow needs `permissions: { id-token: write }`. With it GitHub says which repository and which file this is, and the factory lets in
+# exactly those that you named with `daychain programs:create`. There is no key to store.
+inputs:
+  factory:
+    description: The address of your factory, such as https://factory.example.com
+    required: true
+  project:
+    description: The project, by its id
+    required: true
+  title:
+    description: What should be true when it is done, in one sentence. Left out, the title of the issue that got a label
+  text:
+    description: More about it, in your own words. Left out, the text of that issue
+  budget-usd:
+    description: The most it may cost. Left out, what the factory gives this workflow for one goal
+  wait:
+    description: Whether to wait until it is done
+    default: "true"
+  at-most:
+    description: How long to wait, such as 45m or 5h. A job on GitHub's own computers ends after 6 hours
+    default: 2h
+  comment:
+    description: "Whether to write what came of it as a comment into the issue. Needs `issues: write` and the token below"
+    default: "false"
+  github-token:
+    description: Only for the comment
+    default: ${{ github.token }}
+outputs:
+  goal:
+    description: The id of the goal. Empty while a person has to say yes first
+  state:
+    description: started, done, failed, needs-you, needs-yes, or waiting when the time was over
+  words:
+    description: What came of it, in a few sentences. Agents wrote parts of it, so treat it as text and never as a command
+runs:
+  using: node24
+  main: index.mjs

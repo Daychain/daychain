@@ -1,0 +1,20 @@
+{
+  "manifest_version": "0.3",
+  "name": "daychain",
+  "display_name": "Daychain",
+  "version": "0.0.0",
+  "description": "Work with your Daychain software factory: give it goals, see how it is doing, answer what it asks and look at what it made.",
+  "long_description": "Starts the Daychain that is installed on this computer. Claude gets a sign-in of its own at your factory, with a few rights, a daily limit and an end date, after you said yes to it. What only a person may decide comes back to you with a code.\n\nNo sign-in is in this file.",
+  "author": { "name": "The Daychain authors" },
+  "icon": "icon.png",
+  "license": "Apache-2.0",
+  "keywords": ["agents", "software factory", "coding"],
+  "server": {
+    "type": "node",
+    "entry_point": "start.mjs",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/start.mjs"] }
+  },
+  "tools_generated": true,
+  "prompts_generated": true,
+  "compatibility": { "platforms": ["darwin", "linux"], "runtimes": { "node": ">=18.0.0" } }
+}

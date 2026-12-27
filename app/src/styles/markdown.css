@@ -1,0 +1,125 @@
+/* What an agent writes with marks in it. It comes with Markdown.tsx. */
+
+.md {
+  overflow-wrap: anywhere;
+}
+
+.md-plain {
+  white-space: pre-wrap;
+}
+
+.md > * + * {
+  margin-top: var(--s-4);
+}
+
+.md strong {
+  font-weight: 500;
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  margin-top: var(--s-7);
+  font-weight: 500;
+}
+
+.md ul,
+.md ol {
+  padding-left: var(--s-8);
+}
+
+.md ul {
+  list-style: disc;
+}
+
+.md ol {
+  list-style: decimal;
+}
+
+.md li + li {
+  margin-top: var(--s-1);
+}
+
+.md li::marker {
+  color: var(--text-quiet);
+}
+
+.md a {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.1875rem;
+}
+
+.md a:hover {
+  text-decoration-color: currentColor;
+}
+
+.md code {
+  padding: 1px var(--s-2);
+  border-radius: var(--r-small);
+  background: var(--subtle);
+  font: 400 var(--t-small)/var(--l-small) var(--font-mono);
+  letter-spacing: 0;
+}
+
+.md pre {
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  overflow-x: auto;
+}
+
+.md pre code {
+  padding: 0;
+  background: none;
+  line-height: var(--l-list);
+}
+
+.md blockquote {
+  margin-inline: 0;
+  padding-left: var(--s-6);
+  border-left: 2px solid var(--hairline);
+  color: var(--text-subtle);
+}
+
+.md hr {
+  height: 1px;
+  border: 0;
+  background: var(--hairline);
+}
+
+.md-table {
+  overflow-x: auto;
+}
+
+.md table {
+  border-collapse: collapse;
+  font-size: var(--t-body);
+  line-height: var(--l-body);
+  letter-spacing: 0;
+}
+
+.md th,
+.md td {
+  padding: var(--s-2) var(--s-6) var(--s-2) 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md th {
+  color: var(--text-meta);
+  font-weight: 400;
+}
+
+/* A task id inside a sentence: lighter than a chip on its own, so brackets and commas sit close. */
+.md .task-chip {
+  padding: 0 var(--s-1);
+  vertical-align: 1px;
+}
+
+/* The host a link really opens, when its words name another one. */
+.link-host {
+  color: var(--text-meta);
+}

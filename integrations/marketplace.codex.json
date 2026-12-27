@@ -1,0 +1,20 @@
+{
+  "name": "daychain",
+  "interface": {
+    "displayName": "Daychain"
+  },
+  "plugins": [
+    {
+      "name": "daychain",
+      "source": {
+        "source": "local",
+        "path": "./integrations/package"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

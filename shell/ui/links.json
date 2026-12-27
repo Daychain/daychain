@@ -1,0 +1,37 @@
+{
+  "good": [
+    { "link": "daychain://open/home", "item": { "kind": "home" } },
+    { "link": "daychain://open/this", "item": { "kind": "factory", "factory": "this" } },
+    { "link": "daychain://open/this/goal/G12", "item": { "kind": "goal", "factory": "this", "id": "G12" } },
+    { "link": "daychain://open/this/task/T1-05.1?in=garden-shop", "item": { "kind": "task", "factory": "this", "id": "T1-05.1", "in": "garden-shop" } },
+    { "link": "daychain://open/c_9QmYb-tW1oZr3kLx0aBcDe/question/D1-1?in=demo", "item": { "kind": "question", "factory": "c_9QmYb-tW1oZr3kLx0aBcDe", "id": "D1-1", "in": "demo" } },
+    { "link": "daychain://open/this/agent/coder:mara", "item": { "kind": "agent", "factory": "this", "id": "coder:mara" } },
+    { "link": "daychain://open/this/change/3f2a9c1", "item": { "kind": "change", "factory": "this", "id": "3f2a9c1" } },
+    { "link": "daychain://open/this/message/m_70", "item": { "kind": "message", "factory": "this", "id": "m_70" } }
+  ],
+  "bad": [
+    "daychain://open",
+    "daychain://open/",
+    "daychain://open/home/x",
+    "daychain://open/this/goal",
+    "daychain://open/this/goal/",
+    "daychain://open/this//G12",
+    "daychain://open/this/goal/G12/answer",
+    "daychain://open/this/question/Q5?answer=yes",
+    "daychain://open/this/question/Q5?in=demo&answer=yes",
+    "daychain://open/this/question/Q5?in=",
+    "daychain://open/this/question/Q5#yes",
+    "daychain://open/this/goal/G%2F12",
+    "daychain://open/this/goal/%2e%2e",
+    "daychain://open/this/goal/a b",
+    "daychain://open/this/pause/now",
+    "daychain://pause/this",
+    "daychain://confirm/this/question/Q5",
+    "daychain://open:80/this",
+    "daychain://me@open/this",
+    "daychain://OPENS/this",
+    "daychain:open/this",
+    "http://open/this/goal/G12",
+    "javascript:alert(1)"
+  ]
+}

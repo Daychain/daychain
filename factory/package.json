@@ -1,0 +1,15 @@
+{
+  "name": "@daychain/factory",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contract": "./src/contract.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "../engine/node_modules/.bin/tsc --noEmit"
+  }
+}

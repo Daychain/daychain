@@ -1,0 +1,13 @@
+{
+  "name": "@daychain/cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": { "daychain": "./bin/daychain" },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "../engine/node_modules/.bin/tsc --noEmit",
+    "build": "./bin/build"
+  }
+}

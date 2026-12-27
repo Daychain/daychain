@@ -1,0 +1,1158 @@
+{
+  "about": "Written by client-contract.check.ts from examples.ts. Do not change this file by hand.",
+  "targets": {
+    "good": [
+      {
+        "typed": "build-01",
+        "gives": {
+          "user": null,
+          "host": "build-01",
+          "port": null
+        }
+      },
+      {
+        "typed": "anna@build-01.example.com",
+        "gives": {
+          "user": "anna",
+          "host": "build-01.example.com",
+          "port": null
+        }
+      },
+      {
+        "typed": "anna@10.0.0.2",
+        "gives": {
+          "user": "anna",
+          "host": "10.0.0.2",
+          "port": null
+        }
+      },
+      {
+        "typed": "anna@build-01:2222",
+        "gives": {
+          "user": "anna",
+          "host": "build-01",
+          "port": 2222
+        }
+      },
+      {
+        "typed": "Anna.B_1@Build-01:65535",
+        "gives": {
+          "user": "Anna.B_1",
+          "host": "Build-01",
+          "port": 65535
+        }
+      },
+      {
+        "typed": "my_alias",
+        "gives": {
+          "user": null,
+          "host": "my_alias",
+          "port": null
+        }
+      },
+      {
+        "typed": "[::1]",
+        "gives": {
+          "user": null,
+          "host": "::1",
+          "port": null
+        }
+      },
+      {
+        "typed": "anna@[fe80::1]:22",
+        "gives": {
+          "user": "anna",
+          "host": "fe80::1",
+          "port": 22
+        }
+      }
+    ],
+    "bad": [
+      "",
+      " build-01",
+      "build-01 ",
+      "build-01\n",
+      "host\n-o",
+      "a b",
+      "a;b",
+      "$(x)",
+      "%h",
+      "a\\b",
+      "café",
+      "-oProxyCommand=touch /tmp/x",
+      "-Fevil",
+      "anna@-oProxyCommand=x",
+      "-l@host",
+      "anna@-host",
+      "ssh://host",
+      "https://build-01",
+      "a@b@c",
+      "a@",
+      "@b",
+      "[::1",
+      "::1",
+      "[fe80::1%en0]",
+      "..",
+      ".host",
+      "host:",
+      "host:0",
+      "host:022",
+      "host:65536",
+      "host:100000",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@host"
+    ]
+  },
+  "codes": {
+    "good": [
+      {
+        "typed": "AB3D-K7QM-2XWP",
+        "gives": {
+          "invite": "AB3D",
+          "secret": "K7QM2XWP"
+        }
+      },
+      {
+        "typed": "ab3d k7qm 2xwp",
+        "gives": {
+          "invite": "AB3D",
+          "secret": "K7QM2XWP"
+        }
+      },
+      {
+        "typed": "AB3DK7QM2XWP",
+        "gives": {
+          "invite": "AB3D",
+          "secret": "K7QM2XWP"
+        }
+      },
+      {
+        "typed": " aB3d-K7qm\t2xwp\r\n",
+        "gives": {
+          "invite": "AB3D",
+          "secret": "K7QM2XWP"
+        }
+      }
+    ],
+    "bad": [
+      "",
+      "AB3D-K7QM",
+      "AB3D-K7QM-2XWPP",
+      "AB3D_K7QM_2XWP",
+      "AB3D-K7QM-2XW0",
+      "AB3D-K7QM-2XW1",
+      "AB3D-K7QM-2XWI",
+      "AB3D-K7QM-2XWO",
+      "AB3D-K7QM-2Xß",
+      "ﬀB3-K7QM-2XWP",
+      "AB3D-K7QM-2XWſ",
+      "AB3D﻿K7QM2XWP",
+      "AB3D K7QM 2XWP",
+      "AB3D–K7QM–2XWP"
+    ]
+  },
+  "invites": {
+    "good": [
+      {
+        "pasted": "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+        "gives": {
+          "host": "factory.example.com",
+          "port": 443,
+          "factory": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+          "invite": "AB3D",
+          "secret": "abcdefghijklmnopqrstug"
+        }
+      },
+      {
+        "pasted": "https://factory.example.com:8443/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+        "gives": {
+          "host": "factory.example.com",
+          "port": 8443,
+          "factory": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+          "invite": "AB3D",
+          "secret": "abcdefghijklmnopqrstug"
+        }
+      },
+      {
+        "pasted": "https://203.0.113.7/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+        "gives": {
+          "host": "203.0.113.7",
+          "port": 443,
+          "factory": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+          "invite": "AB3D",
+          "secret": "abcdefghijklmnopqrstug"
+        }
+      },
+      {
+        "pasted": "https://[2001:db8::7]:8443/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+        "gives": {
+          "host": "2001:db8::7",
+          "port": 8443,
+          "factory": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+          "invite": "AB3D",
+          "secret": "abcdefghijklmnopqrstug"
+        }
+      },
+      {
+        "pasted": " \thttps://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug\r\n",
+        "gives": {
+          "host": "factory.example.com",
+          "port": 443,
+          "factory": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+          "invite": "AB3D",
+          "secret": "abcdefghijklmnopqrstug"
+        }
+      },
+      {
+        "pasted": "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug                                                                                                                                                                                                                                                                                                                                                                                                              ",
+        "gives": {
+          "host": "factory.example.com",
+          "port": 443,
+          "factory": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+          "invite": "AB3D",
+          "secret": "abcdefghijklmnopqrstug"
+        }
+      }
+    ],
+    "bad": [
+      "",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug                                                                                                                                                                                                                                                                                                                                                                                                               ",
+      " https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "see https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug&role=owner",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug&s=abcdefghijklmnopqrstug",
+      "http://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "daychain://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "HTTPS://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://anna:pw@factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://Factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://-x.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://x.example.com./join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://fаctory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com:70000/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com:0/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https:///join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join/#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join/x#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join?x=1#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join?v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join#v=2&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB1D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=ab3d&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=bcdefghijklmnopqrstug",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstuga",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE&i=AB3D&s=abcdefghijklmnopqrstug",
+      "https://factory.example.com/join#v=1&f=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF&i=AB3D&s=abcdefghijklmnopqrstug"
+    ]
+  },
+  "factoryNames": {
+    "good": [
+      "a",
+      "acme",
+      "acme-2",
+      "aaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "bad": [
+      "",
+      "Acme",
+      "2acme",
+      "-acme",
+      "a_b",
+      "a b",
+      "a/b",
+      "..",
+      "a;b",
+      "$(x)",
+      "acme\n",
+      "aaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  "versions": [
+    {
+      "app": {
+        "from": 2,
+        "to": 2
+      },
+      "factory": {
+        "from": 2,
+        "to": 2
+      },
+      "gives": 2
+    },
+    {
+      "app": {
+        "from": 2,
+        "to": 3
+      },
+      "factory": {
+        "from": 2,
+        "to": 2
+      },
+      "gives": 2
+    },
+    {
+      "app": {
+        "from": 2,
+        "to": 2
+      },
+      "factory": {
+        "from": 2,
+        "to": 3
+      },
+      "gives": 2
+    },
+    {
+      "app": {
+        "from": 2,
+        "to": 3
+      },
+      "factory": {
+        "from": 3,
+        "to": 4
+      },
+      "gives": 3
+    },
+    {
+      "app": {
+        "from": 1,
+        "to": 9
+      },
+      "factory": {
+        "from": 4,
+        "to": 6
+      },
+      "gives": 6
+    },
+    {
+      "app": {
+        "from": 2,
+        "to": 2
+      },
+      "factory": {
+        "from": 3,
+        "to": 4
+      },
+      "gives": "app-too-old"
+    },
+    {
+      "app": {
+        "from": 2,
+        "to": 3
+      },
+      "factory": {
+        "from": 5,
+        "to": 5
+      },
+      "gives": "app-too-old"
+    },
+    {
+      "app": {
+        "from": 3,
+        "to": 4
+      },
+      "factory": {
+        "from": 2,
+        "to": 2
+      },
+      "gives": "factory-too-old"
+    },
+    {
+      "app": {
+        "from": 4,
+        "to": 5
+      },
+      "factory": {
+        "from": 2,
+        "to": 3
+      },
+      "gives": "factory-too-old"
+    }
+  ],
+  "identity": {
+    "good": [
+      {
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc",
+          "protocol": {
+            "from": 2,
+            "to": 2
+          },
+          "tls": null,
+          "moved": false,
+          "signature": "RVL6G-IZHZOranZzbytrUhJftBBWJ2PfE51gaPBencSiYjwccX9Fkp6K-65I6rQSaJMy2toY980AVOOi6c4OBg"
+        },
+        "text": "daychain-identity-1\nHTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc\neDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ\n-\n2\n2\nhere"
+      },
+      {
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc",
+          "protocol": {
+            "from": 2,
+            "to": 13
+          },
+          "tls": "A9Zt0Ig1wco_EozOrNHzGslBYwlrIPRFroQoW8CDLXI",
+          "moved": true,
+          "signature": "1PP8EvFpCidnmoRWQUxF8_v9QgmnLZP4S-fYHZnVkmO8bQmvDiVSU8fYXLnXo_dok74uMER7EYXFKVCRgczkCQ"
+        },
+        "text": "daychain-identity-1\nHTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc\neDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ\nA9Zt0Ig1wco_EozOrNHzGslBYwlrIPRFroQoW8CDLXI\n2\n13\nmoved"
+      }
+    ],
+    "bad": [
+      {
+        "what": "an answer to another question",
+        "nonce": "2SmKENGwc1g33EvYXaxkGw887yekfl1TpU8vP1svz_o",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc",
+          "protocol": {
+            "from": 2,
+            "to": 2
+          },
+          "tls": null,
+          "moved": false,
+          "signature": "RVL6G-IZHZOranZzbytrUhJftBBWJ2PfE51gaPBencSiYjwccX9Fkp6K-65I6rQSaJMy2toY980AVOOi6c4OBg"
+        }
+      },
+      {
+        "what": "another key",
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+          "protocol": {
+            "from": 2,
+            "to": 2
+          },
+          "tls": null,
+          "moved": false,
+          "signature": "RVL6G-IZHZOranZzbytrUhJftBBWJ2PfE51gaPBencSiYjwccX9Fkp6K-65I6rQSaJMy2toY980AVOOi6c4OBg"
+        }
+      },
+      {
+        "what": "a certificate that was not signed",
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc",
+          "protocol": {
+            "from": 2,
+            "to": 2
+          },
+          "tls": "A9Zt0Ig1wco_EozOrNHzGslBYwlrIPRFroQoW8CDLXI",
+          "moved": false,
+          "signature": "RVL6G-IZHZOranZzbytrUhJftBBWJ2PfE51gaPBencSiYjwccX9Fkp6K-65I6rQSaJMy2toY980AVOOi6c4OBg"
+        }
+      },
+      {
+        "what": "a version that was not signed",
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc",
+          "protocol": {
+            "from": 1,
+            "to": 2
+          },
+          "tls": null,
+          "moved": false,
+          "signature": "RVL6G-IZHZOranZzbytrUhJftBBWJ2PfE51gaPBencSiYjwccX9Fkp6K-65I6rQSaJMy2toY980AVOOi6c4OBg"
+        }
+      },
+      {
+        "what": "a move that was not signed",
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc",
+          "protocol": {
+            "from": 2,
+            "to": 2
+          },
+          "tls": null,
+          "moved": true,
+          "signature": "RVL6G-IZHZOranZzbytrUhJftBBWJ2PfE51gaPBencSiYjwccX9Fkp6K-65I6rQSaJMy2toY980AVOOi6c4OBg"
+        }
+      },
+      {
+        "what": "a signature of something else",
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc",
+          "protocol": {
+            "from": 2,
+            "to": 2
+          },
+          "tls": null,
+          "moved": false,
+          "signature": "1PP8EvFpCidnmoRWQUxF8_v9QgmnLZP4S-fYHZnVkmO8bQmvDiVSU8fYXLnXo_dok74uMER7EYXFKVCRgczkCQ"
+        }
+      },
+      {
+        "what": "no signature",
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbc",
+          "protocol": {
+            "from": 2,
+            "to": 2
+          },
+          "tls": null,
+          "moved": false,
+          "signature": ""
+        }
+      },
+      {
+        "what": "a second spelling of the key",
+        "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+        "answer": {
+          "key": "HTT00rK4yMcc0qXE2yw49sx496pNiiBP14OgOujONbd",
+          "protocol": {
+            "from": 2,
+            "to": 2
+          },
+          "tls": null,
+          "moved": false,
+          "signature": "yrlGvWBNYSldBTHaddZNKGR9MsLzGqi6uB__Ro6Zq-YiYlLGFGCR_K6hItX2akDG_AuwqSA4fjx1JKSaPp1sAQ"
+        }
+      }
+    ]
+  },
+  "screenCalls": {
+    "good": [
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "gives": "GET /api/me"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?",
+        "gives": "GET /api/me"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/shop/messages?limit=50&channel=all",
+        "gives": "GET /api/workstreams/*/messages"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/shop/messages?thread=a%2Fb&q=%22../..%22?/@",
+        "gives": "GET /api/workstreams/*/messages"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/shop/tasks/T1-05.1",
+        "gives": "GET /api/workstreams/*/tasks/*"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/shop/tasks/a..b/patch",
+        "gives": "GET /api/workstreams/*/tasks/*/patch"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/...",
+        "gives": "GET /api/workstreams/*"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/caf%C3%A9",
+        "gives": "GET /api/workstreams/*"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/%252E%252E",
+        "gives": "GET /api/workstreams/*"
+      },
+      {
+        "method": "POST",
+        "path": "/api/attention/demo%3Aq%3A12%3Aab/resolve",
+        "gives": "POST /api/attention/*/resolve"
+      },
+      {
+        "method": "POST",
+        "path": "/api/attention/demo:q:12:ab/resolve",
+        "gives": "POST /api/attention/*/resolve"
+      },
+      {
+        "method": "POST",
+        "path": "/api/workstreams/shop/continue",
+        "gives": "POST /api/workstreams/*/continue"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/devices/dev_12",
+        "gives": "DELETE /api/devices/*"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/devices/me2",
+        "gives": "DELETE /api/devices/*"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "gives": "GET /api/me"
+      }
+    ],
+    "bad": [
+      {
+        "method": "DELETE",
+        "path": "/api/devices/me"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/devices/me?x=1"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/devices/%6De"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/devices/m%65"
+      },
+      {
+        "method": "GET",
+        "path": "/api/events"
+      },
+      {
+        "method": "GET",
+        "path": "/api/events?scope=full"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/shop/result"
+      },
+      {
+        "method": "POST",
+        "path": "/api/identity"
+      },
+      {
+        "method": "POST",
+        "path": "/api/join"
+      },
+      {
+        "method": "POST",
+        "path": "/api/join/look"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/uploads/x"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/."
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/.."
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/../events"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/%2E%2E"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/%2e%2e/tasks/%2e%2e/patch"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/.%2E"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/%2E"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/..\\events"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a\\b"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a%5C..%5C..%5Cevents"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a%2Fb/tasks"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a%2fb/tasks"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/%73hop"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a%2"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a%zz"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a%0D%0AX"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a%00"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a%7F"
+      },
+      {
+        "method": "",
+        "path": ""
+      },
+      {
+        "method": "GET",
+        "path": ""
+      },
+      {
+        "method": "GET",
+        "path": "api/me"
+      },
+      {
+        "method": "GET",
+        "path": "/"
+      },
+      {
+        "method": "GET",
+        "path": "/api"
+      },
+      {
+        "method": "GET",
+        "path": "/api/"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me/"
+      },
+      {
+        "method": "GET",
+        "path": "/api//me"
+      },
+      {
+        "method": "GET",
+        "path": "//api/me"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams//tasks"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/"
+      },
+      {
+        "method": "GET",
+        "path": "//x/api/me"
+      },
+      {
+        "method": "GET",
+        "path": "http://x/api/me"
+      },
+      {
+        "method": "GET",
+        "path": "/API/me"
+      },
+      {
+        "method": "GET",
+        "path": "/api/none"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me;x"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me#x"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?a#x"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?a b"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?a\nb"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me\n"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me "
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?a\\b"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?a=\"b\""
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?a=<b>"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?a=%"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/a b"
+      },
+      {
+        "method": "GET",
+        "path": "/api/workstreams/café"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?café"
+      },
+      {
+        "method": "GET",
+        "path": "/api/me?aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/me"
+      },
+      {
+        "method": "POST",
+        "path": "/api/me"
+      },
+      {
+        "method": "HEAD",
+        "path": "/api/me"
+      },
+      {
+        "method": "OPTIONS",
+        "path": "/api/me"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/choices"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/me"
+      },
+      {
+        "method": "GET",
+        "path": "/api/choices"
+      },
+      {
+        "method": "get",
+        "path": "/api/me"
+      },
+      {
+        "method": "",
+        "path": "/api/me"
+      }
+    ]
+  },
+  "bridge": {
+    "ssh": [
+      {
+        "known": "/Users/anna/Library/Application Support/Daychain 100%/servers",
+        "to": {
+          "user": "anna",
+          "host": "build-01",
+          "port": 2222
+        },
+        "short": "acme",
+        "words": [
+          "-T",
+          "-o",
+          "IgnoreUnknown=*",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=yes",
+          "-o",
+          "UserKnownHostsFile=\"/Users/anna/Library/Application Support/Daychain 100%%/servers\"",
+          "-o",
+          "GlobalKnownHostsFile=/dev/null",
+          "-o",
+          "KnownHostsCommand=none",
+          "-o",
+          "NoHostAuthenticationForLocalhost=no",
+          "-o",
+          "NoHostAuthenticationForProxyCommand=no",
+          "-o",
+          "CheckHostIP=no",
+          "-o",
+          "UpdateHostKeys=no",
+          "-o",
+          "VerifyHostKeyDNS=no",
+          "-o",
+          "ClearAllForwardings=yes",
+          "-o",
+          "ForwardAgent=no",
+          "-o",
+          "GSSAPIDelegateCredentials=no",
+          "-o",
+          "AddKeysToAgent=no",
+          "-o",
+          "ForwardX11=no",
+          "-o",
+          "Tunnel=no",
+          "-o",
+          "PermitLocalCommand=no",
+          "-o",
+          "RemoteCommand=none",
+          "-o",
+          "SessionType=default",
+          "-o",
+          "ControlMaster=no",
+          "-o",
+          "ControlPath=none",
+          "-o",
+          "ForkAfterAuthentication=no",
+          "-o",
+          "StdinNull=no",
+          "-o",
+          "ConnectTimeout=10",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=3",
+          "-o",
+          "LogLevel=ERROR",
+          "-l",
+          "anna",
+          "-p",
+          "2222",
+          "--",
+          "build-01",
+          "/opt/daychain/bin/daychain bridge --factory acme"
+        ]
+      },
+      {
+        "known": "/Users/anna/Library/Application Support/Daychain 100%/servers",
+        "to": {
+          "user": null,
+          "host": "::1",
+          "port": null
+        },
+        "short": null,
+        "words": [
+          "-T",
+          "-o",
+          "IgnoreUnknown=*",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=yes",
+          "-o",
+          "UserKnownHostsFile=\"/Users/anna/Library/Application Support/Daychain 100%%/servers\"",
+          "-o",
+          "GlobalKnownHostsFile=/dev/null",
+          "-o",
+          "KnownHostsCommand=none",
+          "-o",
+          "NoHostAuthenticationForLocalhost=no",
+          "-o",
+          "NoHostAuthenticationForProxyCommand=no",
+          "-o",
+          "CheckHostIP=no",
+          "-o",
+          "UpdateHostKeys=no",
+          "-o",
+          "VerifyHostKeyDNS=no",
+          "-o",
+          "ClearAllForwardings=yes",
+          "-o",
+          "ForwardAgent=no",
+          "-o",
+          "GSSAPIDelegateCredentials=no",
+          "-o",
+          "AddKeysToAgent=no",
+          "-o",
+          "ForwardX11=no",
+          "-o",
+          "Tunnel=no",
+          "-o",
+          "PermitLocalCommand=no",
+          "-o",
+          "RemoteCommand=none",
+          "-o",
+          "SessionType=default",
+          "-o",
+          "ControlMaster=no",
+          "-o",
+          "ControlPath=none",
+          "-o",
+          "ForkAfterAuthentication=no",
+          "-o",
+          "StdinNull=no",
+          "-o",
+          "ConnectTimeout=10",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=3",
+          "-o",
+          "LogLevel=ERROR",
+          "--",
+          "::1",
+          "/opt/daychain/bin/daychain bridge --list"
+        ]
+      }
+    ],
+    "serverKey": {
+      "line": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMlA8KmlWmywOM+teKhxaW3Z1By/Tkh43i26GTAMC62W",
+      "gives": {
+        "type": "ssh-ed25519",
+        "fingerprint": "SHA256:xHGX/m1LywacnQzJ/9ZgdWO7LXgQvHIySDujLVkk9Gk"
+      }
+    },
+    "greeting": [
+      {
+        "printed": "\nDAYCHAIN-BRIDGE {\"v\":1,\"short\":\"acme\",\"can\":\"open\"}\n",
+        "gives": {
+          "v": 1,
+          "short": "acme",
+          "can": "open"
+        }
+      },
+      {
+        "printed": "Welcome!\r\nMac password: \nDAYCHAIN-BRIDGE {\"v\":1,\"factories\":[{\"short\":\"acme\",\"name\":\"Acme “shop”\",\"can\":\"open\"},{\"short\":\"beta\",\"name\":\"Beta\",\"can\":\"not-allowed\"}]}\n",
+        "gives": {
+          "v": 1,
+          "factories": [
+            {
+              "short": "acme",
+              "name": "Acme “shop”",
+              "can": "open"
+            },
+            {
+              "short": "beta",
+              "name": "Beta",
+              "can": "not-allowed"
+            }
+          ]
+        }
+      }
+    ],
+    "frames": {
+      "good": {
+        "bytes": "010000000100000000020000000100000003474554020102030400000001ff020000000100000000040102030400000000030000000100000000",
+        "gives": [
+          {
+            "kind": "open",
+            "channel": 1,
+            "bytes": ""
+          },
+          {
+            "kind": "data",
+            "channel": 1,
+            "bytes": "474554"
+          },
+          {
+            "kind": "data",
+            "channel": 16909060,
+            "bytes": "ff"
+          },
+          {
+            "kind": "data",
+            "channel": 1,
+            "bytes": ""
+          },
+          {
+            "kind": "gone",
+            "channel": 16909060,
+            "bytes": ""
+          },
+          {
+            "kind": "end",
+            "channel": 1,
+            "bytes": ""
+          }
+        ]
+      },
+      "bad": [
+        "000000000100000000",
+        "050000000100000000",
+        "020000000100010001",
+        "0200000001ffffffff",
+        "010000000100000001",
+        "030000000100000001",
+        "040000000100000001",
+        "010000000000000000"
+      ]
+    }
+  },
+  "fixed": {
+    "protocols": {
+      "from": 2,
+      "to": 2
+    },
+    "limits": {
+      "answerBytes": 33554432,
+      "eventBytes": 4194304,
+      "eventsPerSecond": 5000,
+      "openCalls": 32,
+      "connectMs": 10000,
+      "longestConnectMs": 60000,
+      "readMs": 15000,
+      "writeMs": 30000,
+      "answerMs": 120000,
+      "transferSilentMs": 60000,
+      "transferBytes": 2147483648,
+      "silentMs": 45000
+    },
+    "headers": {
+      "protocol": "X-Daychain-Protocol",
+      "action": "X-Daychain-Action",
+      "surface": "X-Daychain-Surface"
+    },
+    "resultHeader": "X-Daychain-Result",
+    "doorHost": "localhost",
+    "bridgeMark": "\nDAYCHAIN-BRIDGE ",
+    "bridgeFrame": {
+      "open": 1,
+      "data": 2,
+      "end": 3,
+      "gone": 4,
+      "mostBytes": 65536
+    },
+    "reasons": [
+      "no-network",
+      "server-silent",
+      "factory-down",
+      "factory-updating",
+      "too-much-data",
+      "signed-out",
+      "sign-in-locked",
+      "server-unknown",
+      "server-key-changed",
+      "login-refused",
+      "between-refused",
+      "no-daychain",
+      "login-not-allowed",
+      "other-factory",
+      "not-proven",
+      "certificate",
+      "app-too-old",
+      "factory-too-old",
+      "moved"
+    ]
+  }
+}

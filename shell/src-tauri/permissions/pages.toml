@@ -1,0 +1,15 @@
+# What a page of the service on this computer may call. src/calls.rs has the forms, ../ui/calls.ts the types; a test compares the three.
+# No page has this by itself: src/calls.rs gives it to the one address of the service once that has proven itself.
+[[permission]]
+identifier = "pages"
+description = "Being called, windows, menus, files that a person chooses, the windows for a secret and for a yes, a few choices, and factories on other computers."
+commands.allow = [
+  "desktop_info", "desktop_watch", "service_prove",
+  "status_show", "notice_show", "notice_take_back", "notice_rules", "notice_permission",
+  "menu_show", "window_open", "window_close", "bar_twice",
+  "path_choose", "file_save", "file_write", "file_done",
+  "find_in_page", "zoom_set", "text_size",
+  "secret_put", "yes_ask", "yes_key", "choice_set", "settings_open", "update_check", "problem_facts", "take_off",
+  "connections_watch", "add_start", "add_reply", "add_cancel", "connection_change", "connection_try", "connection_remove",
+  "factory_ask", "factory_stop",
+]

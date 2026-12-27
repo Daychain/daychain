@@ -1,0 +1,18 @@
+# What the command-line notes in notes-cli must do.
+commands:
+  notes: [node, notes.js]
+assertions:
+  - id: VAL-NOTES-001
+    title: Notes are listed in the order they were added
+    behaviour: >-
+      A person adds two notes with "notes add" and the text of the note. "notes list" then shows both,
+      each on its own line with a number in front, the later one after the earlier one.
+    surface: cli
+    requires: [command]
+  - id: VAL-NOTES-002
+    title: Removing a note that does not exist is refused
+    behaviour: >-
+      A person runs "notes remove" with a number that is not in the list. The command says that there
+      is no such note and ends with an exit code other than 0. "notes list" shows the same notes as before.
+    surface: cli
+    requires: [command]

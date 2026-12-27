@@ -1,0 +1,32 @@
+{
+  "name": "vercel",
+  "title": "Vercel",
+  "use": "Agents look why a deployment failed and what errors the live site has.",
+  "reads": "Projects, deployments and their logs.",
+  "changes": "Nothing. What Vercel offers for changes is off.",
+  "words": ["deployment", "hosting", "logs", "build", "website", "nextjs"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.vercel.com/"},
+  "asks": [],
+  "signIn": {"kind": "sign_in", "ways": ["browser", "paste", "code"], "scopes": null, "clients": ["registered", "described"]},
+  "tools": {
+    "list_teams": {"does": "Lists teams", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_projects": {"does": "Lists projects", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_project": {"does": "Reads a project", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_deployments": {"does": "Lists deployments", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_deployment": {"does": "Reads a deployment", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_runtime_logs": {"does": "Reads logs of the live site", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_runtime_errors": {"does": "Reads errors of the live site", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "web_fetch_vercel_url": {"does": "Reads a page of a deployment", "effect": "read", "heavy": false, "about": "data_policy", "on": false}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "Vercel offers much more, also buying a domain. What is not named here asks for your yes, once you turn it on.",
+    "Logs can hold data of your customers."
+  ],
+  "sources": [
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools"
+  ],
+  "tried": null
+}

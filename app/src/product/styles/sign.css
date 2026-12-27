@@ -1,0 +1,12 @@
+/* The mark beside Live. Of its own, because it comes with the first page. In the narrow column it stands on the corner of the
+   sign, where the number of Home stands, and not beside it. */
+
+.product-sign {
+  display: inline-flex;
+}
+
+.rail-small .product-sign {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+}

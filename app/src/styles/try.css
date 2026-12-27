@@ -1,0 +1,655 @@
+/* The product to try, its pictures, old beside new, and how it was tried. */
+
+.try {
+  display: contents;
+}
+
+.try-views {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  margin-bottom: var(--s-7);
+}
+
+.try-views:empty {
+  display: none;
+}
+
+/* One row: which copy this is, its size, and what can be done with it. In a narrow pane it takes two. */
+.try-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+  margin-bottom: var(--s-6);
+}
+
+.try-copy {
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: center;
+  gap: var(--s-4);
+  min-width: 0;
+  color: var(--text-meta);
+}
+
+.try-copy > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.try-acts {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
+}
+
+.try-acts [data-points] {
+  margin-left: var(--s-3);
+}
+
+/* The product and beside it what to look for. A tablet and a computer need the room, so there it comes below. */
+.try-body {
+  display: grid;
+  gap: var(--s-8) var(--s-9);
+  align-items: start;
+}
+
+.try-side {
+  display: grid;
+  gap: var(--s-8);
+  min-width: 0;
+  max-width: var(--w-text);
+}
+
+@container (min-width: 36rem) {
+  .try-body[data-size="phone"] {
+    grid-template-columns: minmax(0, 24.375rem) minmax(13rem, 1fr);
+  }
+}
+
+@container (min-width: 64rem) {
+  .try-body:not([data-size="phone"]) {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+}
+
+.try-room {
+  min-width: 0;
+}
+
+.try-device {
+  position: relative;
+  border-radius: var(--r-card);
+  background: var(--subtle);
+  overflow: hidden;
+}
+
+.try-device[data-picture] {
+  width: 100%;
+}
+
+.try-device[data-picture][data-size="phone"] {
+  max-width: 24.375rem;
+}
+
+/* The line lies over the product, which can have the colour of the page. */
+.try-device::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid var(--border-strong);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.try-device:has([data-pointing])::after {
+  border: 2px solid var(--text);
+}
+
+.try-over {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.try-over > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.try-frame {
+  display: block;
+  border: 0;
+  background: Canvas;
+  color-scheme: light;
+  transform-origin: 0 0;
+}
+
+.try-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+/* The device has its own strong line while somebody points. */
+.try-layer:focus-visible {
+  outline: none;
+}
+
+/* A drop whose tip stands on the place. */
+.try-pin {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -1.75rem;
+  border: 2px solid var(--panel);
+  border-radius: 50% 50% 50% 0;
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  /* So much stays around it when the pane scrolls to it. */
+  scroll-margin: 5rem;
+}
+
+.try-pin[data-loose] {
+  border-style: dashed;
+}
+
+.try-pin[data-near] {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+/* ── Beside it ──────────────────────────────────────────────────────────────── */
+
+.try-part {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+.try-part > ul {
+  justify-self: stretch;
+}
+
+.try-part h2,
+.try-part h3,
+.try-remark h3 {
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+
+.try-part p,
+.try-words p {
+  overflow-wrap: anywhere;
+}
+
+.try-quiet,
+.try-stand {
+  color: var(--text-meta);
+}
+
+.try-points {
+  display: grid;
+  gap: var(--s-4);
+  color: var(--text-subtle);
+}
+
+.try-points > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.try-points > li > .mark {
+  margin-top: calc((var(--l-body) - 0.875rem) / 2);
+}
+
+.try-dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 0.875rem;
+  height: var(--l-body);
+}
+
+.try-dot::before {
+  content: "";
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.try-point {
+  display: block;
+  min-width: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.try-point > span {
+  display: block;
+}
+
+button.try-point {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--s-4);
+  align-items: start;
+  border-radius: var(--r-small);
+}
+
+button.try-point > .icon {
+  grid-row: 1;
+  grid-column: 2;
+  margin-top: calc((var(--l-body) - 0.875rem) / 2);
+  color: var(--text-meta);
+}
+
+button.try-point:hover,
+button.try-point[aria-pressed="true"] {
+  color: var(--text);
+}
+
+button.try-point[aria-pressed="true"] > span:first-child {
+  font-weight: 500;
+}
+
+.try-notes {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.try-notes > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.try-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50% 50% 50% 0;
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.try-note {
+  display: grid;
+  flex: 1;
+  gap: var(--s-2);
+  justify-items: start;
+  min-width: 0;
+}
+
+.try-said {
+  overflow-wrap: anywhere;
+}
+
+button.try-said {
+  display: block;
+  width: 100%;
+  border-radius: var(--r-small);
+  text-align: start;
+}
+
+button.try-said:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.try-note .try-stand,
+.try-words > .try-stand {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.try-stand > .mark {
+  margin-top: calc((var(--l-body) - 0.875rem) / 2);
+}
+
+/* What was pointed at, with the place in the middle. */
+.try-crop {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  height: 6rem;
+  margin-top: var(--s-2);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  overflow: hidden;
+}
+
+.try-crop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ring);
+  border-radius: inherit;
+}
+
+.try-crop > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18rem;
+  max-width: none;
+}
+
+.try-crop[data-shape="phone"] > img {
+  width: 12rem;
+}
+
+.try-crop > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: -0.625rem 0 0 -0.625rem;
+  border: 2px solid var(--solid);
+  border-radius: 50%;
+  outline: 2px solid var(--panel);
+}
+
+.try-remark {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-7);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+}
+
+.try-remark .buttons {
+  margin: 0;
+}
+
+.try-remark .ask-news {
+  margin: 0;
+}
+
+.try-remark .segmented {
+  background: var(--panel);
+}
+
+.try-whom {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  color: var(--text-meta);
+}
+
+.try-day {
+  display: grid;
+  gap: var(--s-2);
+  color: var(--text-subtle);
+}
+
+/* ── Before there is a copy ─────────────────────────────────────────────────── */
+
+.try-begin {
+  display: grid;
+  gap: var(--s-7);
+  max-width: var(--w-text);
+}
+
+.try-begin h2 {
+  margin-bottom: var(--s-3);
+  font-size: var(--t-ask);
+  font-weight: 600;
+  line-height: var(--l-ask);
+}
+
+.try-begin .buttons {
+  margin: 0;
+}
+
+.try-begin > .try-part {
+  margin-top: var(--s-5);
+}
+
+.try-opening {
+  display: grid;
+  place-items: center;
+  min-height: 26rem;
+  padding: var(--s-9);
+  color: var(--text-meta);
+  text-align: center;
+}
+
+/* ── Old beside new ─────────────────────────────────────────────────────────── */
+
+.try-beside {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.try-beside .segmented {
+  justify-self: start;
+}
+
+.try-words {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.try-words h2 {
+  font-size: var(--t-ask);
+  font-weight: 600;
+  line-height: var(--l-ask);
+  overflow-wrap: anywhere;
+}
+
+.try-two {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.try-two > section {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.try-two h3 {
+  font-weight: 600;
+}
+
+.try-two p {
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+
+.try-two .picture-window {
+  width: 100%;
+}
+
+@container (min-width: 52rem) {
+  .try-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── How it was tried ───────────────────────────────────────────────────────── */
+
+.try-film {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.try-scene {
+  display: grid;
+  gap: var(--s-7) var(--s-9);
+  align-items: start;
+}
+
+.try-screen {
+  min-width: 0;
+}
+
+.try-screen .picture-window {
+  width: 100%;
+}
+
+.try-screen > video {
+  display: block;
+  width: 100%;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.try-none {
+  padding: var(--s-8);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  color: var(--text-meta);
+}
+
+@container (min-width: 48rem) {
+  .try-scene[data-seen] {
+    grid-template-columns: minmax(0, 3fr) minmax(14rem, 2fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .try-scene[data-seen]:has(.picture-phone) {
+    grid-template-columns: 17rem minmax(14rem, 1fr);
+  }
+
+  .try-scene[data-seen] > .try-words {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}
+
+/* Here it is the whole picture that counts, so nothing of it is cut off at the sides. */
+.try-screen .picture-frame:has(> img),
+.try-two .picture-frame:has(> img) {
+  aspect-ratio: auto;
+}
+
+.try-screen .picture img,
+.try-two .picture img {
+  height: auto;
+}
+
+.try-words dl {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.try-words dt {
+  margin-top: var(--s-4);
+  color: var(--text-meta);
+}
+
+.try-words dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.try-player {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.try-steps {
+  display: flex;
+  flex: 1;
+  gap: var(--s-2);
+  min-width: 0;
+  margin-left: var(--s-4);
+}
+
+.try-steps > li {
+  flex: 1;
+  min-width: 0;
+}
+
+.try-steps button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: var(--control);
+}
+
+.try-steps button::before {
+  content: "";
+  height: 0.25rem;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+}
+
+.try-steps button[data-over]::before {
+  background: var(--text-meta);
+}
+
+.try-steps button[aria-current]::before {
+  height: 0.5rem;
+  background: var(--text);
+}
+
+.try-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+/* ── On a phone ─────────────────────────────────────────────────────────────── */
+
+/* The note comes from the bottom, and the place stays in view above it. */
+:root[data-view="phone"] .goal-foot > .try-remark {
+  max-height: 60vh;
+  border: 1px solid var(--border-strong);
+  overflow-y: auto;
+  box-shadow: var(--shadow-popover);
+}
+
+:root[data-view="phone"] .try-remark .buttons > .tip-host:first-child,
+:root[data-view="phone"] .try-remark .buttons > .tip-host:first-child > .button {
+  width: 100%;
+  justify-content: center;
+}
+
+:root[data-view="phone"] .try-bar .try-acts {
+  flex-wrap: wrap;
+}
+
+:root[data-contrast="more"] .try-remark {
+  outline: 1px solid var(--border-strong);
+  outline-offset: -1px;
+}

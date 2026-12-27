@@ -1,0 +1,25 @@
+{
+  "name": "cloudflare-docs",
+  "title": "Cloudflare documentation",
+  "use": "Agents read the official documentation of Cloudflare, for example for Workers and Pages.",
+  "reads": "Public pages of Cloudflare.",
+  "changes": "Nothing.",
+  "words": ["documentation", "docs", "workers", "pages", "cloudflare", "edge"],
+  "kind": "remote",
+  "start": {"url": "https://docs.mcp.cloudflare.com/mcp"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "search_cloudflare_documentation": {"does": "Searches the documentation", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "migrate_pages_to_workers_guide": {"does": "Reads the guide for moving from Pages to Workers", "effect": "read", "heavy": false, "about": "engineering", "on": false}
+  },
+  "strangers": false,
+  "licence": "Apache-2.0",
+  "mind": [
+    "It answers from public pages. The words of the question go there."
+  ],
+  "sources": [
+    "https://github.com/cloudflare/mcp-server-cloudflare"
+  ],
+  "tried": {"at": "2026-12-27", "version": "docs-ai-search 0.5.0", "what": "called"}
+}

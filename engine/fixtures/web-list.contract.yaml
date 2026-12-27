@@ -1,0 +1,30 @@
+# What the shopping list in web-list must do.
+assertions:
+  - id: VAL-LIST-001
+    title: Added items are kept
+    behaviour: >-
+      A person types a name and adds it. The item appears in the list. It is still
+      in the list after the page is loaded again, and also after the product was restarted.
+    surface: web
+    requires: [screenshot, video, trace]
+  - id: VAL-LIST-002
+    title: Deleting removes only the chosen item
+    behaviour: >-
+      The list has at least three items. A person deletes one that is neither the first
+      nor the last. That item is gone, and every other item is still in the list.
+    surface: web
+    requires: [screenshot, network]
+  - id: VAL-LIST-003
+    title: An item can be marked as done
+    behaviour: >-
+      A person marks an open item as done. The list then shows that item as done, and
+      still does after the page is loaded again.
+    surface: web
+    requires: [screenshot, trace]
+  - id: VAL-LIST-004
+    title: The list can be narrowed down
+    behaviour: >-
+      The list has open items and done items. Showing "Open" leaves only items that are not
+      done. Showing "Done" leaves only items that are done. Showing "All" brings back both.
+    surface: web
+    requires: [screenshot, trace]

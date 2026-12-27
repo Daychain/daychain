@@ -1,0 +1,131 @@
+/* A wish: the field for it, the answer above the field, and what comes after it. It comes with Field.tsx and Understood.tsx. */
+
+.wish-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+}
+
+/* One thing to know, with a mark in front and at most one button. */
+.wish-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  color: var(--text-subtle);
+}
+
+.wish-line > span {
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wish-field > .wish-line {
+  padding: var(--s-5) var(--s-6) 0;
+}
+
+.wish-quiet {
+  color: var(--text-meta);
+}
+
+/* ── What the foreman answers ──────────────────────────────────────────────── */
+
+.wish-answer {
+  display: flex;
+  flex-direction: column;
+  max-height: min(24rem, 50vh);
+  margin-top: var(--s-4);
+  padding: var(--s-6) var(--s-6) var(--s-6) var(--s-7);
+  border-radius: var(--r-card);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.wish-answer > header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+
+.wish-answer > header > p {
+  flex: 1;
+  min-width: 0;
+}
+
+.wish-answer header b,
+.wish-answer header span:not(.face) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wish-answer header b {
+  font-weight: 600;
+}
+
+.wish-answer header p > span {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.wish-answer-words {
+  flex: 1;
+  min-height: 1.5rem;
+  margin-top: var(--s-4);
+  overflow: hidden auto;
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  overflow-wrap: anywhere;
+}
+
+.wish-answer .buttons {
+  margin-top: var(--s-5);
+}
+
+/* ── A goal before any work ────────────────────────────────────────────────── */
+
+.wish-lead {
+  margin-bottom: var(--s-6);
+  color: var(--text-subtle);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+}
+
+.wish-note {
+  display: flex;
+  gap: var(--s-4);
+  max-width: 40rem;
+  color: var(--text-meta);
+}
+
+.wish-note > .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.wish-next {
+  display: grid;
+  gap: var(--s-3);
+  counter-reset: step;
+  color: var(--text-subtle);
+}
+
+.wish-next > li {
+  display: flex;
+  gap: var(--s-5);
+  counter-increment: step;
+}
+
+.wish-next > li::before {
+  content: counter(step);
+  min-width: 0.875rem;
+  color: var(--text-meta);
+}
+
+:root[data-contrast="more"] .wish-answer {
+  outline: 1px solid var(--border-strong);
+  outline-offset: -1px;
+}

@@ -1,0 +1,95 @@
+# One factory. The name after the @ is its short name: daychaind@acme.service.
+# It has its own user (daychain-acme), its own data and its own version, so two
+# factories on one server share nothing. Written by server:install.
+
+[Unit]
+Description=Daychain factory %i
+Wants=network-online.target docker.service daychain-asked@%i.path
+After=network-online.target docker.service
+# Never gives up for good. The waits below grow a little instead.
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+User=daychain-%i
+Group=daychain-%i
+# Docker starts the sealed computers. Whoever may talk to it can control the whole server.
+SupplementaryGroups=docker
+ExecStart=/opt/daychain/%i/current/daychain serve
+WorkingDirectory=/var/lib/daychain/%i
+Environment=DAYCHAIN_HOME=/var/lib/daychain/%i/live
+Environment=HOME=/var/lib/daychain/%i/home
+Environment=PATH=/var/lib/daychain/%i/home/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+# Secrets come as files in $CREDENTIALS_DIRECTORY, which only this service can read.
+# A file GATEWAY_KEY in this folder is called secrets_GATEWAY_KEY there. The folder
+# has to exist, or the service does not start.
+LoadCredential=secrets:/etc/daychain/%i/secrets
+
+# ── Starting again ──
+Restart=always
+RestartSec=2
+# systemd counts every restart since the last start by hand, also when months lie between
+# them. So the longest wait is one that a person can sit out.
+RestartSteps=3
+RestartMaxDelaySec=10
+# A mistake in config.json does not go away by itself.
+RestartPreventExitStatus=78
+
+# ── Stopping ──
+# Only the main program is asked to stop. It ends its sessions itself, in order.
+# Whatever is still there afterwards is killed with it.
+KillMode=mixed
+TimeoutStopSec=5min
+# One model program or browser that runs out of memory must not end the factory.
+OOMPolicy=continue
+
+# ── Limits ──
+# For the service, the model programs and the browser. The sealed computers are
+# Docker's and have an amount of their own, chosen at setup.
+LimitNOFILE=65536
+LimitCORE=0
+TasksMax=4096
+MemoryHigh=40%
+MemoryMax=50%
+
+# ── What it can touch ──
+StateDirectory=daychain/%i
+StateDirectoryMode=0700
+# The door: only this user and the logins in its group come in here.
+RuntimeDirectory=daychain/%i
+RuntimeDirectoryMode=0750
+UMask=0077
+ProtectSystem=strict
+ProtectHome=tmpfs
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+
+# ── What it can do ──
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# The tester's browser puts its pages in namespaces of their own.
+RestrictNamespaces=user pid net
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @sandbox chroot
+SystemCallErrorNumber=EPERM
+RemoveIPC=yes
+# Left out on purpose:
+#   MemoryDenyWriteExecute  Bun, Node and the browser make machine code while they run.
+#   ProcSubset=pid          the engine reads /proc/sys/kernel/random/boot_id for its lock.
+#   PrivatePIDs             the engine's number would be the same after every crash.
+
+[Install]
+WantedBy=multi-user.target

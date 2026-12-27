@@ -1,0 +1,16 @@
+{
+  "name": "daychain",
+  "displayName": "Daychain",
+  "version": "0.1.0",
+  "description": "Work with your Daychain software factory: give it goals, see how it is doing, answer what it asks and look at what it made.",
+  "author": {
+    "name": "The Daychain authors"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "agents",
+    "software factory",
+    "mcp",
+    "coding"
+  ]
+}

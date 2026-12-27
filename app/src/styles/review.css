@@ -1,0 +1,1108 @@
+/* Reading a change: in words, line by line, with notes. It comes with change/Review.tsx, so it is only there once somebody opens one. */
+
+.review {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+/* Its own height is known to what stands in it, so the list of files is never longer than the window. */
+.review-body {
+  outline: none;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  container: review / size;
+}
+
+/* Lines of code need more room than text, and the words above them do not get wider with it. */
+.review .page {
+  padding-bottom: var(--s-9);
+  max-width: calc(2.1 * var(--w-text));
+}
+
+.review[data-part="lines"][data-beside] .page {
+  max-width: calc(3 * var(--w-text));
+}
+
+/* ── What it is ────────────────────────────────────────────────────────────── */
+
+.review-head {
+  max-width: var(--w-text);
+}
+
+/* Its sentence can need more than one line. The face stays at the first. */
+.review-head > .goal-by {
+  align-items: flex-start;
+}
+
+.review-head > .goal-by > .face {
+  margin-top: calc((var(--l-body) - 1.125rem) / 2);
+}
+
+.review-head h1 {
+  margin-bottom: var(--s-3);
+  font-size: var(--t-title);
+  font-weight: 600;
+  line-height: var(--l-title);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.review-lead {
+  max-width: 40rem;
+  margin: var(--s-7) 0 var(--s-5);
+  color: var(--text-subtle);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.review-bullets {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 42rem;
+}
+
+.review-head .review-bullets {
+  margin: var(--s-7) 0 var(--s-5);
+}
+
+.review-bullets li {
+  position: relative;
+  padding-left: var(--s-7);
+  overflow-wrap: anywhere;
+}
+
+.review-bullets li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--l-body) / 2 - var(--s-1));
+  left: var(--s-2);
+  width: var(--s-2);
+  height: var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--text-quiet);
+}
+
+/* ── The line that stays ───────────────────────────────────────────────────── */
+
+.review-tools {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: calc(var(--control) + 2 * var(--s-5));
+  margin-top: var(--s-7);
+  border-top: 1px solid var(--hairline);
+  background: var(--panel);
+}
+
+.review-tools > .segmented {
+  flex: none;
+}
+
+.review-tools-end {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.review-find {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s-1);
+  min-width: 0;
+  max-width: 24rem;
+}
+
+.review-find .field {
+  flex: 1;
+  min-width: 0;
+  height: var(--control);
+  margin-right: var(--s-3);
+}
+
+/* The button that ends the search stands beside it. */
+.review-find input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.review-find-count {
+  flex: none;
+  min-width: 4.5ch;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.review-compared {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+  padding: var(--s-4) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  color: var(--text-subtle);
+}
+
+/* ── In words ──────────────────────────────────────────────────────────────── */
+
+.review-words {
+  max-width: var(--w-text);
+  padding-top: var(--s-6);
+}
+
+.review-words > .section:first-child {
+  margin-top: 0;
+}
+
+.review-words > .section + .section {
+  margin-top: var(--s-9);
+}
+
+.review-said {
+  max-width: 40rem;
+  color: var(--text-subtle);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.review-quiet {
+  max-width: 40rem;
+  color: var(--text-meta);
+}
+
+.review-quiet + .review-quiet,
+.review-words .buttons + .review-quiet {
+  margin-top: var(--s-4);
+}
+
+.review-words > .fold {
+  margin-top: var(--s-8);
+}
+
+.review-pick {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+}
+
+.review-look + .review-look {
+  margin-top: var(--s-9);
+}
+
+.review-look h3 {
+  margin-bottom: var(--s-4);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.review-look-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--s-7);
+}
+
+.review-look-two .picture {
+  width: 100%;
+}
+
+.review-look-two .picture-phone {
+  max-width: 15rem;
+}
+
+/* All of it: what is another one now can be at an edge. */
+.review-look-two .picture-frame {
+  aspect-ratio: auto;
+}
+
+.review-over {
+  max-width: 34rem;
+}
+
+.review-over-frame {
+  position: relative;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  overflow: hidden;
+}
+
+.review-over-frame[aria-busy] {
+  aspect-ratio: 1.6;
+}
+
+.review-over-frame img {
+  display: block;
+  width: 100%;
+}
+
+.review-over-frame img + img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.review-over-edge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--solid);
+  box-shadow: 0 0 0 1px var(--on-solid);
+  pointer-events: none;
+}
+
+/* The whole picture is the slider. */
+.review-over-frame input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.review-over-frame:has(input:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.review-over figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-6);
+  margin-top: var(--s-3);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+/* ── The files ─────────────────────────────────────────────────────────────── */
+
+.review-lines {
+  display: grid;
+  grid-template-columns: clamp(11rem, 24cqw, 14rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-7);
+}
+
+.review-files {
+  position: sticky;
+  top: calc(var(--control) + 2 * var(--s-5));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-height: calc(100cqh - var(--control) - 4 * var(--s-5));
+}
+
+.review-files-count,
+.review-files-part,
+.review-files-none {
+  padding-left: var(--s-3);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.review-files-part {
+  margin: var(--s-4) 0 var(--s-2);
+}
+
+.review-files-part:first-child {
+  margin-top: 0;
+}
+
+.review-files-none {
+  margin-top: var(--s-4);
+}
+
+.review-files-list {
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  /* A line at the end for as long as more files are below it. What covers the line goes along with the list. */
+  background:
+    linear-gradient(var(--panel), var(--panel)) bottom / 100% 2px no-repeat local,
+    linear-gradient(var(--border-strong), var(--border-strong)) bottom / 100% 1px no-repeat scroll;
+}
+
+.review-file {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding-right: var(--s-3);
+  border-radius: var(--r-control);
+  /* Hundreds of files stand here at once, and only a few can be seen. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--touch);
+}
+
+.review-file:hover {
+  background: var(--subtle);
+}
+
+.review-file[data-here] {
+  background: var(--hover);
+}
+
+.review-file-name {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-chip);
+  /* The list cuts off what goes over its edge. */
+  outline-offset: -2px;
+}
+
+.review-file-name > * {
+  display: block;
+  overflow: hidden;
+  line-height: var(--l-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-file-name small {
+  color: var(--text-meta);
+  font-size: var(--t-tiny);
+  /* The end of a path says more than its beginning. */
+  direction: rtl;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+.review-file-name [data-gone] {
+  text-decoration: line-through;
+}
+
+.review-file-notes {
+  min-width: 1.125rem;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: var(--t-tiny);
+  font-weight: 600;
+  line-height: 1.125rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* How many lines came and went: the only colour beside the name of a file. */
+.review-counts {
+  display: inline-flex;
+  flex: none;
+  gap: var(--s-2);
+  margin-left: var(--s-2);
+  font: 400 var(--t-small) / var(--l-small) var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-counts > :first-child {
+  color: var(--added);
+}
+
+.review-counts > :last-child {
+  color: var(--removed);
+}
+
+.review-file-same {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+/* On the ground of the chosen row and under a pointer the two colours would be too weak to read. */
+.review-file:is(:hover, [data-here]) .review-counts > * {
+  color: var(--text);
+}
+
+/* A square to tick, with more room to press than to see. */
+.review-tick {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-width: var(--control);
+  height: var(--control);
+  border-radius: var(--r-chip);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+}
+
+.review-tick:hover {
+  color: var(--text);
+}
+
+.review-box {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-small);
+}
+
+.review-box svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+[aria-checked="true"] > .review-box {
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+[aria-checked="true"] > .review-box svg {
+  opacity: 1;
+}
+
+/* ── The lines ─────────────────────────────────────────────────────────────── */
+
+.review-sheets {
+  position: relative;
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.review-sheets:focus {
+  outline: none;
+}
+
+.review-sheet {
+  min-width: 0;
+  border-radius: var(--r-box);
+  scroll-margin-top: calc(var(--control) + 2 * var(--s-5));
+}
+
+.review-sheet-head {
+  position: sticky;
+  z-index: 2;
+  top: calc(var(--control) + 2 * var(--s-5));
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: var(--row);
+  padding: 0 var(--s-3) 0 var(--s-4);
+  background: var(--panel);
+}
+
+/* The line around it is drawn apart from its ground, so that nothing looks out behind the round corners when it stays at the top. */
+.review-sheet-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-box) var(--r-box) 0 0;
+  pointer-events: none;
+}
+
+.review-sheet-head:last-child::before {
+  border-radius: var(--r-box);
+}
+
+.review-sheet-name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  min-height: var(--control);
+  border-radius: var(--r-chip);
+}
+
+.review-sheet-name .icon {
+  flex: none;
+  color: var(--text-meta);
+}
+
+.review-path {
+  overflow: hidden;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-path b {
+  color: var(--text);
+  font-size: var(--t-body);
+  font-weight: 500;
+}
+
+.review-sheet-state {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-sheet-acts {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.review-sheet-acts .review-tick {
+  padding: 0 var(--s-3);
+}
+
+.review-sheet-lines {
+  border: 1px solid var(--hairline);
+  border-top: 0;
+  border-radius: 0 0 var(--r-box) var(--r-box);
+  font: 400 var(--t-small) / 1.6 var(--font-mono);
+  /* Every letter as it was written, and no two of them drawn as one. */
+  font-variant-ligatures: none;
+  overflow: clip;
+}
+
+.review-probe {
+  position: absolute;
+  visibility: hidden;
+  font: 400 var(--t-small) / 1.6 var(--font-mono);
+  white-space: pre;
+  pointer-events: none;
+}
+
+.review-row {
+  position: relative;
+  display: flex;
+  /* A line that a key goes to stops below the names that stay at the top. */
+  scroll-margin-top: calc(var(--control) + 2 * var(--s-5) + var(--row));
+}
+
+.review-side {
+  display: flex;
+  flex: 1 1 0;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.review-side + .review-side {
+  border-left: 1px solid var(--hairline);
+}
+
+.review-side[data-is="add"] {
+  background: var(--added-tint);
+}
+
+.review-side[data-is="del"] {
+  background: var(--removed-tint);
+}
+
+.review-side[data-is="none"] {
+  background: var(--subtle);
+}
+
+/* It was there before the notes: a quiet stripe instead of the colour. */
+.review-side[data-was] {
+  background: none;
+  color: var(--text-meta);
+}
+
+.review-no {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: calc(var(--no-ch, 3) * 1ch + 1.625rem);
+  padding: 0 var(--s-3) 0 0;
+  color: var(--text-meta);
+  font: inherit;
+  text-align: right;
+  user-select: none;
+}
+
+/* The number is at the first line of a text that goes over several. */
+button.review-no {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+/* The plus that says what a press does. It is drawn here and not in the page: there are thousands of numbers. */
+button.review-no::before {
+  content: "+";
+  position: absolute;
+  top: 0;
+  left: var(--s-3);
+  opacity: 0;
+  font-weight: 600;
+}
+
+button.review-no:hover {
+  background: var(--selected);
+  color: var(--text);
+}
+
+button.review-no:hover::before {
+  opacity: 1;
+}
+
+.review-sign {
+  flex: none;
+  width: 1rem;
+  color: var(--text-subtle);
+  text-align: center;
+  user-select: none;
+}
+
+.review-side code {
+  flex: 1;
+  min-width: 0;
+  padding-right: var(--s-5);
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+/* Text of one side is marked by itself. */
+.review-sheets[data-marks="old"] [data-side="new"],
+.review-sheets[data-marks="new"] [data-side="old"] {
+  user-select: none;
+}
+
+.review-side [data-ink="remark"] {
+  color: var(--text-meta);
+}
+
+.review-side [data-ink="text"] {
+  color: var(--added);
+}
+
+.review-side [data-ink="word"] {
+  font-weight: 600;
+}
+
+/* A little stronger than the colour itself, so that it can be read on the green and the red as well. */
+.review-side [data-ink="number"] {
+  color: color-mix(in srgb, var(--state-stuck) 85%, var(--text));
+}
+
+/* What is another word than before. A line under it as well, so the colour does not have to say it alone. */
+.review-side [data-other] {
+  background: color-mix(in srgb, var(--added) 24%, transparent);
+  color: var(--text);
+}
+
+.review-side[data-is="del"] [data-other] {
+  background: color-mix(in srgb, var(--removed) 24%, transparent);
+}
+
+.review-side[data-was] code > span {
+  background: none;
+  color: inherit;
+}
+
+.review-side code > [data-found] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* A sign without a shape, drawn by its name. */
+.review-unseen {
+  padding: 0 var(--s-2);
+  border: 1px solid var(--state-stuck);
+  border-radius: var(--r-small);
+  color: var(--text);
+  font-size: var(--t-nano);
+  user-select: none;
+}
+
+/* The line somebody is at, and those they took along. */
+.review-row[data-here]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--text);
+  pointer-events: none;
+}
+
+.review-row[data-here] .review-no {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.review-sheets:focus-visible .review-row[data-here="at"]::after {
+  inset: 0;
+  width: auto;
+  border: 2px solid var(--text);
+  background: none;
+}
+
+/* At no line, as when every file is folded: the name that stays at the top says that the keys go to the lines. */
+.review-sheets:focus-visible:not(:has([data-here="at"])) .review-sheet-head::before {
+  border: 2px solid var(--text);
+}
+
+.review-rest {
+  margin-left: var(--s-3);
+  font: 400 var(--t-small) / var(--l-small) var(--font-sans);
+}
+
+.review-gap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-5);
+  min-height: 1.75rem;
+  padding: var(--s-2) var(--s-6);
+  background: var(--subtle);
+  color: var(--text-meta);
+  font: 400 var(--t-small) / var(--l-small) var(--font-sans);
+}
+
+.review-gap .button {
+  height: 1.5rem;
+  min-height: 1.5rem;
+  margin-left: auto;
+}
+
+.review-in {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-none {
+  padding: var(--s-6);
+  color: var(--text-meta);
+  font: 400 var(--t-body) / var(--l-body) var(--font-sans);
+}
+
+.review .page > .review-none {
+  padding-inline: 0;
+}
+
+.review-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+  color: var(--text-meta);
+}
+
+/* ── Notes ─────────────────────────────────────────────────────────────────── */
+
+.review-note {
+  display: flex;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-6) var(--s-5) 3.25rem;
+  border-block: 1px solid var(--hairline);
+  background: var(--panel);
+  font: 400 var(--t-body) / var(--l-body) var(--font-sans);
+}
+
+.review-note + .review-note {
+  border-top: 0;
+}
+
+.review-note-new {
+  flex-direction: column;
+}
+
+.review-note-words {
+  flex: 1;
+  min-width: 0;
+  max-width: 44rem;
+}
+
+.review-note-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-note-about,
+.review-note-how {
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.review-note-about {
+  margin-bottom: var(--s-2);
+}
+
+.review-note-how {
+  margin-top: var(--s-2);
+}
+
+.review-note[data-settled] .review-note-text {
+  color: var(--text-meta);
+}
+
+.review-note-folded {
+  display: flex;
+  flex: 1;
+  gap: var(--s-6);
+  min-width: 0;
+  min-height: 1.5rem;
+  color: var(--text-meta);
+}
+
+.review-note-folded:hover {
+  color: var(--text);
+}
+
+.review-note-folded > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-note-held {
+  display: flex;
+  gap: var(--s-3);
+  align-items: baseline;
+}
+
+.review-note-field {
+  max-width: 44rem;
+  min-height: calc(2 * var(--l-body) + 2 * var(--s-4));
+  max-height: 12rem;
+  resize: none;
+  overflow-y: auto;
+}
+
+.review-note-new .buttons,
+.review-note-buttons {
+  margin-top: 0;
+}
+
+.review-note-buttons {
+  margin-left: calc(-1 * var(--s-4));
+}
+
+.review-note-acts {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  align-items: flex-start;
+}
+
+.review-answer {
+  display: flex;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+
+.review-note .writing {
+  margin-top: var(--s-4);
+}
+
+.review-whole {
+  display: grid;
+  max-width: var(--w-text);
+  margin-bottom: var(--s-6);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-box);
+  overflow: hidden;
+}
+
+.review-whole .review-note {
+  padding-left: var(--s-6);
+  border-block: 0;
+}
+
+.review-whole .review-note + .review-note {
+  border-top: 1px solid var(--hairline);
+}
+
+/* ── What stays at the bottom ──────────────────────────────────────────────── */
+
+.review-foot {
+  flex: none;
+  padding: 0 var(--s-10);
+  border-top: 1px solid var(--hairline);
+  background: var(--panel);
+}
+
+.review-foot-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-6);
+  padding: var(--s-5) 0;
+}
+
+/* As wide as the page above it, so that its button stands where the lines end. */
+.review-foot-line {
+  max-width: calc(2.1 * var(--w-text) - 2 * var(--s-10));
+  margin-inline: auto;
+}
+
+.review[data-part="lines"][data-beside] .review-foot-line {
+  max-width: calc(3 * var(--w-text) - 2 * var(--s-10));
+}
+
+.review-foot-line + .review-foot-line {
+  border-top: 1px solid var(--hairline);
+}
+
+.review-foot-says {
+  flex: 1 1 14rem;
+  min-width: 0;
+  color: var(--text-meta);
+}
+
+.review-foot-says > * {
+  display: block;
+}
+
+.review-foot-says small {
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.review-foot-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.review-editor {
+  display: grid;
+  gap: var(--s-7);
+}
+
+/* ── Less room ─────────────────────────────────────────────────────────────── */
+
+@container (max-width: 44rem) {
+  .review-lines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Above the lines, and no longer than half of the window. */
+  .review-files {
+    position: static;
+    max-height: 40cqh;
+  }
+}
+
+@container (max-width: 34rem) {
+  .review-sheet-acts .icon-button,
+  .review-sheet-acts .review-tick > span,
+  .review-path > span {
+    display: none;
+  }
+
+  .review-note {
+    padding-left: var(--s-6);
+  }
+
+  .review-no {
+    width: calc(var(--no-ch, 3) * 1ch + 0.75rem);
+  }
+
+  button.review-no::before {
+    content: none;
+  }
+
+  .review-tools[data-looks] > .segmented {
+    display: none;
+  }
+
+  .review-look-two {
+    gap: var(--s-4);
+  }
+
+  .review-lead {
+    font-size: var(--t-body);
+    line-height: var(--l-body);
+  }
+}
+
+:root[data-view="phone"] {
+  .review .page {
+    padding-bottom: var(--s-7);
+  }
+
+  /* A number that a finger can hit, and a long line that still reads as one. */
+  .review-side > * {
+    padding-block: calc((1.75rem - 1.6em) / 2);
+  }
+
+  button.review-no {
+    min-width: 2.75rem;
+  }
+
+  .review-tick {
+    min-width: var(--touch);
+    height: var(--touch);
+  }
+
+  .review-foot {
+    padding: 0 var(--s-7);
+  }
+
+  .review-foot-says {
+    flex-basis: 10rem;
+  }
+
+  .review-file .review-tick {
+    height: var(--row);
+  }
+}
+
+/* ── More than a shade ─────────────────────────────────────────────────────── */
+
+:root[data-contrast="more"] .review-side [data-other] {
+  text-decoration: underline;
+}
+
+@media (forced-colors: active) {
+  .review-side:is([data-is="add"], [data-is="del"]) .review-sign {
+    font-weight: 600;
+  }
+
+  .review-file[data-here] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

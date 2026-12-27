@@ -1,0 +1,195 @@
+:root {
+  color-scheme: dark light;
+  --canvas: #101010;
+  --fill: #232323;
+  --fill-hover: #2e2e2e;
+  --text: #ffffff;
+  --subtle: #c7c7c7;
+  --quiet: #a4a4a4;
+  --accent: #beda36;
+  /* As in the app: the accent is for the mark and for an answer, and never for a button like these. */
+  --solid: #f1f1f2;
+  --solid-hover: #ffffff;
+  --on-solid: #101010;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --canvas: #f1f1f2;
+    --fill: #ffffff;
+    --fill-hover: #e7e7e9;
+    --text: #0f0f0f;
+    --subtle: #525252;
+    --quiet: #5f5f5f;
+    --solid: #1a1a1a;
+    --solid-hover: #333333;
+    --on-solid: #ffffff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font: 14px/21px Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  cursor: default;
+  user-select: none;
+}
+
+main {
+  min-height: 100%;
+  padding: 28px 40px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  margin: 0 0 16px -2px;
+}
+
+.star {
+  fill: var(--accent);
+  transform-origin: 254px 256px;
+}
+
+.waits .star {
+  animation: turn 2.4s ease-in-out infinite;
+}
+
+@keyframes turn {
+  60%,
+  100% {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waits .star {
+    animation: none;
+  }
+}
+
+h1 {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+ol {
+  margin: 0 0 4px;
+  padding: 0 0 0 20px;
+}
+
+/* A "1." with no "2." makes people look for the rest. */
+ol.one {
+  padding: 0;
+  list-style: none;
+}
+
+ol.one li {
+  padding: 0;
+}
+
+li {
+  margin: 0 0 6px;
+  padding-left: 4px;
+}
+
+li::marker {
+  color: var(--quiet);
+}
+
+p {
+  margin: 0 0 12px;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+  user-select: text;
+  cursor: text;
+}
+
+.presses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.presses:empty {
+  display: none;
+}
+
+button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+}
+
+button:hover {
+  background: var(--fill-hover);
+}
+
+button.main {
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+button.main:hover {
+  background: var(--solid-hover);
+}
+
+button:disabled,
+button.main:disabled {
+  background: var(--fill);
+  color: var(--quiet);
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+details {
+  margin-top: 16px;
+  color: var(--quiet);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+details p {
+  margin: 8px 0 0;
+  color: inherit;
+}
+
+pre {
+  max-height: 110px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--subtle);
+  font: 11px/16px "JetBrains Mono", ui-monospace, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  cursor: text;
+}

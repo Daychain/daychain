@@ -1,0 +1,14 @@
+{
+  "start_ms": 300,
+  "heap_mb": 30,
+  "heap_growth_mb": 8,
+  "frame_p95_ms": 18,
+  "slow_frames_share": 0.02,
+  "key_p95_ms": 50,
+  "script_share": 0.2,
+  "back_nodes": 6000,
+  "back_heap_mb": 25,
+  "js_kb": 540,
+  "js_later_kb": 1969,
+  "css_kb": 235
+}

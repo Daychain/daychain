@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shopping list</title>
+    <style>
+      body { font: 16px system-ui; max-width: 560px; margin: 40px auto; color: #222; }
+      form, li { display: flex; gap: 8px; align-items: center; }
+      input { flex: 1; padding: 6px; font: inherit; }
+      ul { list-style: none; padding: 0; }
+      li { padding: 8px 0; border-bottom: 1px solid #ddd; }
+      li span { flex: 1; }
+      li.done span { text-decoration: line-through; color: #777; }
+      #message { min-height: 1.5em; color: #17633a; }
+    </style>
+  </head>
+  <body>
+    <h1>Shopping list</h1>
+    <form id="add">
+      <input id="title" aria-label="Item name" placeholder="What do you need?" autocomplete="off" />
+      <button>Add</button>
+    </form>
+    <p><label>Show <select id="show"><option value="all">All</option><option value="open">Open</option><option value="done">Done</option></select></label></p>
+    <p id="message" role="status"></p>
+    <ul id="items"></ul>
+
+    <script>
+      const at = (id) => document.getElementById(id)
+      const send = (method, path, body) => fetch(path, { method, body: body && JSON.stringify(body) })
+      const say = (text) => (at("message").textContent = text)
+
+      async function draw() {
+        const items = await (await fetch("/items?show=" + at("show").value)).json()
+        at("items").replaceChildren(...items.map(row))
+      }
+
+      function row(item) {
+        const line = document.createElement("li")
+        const title = document.createElement("span")
+        title.textContent = item.done ? item.title + " (done)" : item.title
+        line.className = item.done ? "done" : ""
+        line.append(title)
+        if (!item.done) line.append(button("Mark done", item, complete))
+        line.append(button("Delete", item, remove))
+        return line
+      }
+
+      function button(label, item, does) {
+        const element = document.createElement("button")
+        element.textContent = label
+        element.setAttribute("aria-label", label + ": " + item.title)
+        element.onclick = () => does(item)
+        return element
+      }
+
+      async function complete(item) {
+        await send("PATCH", "/items/" + item.id)
+        say(item.title + " is marked as done.")
+        await draw()
+      }
+
+      async function remove(item) {
+        await send("DELETE", "/items/" + item.id)
+        say(item.title + " is deleted.")
+        await draw()
+      }
+
+      at("show").onchange = draw
+      at("add").onsubmit = async (event) => {
+        event.preventDefault()
+        const title = at("title").value
+        const answer = await send("POST", "/items", { title })
+        say(answer.ok ? title + " is added." : (await answer.json()).error)
+        at("title").value = ""
+        await draw()
+      }
+      draw()
+    </script>
+  </body>
+</html>

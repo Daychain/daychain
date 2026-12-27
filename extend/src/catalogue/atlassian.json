@@ -1,0 +1,49 @@
+{
+  "name": "atlassian",
+  "title": "Jira and Confluence",
+  "use": "Agents read work items in Jira and pages in Confluence.",
+  "reads": "What the person who signs in can see there.",
+  "changes": "Work items, pages and comments, each after your yes.",
+  "words": ["jira", "confluence", "issues", "tickets", "wiki", "atlassian", "documents"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.atlassian.com/v2/mcp"},
+  "asks": [],
+  "signIn": {
+    "kind": "sign_in",
+    "ways": ["browser", "paste"],
+    "scopes": ["read:me", "read:account", "offline_access", "read:jira:agent-interface", "search:jira:agent-interface", "read:confluence:agent-interface", "search:confluence:agent-interface"],
+    "clients": ["registered", "described"]
+  },
+  "tools": {
+    "getAccessibleAtlassianResources": {"does": "Lists your sites. Every other call needs one", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "searchJiraIssuesUsingJql": {"does": "Searches work items in Jira", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "getJiraIssue": {"does": "Reads a work item in Jira", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "listJiraProjects": {"does": "Lists spaces in Jira", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "searchConfluence": {"does": "Searches Confluence", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "getConfluenceContent": {"does": "Reads a page in Confluence", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "atlassianUserInfo": {"does": "Says who is signed in", "effect": "read", "heavy": false, "about": "engineering", "on": false},
+    "lookupJiraAccountId": {"does": "Looks up a person", "effect": "read", "heavy": false, "about": "data_policy", "on": false},
+    "addOrEditJiraIssueComment": {"does": "Writes a comment in Jira", "effect": "change", "heavy": true, "about": "operations", "on": false},
+    "createJiraIssue": {"does": "Makes a work item in Jira", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "editJiraIssue": {"does": "Changes a work item in Jira", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "transitionJiraIssue": {"does": "Moves a work item in Jira to another state", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "createConfluenceContent": {"does": "Makes a page in Confluence", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "updateConfluenceContent": {"does": "Changes a page in Confluence", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "createConfluenceComment": {"does": "Writes a comment in Confluence", "effect": "change", "heavy": true, "about": "operations", "on": false},
+    "addConfluenceContentPermissions": {"does": "Changes who can see a page", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "createJiraProject": {"does": "Makes a space in Jira", "effect": "change", "heavy": true, "about": "operations", "on": false},
+    "createJsmRequest": {"does": "Sends a request to a service desk", "effect": "change", "heavy": true, "about": "operations", "on": false}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "An administrator of your site may have to allow it first.",
+    "With these scopes it can only read. For writing, sign in again with more.",
+    "Work items from a service desk are written by people outside."
+  ],
+  "sources": [
+    "https://github.com/atlassian/atlassian-mcp-server",
+    "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/"
+  ],
+  "tried": null
+}

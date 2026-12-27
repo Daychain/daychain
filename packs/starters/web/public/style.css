@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1b1b18, #ecebe6);
+  --back: light-dark(#fbfaf7, #171715);
+  --accent: light-dark(#1f6f54, #7fd1b0);
+  --on-accent: light-dark(#ffffff, #10231c);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--back);
+  color: var(--text);
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+main { max-width: 34rem; }
+h1 { margin: 0 0 0.5rem; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
+button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+output { margin-left: 0.75rem; }

@@ -1,0 +1,55 @@
+/* Only how this page of samples lays its samples out. How a form looks stands in src/styles. */
+body {
+  overflow: auto;
+  background: var(--panel);
+}
+
+#root {
+  height: auto;
+}
+
+.samples-look {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-8);
+  padding: var(--s-5) var(--s-10);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--panel);
+}
+
+:root[data-view="phone"] .samples-look {
+  position: static;
+}
+
+.samples-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-5) var(--s-7);
+  margin: var(--s-4) 0;
+}
+
+.samples-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: var(--s-8);
+}
+
+/* A place as high as a small pane, for what stands alone in one. */
+.samples-pane {
+  container-type: inline-size;
+  padding: var(--s-7);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-box);
+}
+
+.samples-pane .alone {
+  margin-top: var(--s-8);
+}
+
+.samples-gap {
+  height: var(--s-7);
+}

@@ -1,0 +1,433 @@
+/* From nothing to the first goal. It comes with Start.tsx, so it is only there once somebody begins. */
+
+/* Over the whole window, for a factory that has nothing yet. */
+.start-over {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  background: var(--panel);
+}
+
+/* In the desktop app the window is moved by its top, and its three buttons stand there. */
+.start-over[data-shell] {
+  padding-top: var(--header);
+}
+
+.start {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+}
+
+.start-inside {
+  container: start / inline-size;
+  width: min(var(--w-text), 100% - var(--s-10));
+  margin: auto;
+  padding: var(--s-11) 0;
+}
+
+.start h1 {
+  margin-bottom: var(--s-4);
+  font-size: var(--t-big);
+  font-weight: 600;
+  line-height: var(--l-big);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* The title takes the focus when a step begins, so that it is read out. Nobody can press it, and so it shows no ring. */
+.start h1:focus-visible {
+  outline: none;
+}
+
+.start h2 {
+  font-weight: 600;
+}
+
+.start-says {
+  max-width: 40rem;
+  margin-bottom: var(--s-8);
+  color: var(--text-subtle);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+}
+
+/* ── The first look ────────────────────────────────────────────────────────── */
+
+.start-brand {
+  display: block;
+  margin-bottom: var(--s-8);
+}
+
+.start-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-bottom: var(--s-9);
+}
+
+.start-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-9);
+}
+
+.start-quiet {
+  max-width: 40rem;
+  margin-top: var(--s-8);
+  color: var(--text-meta);
+}
+
+/* ── The steps ─────────────────────────────────────────────────────────────── */
+
+.start-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-8);
+  margin-bottom: var(--s-11);
+}
+
+.start-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text-meta);
+}
+
+.start-steps li[data-is] {
+  color: var(--text);
+}
+
+.start-steps li[data-is="now"] {
+  font-weight: 500;
+}
+
+/* ── What stands in a step ─────────────────────────────────────────────────── */
+
+.start-box {
+  margin: var(--s-6) 0;
+  padding: var(--s-7);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+}
+
+.start-box > h2 + .facts {
+  margin-top: var(--s-5);
+}
+
+.start-box > .facts:first-child {
+  margin-top: 0;
+}
+
+.start-box > .facts:last-child {
+  margin-bottom: 0;
+}
+
+.start-box > p + p,
+.start-box > p + .rows,
+.start-box > .rows + p {
+  margin-top: var(--s-5);
+}
+
+/* A row inside a box stands under the words of the box. */
+.start-box > .rows {
+  margin-inline: 0;
+}
+
+.start-box > .rows .row-full {
+  padding-inline: 0;
+}
+
+.start .facts dd {
+  white-space: pre-line;
+}
+
+.start-under {
+  padding: 0 var(--s-5);
+}
+
+.start-code {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.start-code strong {
+  font: 500 var(--t-read) / var(--l-read) var(--font-mono);
+  user-select: all;
+}
+
+.start-setting {
+  display: flex;
+  align-items: center;
+  gap: var(--s-7);
+  margin-top: var(--s-5);
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.start-setting > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.start-setting b,
+.start-picked b,
+.start-crew b {
+  display: block;
+  font-weight: 500;
+}
+
+.start-setting b + span,
+.start-picked b + span {
+  display: block;
+  color: var(--text-meta);
+}
+
+.start-stepper {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.start-stepper output {
+  min-width: 3.5rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.start-field {
+  max-width: var(--w-ask);
+}
+
+.start-fields {
+  display: grid;
+  gap: var(--s-7);
+  margin: var(--s-7) 0;
+}
+
+.start-address {
+  display: grid;
+  gap: var(--s-6);
+  margin-top: var(--s-7);
+}
+
+.start .choice-inside {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.start-comes {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.start-comes > .facts {
+  width: 100%;
+  margin: 0;
+}
+
+.start-picked {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  padding: var(--s-5);
+  border-radius: var(--r-control);
+  background: var(--selected);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.start-picked > .icon,
+.start-picked > .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.start-picked > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* On the ground of something that is chosen the quiet grey is too weak. */
+.start-picked b + span {
+  color: var(--text-subtle);
+}
+
+/* ── The team ──────────────────────────────────────────────────────────────── */
+
+.start-crew {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--s-9) var(--s-6);
+  margin: var(--s-9) 0;
+}
+
+.start-crew .face {
+  margin-bottom: var(--s-4);
+}
+
+.start-crew b + span {
+  color: var(--text-meta);
+}
+
+.start-note {
+  display: flex;
+  gap: var(--s-4);
+  max-width: 40rem;
+  color: var(--text-meta);
+}
+
+.start-note > .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.start-part {
+  margin-top: var(--s-10);
+}
+
+.start-part > .choices {
+  margin: var(--s-5) 0;
+}
+
+.start-part > p {
+  color: var(--text-meta);
+}
+
+/* ── The first wish ────────────────────────────────────────────────────────── */
+
+.start-wish {
+  margin-top: var(--s-9);
+}
+
+.start-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+
+.start-ideas .button {
+  height: auto;
+  min-height: var(--control);
+  text-align: left;
+  white-space: normal;
+}
+
+/* ── What goes on, what went wrong, and the ways on ────────────────────────── */
+
+.start-goes,
+.start-wrong {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+}
+
+.start-goes > .mark,
+.start-wrong > .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.start-wrong > p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.start-wrong b {
+  font-weight: 500;
+}
+
+.start-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-11);
+}
+
+/* A button without a ground begins where the words begin. */
+.start-end > .button-ghost {
+  margin-left: calc(-1 * var(--s-5));
+}
+
+.start-on {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-left: auto;
+}
+
+/* Text at twice its size on a phone: the words get the room, and not the pictures or the insets. */
+@container start (max-width: 16rem) {
+  .start-faces > :nth-child(n + 5) {
+    display: none;
+  }
+
+  .start .choice-inside {
+    padding-left: var(--s-6);
+  }
+}
+
+@container start (max-width: 30rem) {
+  /* Two buttons leave no room for words beside them. */
+  .start-box .row-line:has(.row-act > :nth-child(2)) {
+    flex-wrap: wrap;
+  }
+
+  .start-box .row-line:has(.row-act > :nth-child(2)) .row-full {
+    flex-basis: 100%;
+  }
+
+  .start-box .row-act:has(> :nth-child(2)) {
+    margin-left: 0;
+    padding-left: calc(1rem + var(--s-4));
+    padding-bottom: var(--s-5);
+  }
+
+  .start-wrong {
+    flex-wrap: wrap;
+  }
+
+  .start-wrong > p {
+    flex-basis: calc(100% - 2rem);
+  }
+}
+
+:root[data-view="phone"] {
+  .start-inside {
+    padding: var(--s-9) 0;
+  }
+
+  .start-steps {
+    margin-bottom: var(--s-9);
+  }
+
+  .start-ways > .button-primary,
+  .start-on:has(> .button-primary),
+  .start-on > .button-primary {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* Answers inside an answer: the one around them is chosen, and that says nothing about these. */
+.choice-inside .choice:not([data-chosen]) .choice-dot {
+  border: 1px solid var(--border-strong);
+}

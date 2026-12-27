@@ -1,0 +1,460 @@
+/* People and outside agents. It comes with their two pages. */
+
+.people {
+  container: people / inline-size;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.people:focus-visible {
+  outline: none;
+}
+
+/* Each line stands for somebody, so it has more room than a line of a list. */
+.people .page .row-full {
+  align-items: center;
+  gap: var(--s-6);
+  min-height: calc(var(--row) * 1.5);
+}
+
+/* The button at the end of a line ends where the fields and the text above it end. */
+:is(.people, .people-one, .people-pick, .window-inside:has(> .people-lead)) .row-act {
+  padding-right: var(--s-5);
+}
+
+.people-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.people-find {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  margin: var(--s-7) 0 var(--s-5);
+}
+
+.people-find > .field-line {
+  width: 100%;
+}
+
+.people-list {
+  margin-top: var(--s-7);
+}
+
+.people-list + .buttons {
+  margin-top: var(--s-7);
+}
+
+.people-lead,
+.people-says,
+.people-none {
+  max-width: 40rem;
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.people-none {
+  margin: var(--s-7) 0;
+}
+
+.people-says {
+  margin-top: var(--s-5);
+}
+
+.people-says b,
+.people-lead b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── Who may say yes to what ───────────────────────────────────────────────── */
+
+.people-may {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.people-may :is(th, td) {
+  height: var(--row);
+  padding: var(--s-3) var(--s-4) var(--s-3) 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.people-may tbody th {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.people-may :is(thead th, tbody td) {
+  width: 7rem;
+  color: var(--text-meta);
+  font-weight: 400;
+}
+
+.people-may .mark {
+  vertical-align: middle;
+}
+
+.people-may + .people-says {
+  margin-bottom: var(--s-6);
+}
+
+.people-named {
+  display: grid;
+  gap: var(--s-2);
+  margin-bottom: var(--s-6);
+  color: var(--text-subtle);
+}
+
+.people-named b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── One person, one outside agent, from the side ──────────────────────────── */
+
+.people-one {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--s-9);
+}
+
+.people-one h3,
+.window-inside:has(> .people-lead) > h3 {
+  margin-bottom: var(--s-4);
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.window-inside:has(> .people-lead) > h3 {
+  margin-top: var(--s-9);
+}
+
+.people-one section > .people-says {
+  margin: 0 0 var(--s-5);
+}
+
+.people-one .section {
+  margin-top: 0;
+}
+
+.people-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-7);
+}
+
+.people-head > p {
+  display: grid;
+  gap: var(--s-2);
+  color: var(--text-subtle);
+}
+
+.people-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-7);
+  min-height: var(--row);
+  margin: var(--s-6) 0;
+}
+
+.people-box,
+.people-guest,
+.people-waits,
+.people-key,
+.people-check {
+  padding: var(--s-7);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+}
+
+/* On this ground the quiet grey is too weak. */
+:is(.people-box, .people-guest, .people-waits, .people-key, .people-check) :is(p, dt, .people-says, .row-says) {
+  color: var(--text-subtle);
+}
+
+:is(.people-box, .people-waits, .people-key, .people-guest) > .buttons {
+  margin-top: var(--s-7);
+}
+
+.people-waits {
+  margin: 0 var(--s-5) var(--s-4);
+}
+
+.people-waits > p {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.people-waits b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── The card of an outside agent ──────────────────────────────────────────── */
+
+.people-guest {
+  margin: var(--s-8) 0 var(--s-9);
+}
+
+/* In the sheet it stands on its own ground already. */
+.people-one > .people-guest {
+  margin: 0;
+}
+
+.people-guest > header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.people-guest > header > p {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.people-guest > header b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.people-guest-act {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.people-guest > .facts {
+  margin-top: var(--s-7);
+}
+
+.people-guest > .people-key {
+  margin-top: var(--s-6);
+  background: var(--panel);
+}
+
+.people-also {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.people-asks {
+  margin: var(--s-8) 0;
+}
+
+/* ── Letting one in ────────────────────────────────────────────────────────── */
+
+.people-connect {
+  margin-top: var(--s-10);
+  scroll-margin-top: var(--s-7);
+}
+
+.people-connect .section > .field-line,
+.people-connect .people-check {
+  margin-top: var(--s-7);
+}
+
+.people-connect .section > .people-lead {
+  margin: var(--s-7) 0 var(--s-5);
+}
+
+.people-connect .section > .buttons {
+  margin-top: var(--s-7);
+}
+
+.people-steps {
+  display: grid;
+  gap: var(--s-7);
+  margin-top: var(--s-7);
+}
+
+.people-steps > li > p {
+  margin-bottom: var(--s-4);
+  color: var(--text-subtle);
+}
+
+.people-steps > li > button {
+  margin-top: var(--s-4);
+}
+
+.people-command {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  min-width: 0;
+  padding: var(--s-4) var(--s-4) var(--s-4) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.people-command > pre {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  padding: var(--s-2) 0;
+  overflow-x: auto;
+  font: var(--t-body) / var(--l-body) var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.people-check > .start-goes {
+  margin: 0;
+}
+
+.people-connect .section > .people-command {
+  margin-top: var(--s-6);
+}
+
+.people-news {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+
+.people-news > .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.people-news b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── Windows ───────────────────────────────────────────────────────────────── */
+/* Only the ones of this part, which all begin with such a line: the styles stay when somebody goes on to another page. */
+
+.window-inside > .people-lead {
+  margin-bottom: var(--s-7);
+}
+
+.window-inside:has(> .people-lead) > :is(.field-line + .choices, .choices + .buttons, .choices + .rows, .choices + .people-pick, .rows + .people-pick, .rows + .buttons) {
+  margin-top: var(--s-7);
+}
+
+.people-given {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.people-once {
+  padding: var(--s-6) var(--s-7);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  font-family: var(--font-mono);
+  user-select: all;
+}
+
+.people-code {
+  font-size: var(--t-big);
+  line-height: var(--l-big);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.people-link {
+  max-height: 6rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.people-place {
+  font-weight: 500;
+}
+
+/* Black on white in both looks: many cameras read nothing else. */
+.people-qr {
+  width: min(100%, 15rem);
+  margin: 0 auto;
+  border-radius: var(--r-control);
+  background: white;
+  fill: black;
+}
+
+.people-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--s-6);
+}
+
+.people-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-bottom: var(--s-6);
+}
+
+.people-pick {
+  display: grid;
+  gap: var(--s-4);
+}
+
+@container (max-width: 34rem) {
+  /* Both buttons beside the title would leave it no room for a word. */
+  .people .page-head:has(.people-ways) {
+    flex-wrap: wrap;
+  }
+
+  .people .page-head:has(.people-ways) .page-words {
+    flex-basis: 100%;
+  }
+
+  .people .page-head:has(.people-ways) .page-act {
+    flex: 1 1 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .people-may :is(thead th, tbody td) {
+    width: 4rem;
+  }
+}
+
+/* A phone with letters twice as large: the buttons go below, and what somebody may do stands above the three answers. */
+@container (max-width: 17rem) {
+  .people-guest > header {
+    flex-wrap: wrap;
+  }
+
+  .people-guest-act {
+    flex-basis: 100%;
+  }
+
+  .people-may tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .people-may thead td {
+    display: none;
+  }
+
+  .people-may tbody th {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .people-may :is(thead th, tbody td) {
+    width: auto;
+    font-size: var(--t-small);
+  }
+}

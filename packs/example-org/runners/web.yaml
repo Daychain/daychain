@@ -1,0 +1,7 @@
+extends: { source: daychain/daychain@v0.1.0, path: packs/daychain, name: node }
+description: Acme's web projects. They also have to build.
+instanceShape: { vcpus: 2, memoryGb: 4 }
+x-daychain:
+  checks: { test: [npm, test], build: [npm, run, build] }
+  services:
+    - { name: app, command: [npm, start], port: 3000, ready: "/" }

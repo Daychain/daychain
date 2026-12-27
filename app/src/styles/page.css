@@ -1,0 +1,192 @@
+/* Pages, facts, and what is folded. It comes with Page.tsx and Facts.tsx, so it is only there once a screen has one. */
+
+.page {
+  container-type: inline-size;
+  width: 100%;
+  max-width: calc(var(--w-text) + 2 * var(--s-10));
+  margin: 0 auto;
+  padding: var(--s-10) var(--s-10) var(--s-11);
+}
+
+.page-wide {
+  max-width: calc(1.7 * var(--w-text));
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-6);
+  margin-bottom: var(--s-8);
+}
+
+.page-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-head h1 {
+  font-size: var(--t-big);
+  font-weight: 600;
+  line-height: var(--l-big);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.page-head p {
+  max-width: 38rem;
+  margin-top: var(--s-2);
+  color: var(--text-meta);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+}
+
+.page-act {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
+}
+
+.room-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  min-height: var(--header);
+  padding: 0 var(--s-3) var(--s-3) var(--s-4);
+}
+
+.room-head h1 {
+  overflow: hidden;
+  font-size: var(--t-title);
+  font-weight: 600;
+  line-height: var(--l-title);
+  letter-spacing: -0.012em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.section + .section,
+.page > * + .section {
+  margin-top: var(--s-10);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-5);
+  margin-bottom: var(--s-3);
+}
+
+.section-head h2 {
+  font-weight: 600;
+}
+
+.section-says {
+  color: var(--text-meta);
+}
+
+/* ── Facts, and what is folded ─────────────────────────────────────────────── */
+
+.facts {
+  display: grid;
+  gap: var(--s-4);
+  margin: var(--s-6) 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 8.5rem) 1fr;
+  gap: var(--s-6);
+}
+
+.facts dt {
+  color: var(--text-meta);
+}
+
+.facts dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fold {
+  margin-top: var(--s-5);
+}
+
+.fold-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--control);
+  border-radius: var(--r-chip);
+  color: var(--text-meta);
+}
+
+.fold-name:hover {
+  color: var(--text);
+}
+
+.fold-inside {
+  padding: var(--s-2) 0 var(--s-4);
+  color: var(--text-subtle);
+}
+
+.fold-inside > .facts:first-child {
+  margin-top: var(--s-2);
+}
+
+.fold-inside > .facts:last-child {
+  margin-bottom: 0;
+}
+
+/* A pane beside others can be as small as a phone. */
+@container (max-width: 26rem) {
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* With large letters on a phone a button beside the title would leave it no room for a word. */
+@container (max-width: 16rem) {
+  .page-head {
+    flex-wrap: wrap;
+  }
+
+  .page-words {
+    flex-basis: 100%;
+  }
+
+  .page-act {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+}
+
+/* ── Phone ─────────────────────────────────────────────────────────────────── */
+
+:root[data-view="phone"] {
+  .page {
+    padding: var(--s-6) var(--s-7) var(--s-9);
+  }
+
+  .page-head {
+    margin-bottom: var(--s-6);
+  }
+
+  .page-head h1 {
+    font-size: var(--t-title);
+    line-height: var(--l-title);
+  }
+
+  .page-head p {
+    font-size: var(--t-body);
+    line-height: var(--l-body);
+  }
+
+  .fold-name {
+    min-height: var(--touch);
+  }
+}

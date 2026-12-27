@@ -1,0 +1,170 @@
+/* Factories and projects. It comes with their pages. */
+
+.factories {
+  container: factories / inline-size;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.factories:focus-visible {
+  outline: none;
+}
+
+.factories h2:focus-visible {
+  outline: none;
+}
+
+.factories-list {
+  margin-top: var(--s-8);
+}
+
+/* Each line stands for something large, so it has more room than a line of a list. */
+.factories .row-full {
+  gap: var(--s-6);
+  min-height: calc(var(--row) * 1.5);
+}
+
+.factories-says {
+  max-width: 40rem;
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+/* ── One more ──────────────────────────────────────────────────────────────── */
+
+.factories-box {
+  margin: var(--s-8) 0;
+  padding: var(--s-7);
+  border-radius: var(--r-card);
+  background: var(--subtle);
+}
+
+.factories-box > h2 {
+  margin-bottom: var(--s-5);
+  font-size: var(--t-ask);
+  font-weight: 600;
+  line-height: var(--l-ask);
+}
+
+/* On the ground of the box the quiet grey is too weak. */
+.factories-box .factories-says {
+  color: var(--text-subtle);
+}
+
+.factories-box > .buttons {
+  margin-top: var(--s-7);
+}
+
+.factories-box > .facts {
+  margin: var(--s-7) 0 0;
+}
+
+.factories-box > .field-line,
+.factories-box > .choices {
+  margin-top: var(--s-7);
+}
+
+.factories-box > h2 + .choices {
+  margin-top: 0;
+}
+
+.factories-box .choice-inside {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.factories-box .start-goes {
+  margin-top: 0;
+}
+
+.factories-steps {
+  margin-bottom: var(--s-7);
+}
+
+.factories-key {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* ── One of them ───────────────────────────────────────────────────────────── */
+
+.factories-one > * + * {
+  margin-top: var(--s-6);
+}
+
+.factories-state {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.factories-part {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.factories-one > .factories-part {
+  margin-top: var(--s-9);
+}
+
+.factories-part > .field-line {
+  width: 100%;
+}
+
+.factories-part h3 {
+  font-weight: 600;
+}
+
+.factories-colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5);
+}
+
+.factories-colours button {
+  width: var(--control);
+  height: var(--control);
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--tile-ground);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+}
+
+/* The chosen one is known by its ring and not by the colour alone. */
+.factories-colours button[aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+:root[data-view="phone"] .factories-colours button {
+  width: var(--touch);
+  height: var(--touch);
+}
+
+.factories-ready {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.factories-ready li {
+  display: flex;
+  gap: var(--s-5);
+}
+
+.factories-ready .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.factories-ready small {
+  display: block;
+  color: var(--text-meta);
+  font-size: inherit;
+}

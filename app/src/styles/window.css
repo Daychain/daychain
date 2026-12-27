@@ -1,0 +1,111 @@
+/* Windows over the page. It comes with Window.tsx and SystemWindow.tsx, so it is only there once a screen has one. */
+
+.sheet-center .window {
+  width: min(var(--w-ask), 100%);
+}
+
+.window {
+  max-height: 100%;
+}
+
+.window-head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding: var(--s-8) var(--s-8) var(--s-5);
+}
+
+.window-head h2,
+.system-inside h2 {
+  font-size: var(--t-ask);
+  font-weight: 600;
+  line-height: var(--l-ask);
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.window-inside {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--s-8) var(--s-8);
+  overflow-y: auto;
+}
+
+.window-foot {
+  flex: none;
+  padding: var(--s-6) var(--s-8);
+  border-top: 1px solid var(--hairline);
+}
+
+.window-foot > .buttons {
+  margin-top: 0;
+}
+
+/* It asks for something that only a person can give, and is told apart by its band and its strong edge. */
+.sheet-center .system-window {
+  width: min(var(--w-system), 100%);
+  box-shadow: var(--shadow-popover), 0 0 0 1px var(--border-strong);
+}
+
+/* On a phone other windows take the whole screen. This one stays a window over the page, so that it looks like what it is: the app
+ * that asks. Each word stands above what it is about. */
+:root[data-view="phone"] {
+  .sheet-center:has(> .system-window) {
+    padding: var(--s-6);
+  }
+
+  .sheet-center .system-window {
+    height: auto;
+    border-radius: var(--r-panel);
+  }
+
+  .system-window .facts > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.system-from {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding: var(--s-5) var(--s-8);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--subtle);
+  font-weight: 500;
+}
+
+.system-inside {
+  padding: var(--s-8);
+}
+
+.system-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-control);
+  background: var(--subtle);
+}
+
+.system-code strong {
+  font: 500 var(--t-title)/var(--l-title) var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.system-only {
+  margin-top: var(--s-6);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+:root[data-contrast="more"] .system-code {
+  outline: 1px solid var(--border-strong);
+  outline-offset: -1px;
+}

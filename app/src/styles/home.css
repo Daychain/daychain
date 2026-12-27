@@ -1,0 +1,197 @@
+/* Home. It comes with Home.tsx, so it is only there once Home is. */
+
+.home {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.home-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* What goes on below fades out, so that the field never looks as if it lay over it. */
+  mask-image: linear-gradient(var(--text) calc(100% - var(--s-9)), transparent);
+}
+
+.home-scroll:focus-visible {
+  outline: none;
+}
+
+.home-foot {
+  flex: none;
+  width: 100%;
+  max-width: calc(var(--w-text) + 2 * var(--s-7));
+  margin: 0 auto;
+  padding: var(--s-4) var(--s-7) var(--s-6);
+}
+
+/* ── What waits ────────────────────────────────────────────────────────────── */
+
+.home-calm {
+  display: flex;
+  gap: var(--s-5);
+  align-items: flex-start;
+  color: var(--text-subtle);
+}
+
+.home-calm > .mark {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+/* ── What can be looked at ─────────────────────────────────────────────────── */
+
+.home-results,
+.home-workers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+
+.home-results {
+  gap: var(--s-5);
+}
+
+.home-result {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-7);
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.home-result:hover {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.home-result > .picture-phone {
+  flex: none;
+  width: 4.75rem;
+}
+
+.home-result > .picture-window {
+  flex: none;
+  width: 8.5rem;
+}
+
+.home-result .picture-frame {
+  border-radius: var(--r-chip);
+}
+
+/* So small, only the sign for "no picture" fits. */
+.home-result .picture-none > span {
+  display: none;
+}
+
+.home-result > div {
+  min-width: 0;
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.home-result button:not(.button) {
+  color: var(--text);
+  font-weight: 500;
+  text-align: left;
+}
+
+/* "Try it" stands above the card that leads to the goal. */
+.home-result .button {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--s-4);
+}
+
+/* The whole card is the button, and a screen reader hears only its name. */
+.home-result button:not(.button)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-card);
+}
+
+.home-result button:not(.button):focus-visible {
+  outline: none;
+}
+
+.home-result button:not(.button):focus-visible::after {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.home-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── What goes on, and who does it ─────────────────────────────────────────── */
+
+.home-proven {
+  font-variant-numeric: tabular-nums;
+}
+
+.home-workers {
+  gap: var(--s-1) var(--s-7);
+  margin: 0 calc(-1 * var(--s-5));
+}
+
+.home-worker {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  width: 100%;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-control);
+}
+
+.home-worker:hover {
+  background: var(--hover);
+}
+
+.home-worker > span:last-child {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.home-worker b {
+  font-weight: 500;
+}
+
+.home-worker b + span {
+  color: var(--text-meta);
+}
+
+/* A pane beside others can be as small as a phone: how far a goal is goes below its sentence. */
+@container body (max-width: 30rem) {
+  .home .row-full {
+    flex-wrap: wrap;
+  }
+
+  .home .row-words {
+    flex-basis: calc(100% - 3rem);
+  }
+
+  .home .row-end:has(.home-proven) {
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    padding-left: calc(0.875rem + var(--s-5));
+  }
+
+  .home .row-end:not(:has(.home-proven)) {
+    display: none;
+  }
+
+  .home-foot {
+    padding: var(--s-4) var(--s-5) var(--s-5);
+  }
+}

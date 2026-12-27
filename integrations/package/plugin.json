@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "daychain",
+  "version": "0.1.0",
+  "description": "Work with your Daychain software factory: give it goals, see how it is doing, answer what it asks and look at what it made.",
+  "author": {
+    "name": "The Daychain authors"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "agents",
+    "software factory",
+    "mcp",
+    "coding"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "onboardingSkill": "./skills/set-up/SKILL.md",
+      "interface": {
+        "displayName": "Daychain",
+        "shortDescription": "Your software factory, from here",
+        "longDescription": "Work with your Daychain software factory: give it goals, see how it is doing, answer what it asks and look at what it made.",
+        "developerName": "The Daychain authors",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "How is my factory doing?",
+          "What waits for me in the factory?",
+          "Give this to the factory as a goal."
+        ],
+        "brandColor": "#101010",
+        "composerIcon": "./icon.png",
+        "logo": "./icon.png"
+      }
+    }
+  }
+}

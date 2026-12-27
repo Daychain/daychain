@@ -1,0 +1,9 @@
+description: Node with npm, for a project that is tested with "npm test".
+instanceShape: { vcpus: 1, memoryGb: 1 }
+platform:
+  os: linux
+  linux: { dockerImage: "node:26.15.0-bookworm-slim" }
+setupCommands: [npm ci]
+x-daychain:
+  checks: { test: [npm, test] }
+  gate: test

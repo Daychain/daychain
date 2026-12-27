@@ -1,0 +1,8 @@
+# Looks whether factory %i asks its server for something that it may not do itself: a copy,
+# an update, or going back. Starts with the factory. Written by server:install.
+
+[Unit]
+Description=Requests of Daychain factory %i to its server
+
+[Path]
+PathExists=/var/lib/daychain/%i/asks/new

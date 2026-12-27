@@ -1,0 +1,40 @@
+{
+  "name": "notion",
+  "title": "Notion",
+  "use": "Agents read specifications, notes and decisions that are kept in Notion.",
+  "reads": "Every page that the person who signs in can see.",
+  "changes": "Pages and comments, each after your yes.",
+  "words": ["documents", "notes", "wiki", "specification", "pages", "knowledge"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.notion.com/mcp"},
+  "asks": [],
+  "signIn": {"kind": "sign_in", "ways": ["browser", "paste"], "scopes": null, "clients": ["registered", "described"]},
+  "tools": {
+    "notion-search": {"does": "Searches pages", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "notion-fetch": {"does": "Reads a page or a database", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "notion-list-pages": {"does": "Lists pages", "effect": "read", "heavy": false, "about": "engineering", "on": false},
+    "notion-list-page-backlinks": {"does": "Lists pages that link to one", "effect": "read", "heavy": false, "about": "engineering", "on": false},
+    "notion-get-comments": {"does": "Reads comments", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "notion-connector-search": {"does": "Searches connected services such as Slack", "effect": "read", "heavy": false, "about": "data_policy", "on": false},
+    "notion-get-users": {"does": "Lists people", "effect": "read", "heavy": false, "about": "data_policy", "on": false},
+    "notion-get-self": {"does": "Says who is signed in", "effect": "read", "heavy": false, "about": "engineering", "on": false},
+    "notion-create-comment": {"does": "Writes a comment", "effect": "change", "heavy": true, "about": "operations", "on": false},
+    "notion-create-pages": {"does": "Makes pages", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "notion-update-page": {"does": "Changes a page", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "notion-create-suggested-edit": {"does": "Suggests a change to a page", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "notion-move-pages": {"does": "Moves pages", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "notion-duplicate-page": {"does": "Copies a page", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "notion-delete-pages": {"does": "Moves pages to the trash", "effect": "change", "heavy": true, "about": "operations", "on": false},
+    "notion-restore-version": {"does": "Puts back an earlier version of a page", "effect": "change", "heavy": true, "about": "operations", "on": false}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "It sees everything that the person who signs in sees. An account of its own, with few pages, is safer.",
+    "Searching connected services is off, because it reaches further than Notion."
+  ],
+  "sources": [
+    "https://developers.notion.com/guides/mcp/mcp-supported-tools"
+  ],
+  "tried": null
+}

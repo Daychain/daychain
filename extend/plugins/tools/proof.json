@@ -1,0 +1,503 @@
+[
+ {
+  "harness": "Claude Code",
+  "at": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+  "format": "claude-plugin",
+  "fits": "partly",
+  "licence": "MIT",
+  "skills": [
+   "brainstorming",
+   "diagnosing-superpowers",
+   "dispatching-parallel-agents",
+   "executing-plans",
+   "finishing-a-development-branch",
+   "receiving-code-review",
+   "requesting-code-review",
+   "subagent-driven-development",
+   "systematic-debugging",
+   "test-driven-development",
+   "using-git-worktrees",
+   "using-superpowers",
+   "verification-before-completion",
+   "writing-plans",
+   "writing-skills"
+  ],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "hooks (SessionStart): they run programs on your machine at moments of that program. Here a check of the project does such work"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "Claude Code",
+  "at": "anthropics/claude-plugins-official@c9308d8f85c0dd11919e9c9620743e5246980241",
+  "format": "claude-plugin",
+  "fits": "partly",
+  "licence": "Apache-2.0",
+  "skills": [],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "xcode: how to get it is said in a way that Daychain does not know",
+   "18 files: it is not text that an agent could read: plugins/champion-kit/.claude-plugin/icon.png, plugins/claude-code-setup/automation-recommender-example.png, plugins/claude-for-manufacturing/.claude-plugin/icon.png and 15 more",
+   "1 file: it has more than 1 MB: plugins/code-modernization/assets/vendor/mermaid.min.js"
+  ],
+  "holds": 315,
+  "added": "nothing to add"
+ },
+ {
+  "harness": "Claude Code",
+  "at": "anthropics/claude-plugins-official/plugins/commit-commands@c9308d8f85c0dd11919e9c9620743e5246980241",
+  "format": "claude-plugin",
+  "fits": "partly",
+  "licence": "Apache-2.0",
+  "skills": [],
+  "fromCommands": [
+   "clean-gone"
+  ],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "command commit-push-pr: it runs \"git status\" by itself before an agent reads it",
+   "command commit: it runs \"git status\" by itself before an agent reads it"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "Claude Code",
+  "at": "anthropics/claude-plugins-official/plugins/pr-review-toolkit@c9308d8f85c0dd11919e9c9620743e5246980241",
+  "format": "claude-plugin",
+  "fits": "whole",
+  "licence": "Apache-2.0",
+  "skills": [],
+  "fromCommands": [
+   "review-pr"
+  ],
+  "workers": [
+   "code-reviewer",
+   "code-simplifier",
+   "comment-analyzer",
+   "pr-test-analyzer",
+   "silent-failure-hunter",
+   "type-design-analyzer"
+  ],
+  "connectors": [],
+  "keys": [],
+  "left": [],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "Claude Code",
+  "at": "anthropics/claude-plugins-official/plugins/claude-security@c9308d8f85c0dd11919e9c9620743e5246980241",
+  "format": "claude-plugin",
+  "fits": "no",
+  "licence": "all rights reserved",
+  "skills": [],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "hooks (PreToolUse, UserPromptExpansion, PostToolUse, PostToolUseFailure, PermissionRequest): they run programs on your machine at moments of that program. Here a check of the project does such work",
+   "scripts for several agents (2 files): the steps of the work are in the blueprint here",
+   "skill attack-surface-analysis: its licence does not allow a copy",
+   "skill ci-review: its licence does not allow a copy",
+   "skill claude-security: its licence does not allow a copy",
+   "skill hosted: its licence does not allow a copy",
+   "skill install-cli: its licence does not allow a copy",
+   "skill threat-model: its licence does not allow a copy",
+   "17 commands and agents: the licence does not allow a copy"
+  ],
+  "holds": 0,
+  "added": "nothing to add"
+ },
+ {
+  "harness": "Claude Code",
+  "at": "anthropics/claude-plugins-official/external_plugins/github@c9308d8f85c0dd11919e9c9620743e5246980241",
+  "format": "claude-plugin",
+  "fits": "whole",
+  "licence": "Apache-2.0",
+  "skills": [],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [
+   "github https://api.githubcopilot.com/mcp/"
+  ],
+  "keys": [
+   "GITHUB_PERSONAL_ACCESS_TOKEN"
+  ],
+  "left": [],
+  "holds": 0,
+  "added": "nothing to add"
+ },
+ {
+  "harness": "Codex",
+  "at": "openai/plugins/plugins/vercel@e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+  "format": "codex-plugin",
+  "fits": "partly",
+  "licence": "Apache-2.0",
+  "skills": [
+   "agent-browser-verify",
+   "agent-browser",
+   "ai-elements",
+   "ai-gateway",
+   "ai-generation-persistence",
+   "ai-sdk",
+   "auth",
+   "bootstrap",
+   "cdn-caching",
+   "chat-sdk",
+   "cms",
+   "cron-jobs",
+   "deployments-cicd",
+   "email",
+   "env-vars",
+   "eve",
+   "geist",
+   "geistdocs",
+   "investigation-mode",
+   "json-render",
+   "knowledge-update",
+   "marketplace",
+   "micro",
+   "microfrontends",
+   "ncc",
+   "next-cache-components",
+   "next-forge",
+   "next-upgrade",
+   "nextjs",
+   "observability",
+   "payments",
+   "react-best-practices",
+   "routing-middleware",
+   "runtime-cache",
+   "satori",
+   "shadcn",
+   "sign-in-with-vercel",
+   "swr",
+   "turbopack",
+   "turborepo",
+   "v0-dev",
+   "vercel-agent",
+   "vercel-api",
+   "vercel-cli",
+   "vercel-connect",
+   "vercel-firewall",
+   "vercel-flags",
+   "vercel-functions",
+   "vercel-queues",
+   "vercel-sandbox",
+   "vercel-services",
+   "vercel-storage",
+   "verification",
+   "workflow"
+  ],
+  "fromCommands": [
+   "deploy",
+   "env",
+   "status"
+  ],
+  "workers": [
+   "ai-architect",
+   "deployment-expert",
+   "performance-optimizer"
+  ],
+  "connectors": [
+   "vercel https://mcp.vercel.com/"
+  ],
+  "keys": [],
+  "left": [
+   "apps of ChatGPT: they only exist inside ChatGPT. Look for a connector with the same name",
+   "54 files: they are for the screen of another program: agent-browser-verify/agents/openai.yaml, agent-browser/agents/openai.yaml, ai-elements/agents/openai.yaml, ai-gateway/agents/openai.yaml, ai-generation-persistence/agents/openai.yaml, ai-sdk/agents/openai.yaml, auth/agents/openai.yaml, bootstrap/agents/openai.yaml, cdn-caching/agents/openai.yaml, chat-sdk/agents/openai.yaml, cms/agents/openai.yaml, cron-jobs/agents/openai.yaml, deployments-cicd/agents/openai.yaml, email/agents/openai.yaml, env-vars/agents/openai.yaml, eve/agents/openai.yaml, geist/agents/openai.yaml, geistdocs/agents/openai.yaml, investigation-mode/agents/openai.yaml, json-render/agents/openai.yaml and 34 more",
+   "command bootstrap: a skill has this name already",
+   "command marketplace: a skill has this name already"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "Codex",
+  "at": "openai/plugins/plugins/codex-security@e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+  "format": "codex-plugin",
+  "fits": "no",
+  "licence": "all rights reserved",
+  "skills": [],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "apps of ChatGPT: they only exist inside ChatGPT. Look for a connector with the same name",
+   "skill assess-patch-risk: its licence does not allow a copy",
+   "skill attack-path-analysis: its licence does not allow a copy",
+   "skill check-skills: its licence does not allow a copy",
+   "skill cloud-findings: its licence does not allow a copy",
+   "skill deep-security-scan: its licence does not allow a copy",
+   "skill define-security-policy: its licence does not allow a copy",
+   "skill finding-discovery: its licence does not allow a copy",
+   "skill fix-finding: its licence does not allow a copy",
+   "skill propose-security-hardening: its licence does not allow a copy",
+   "skill publish-findings: its licence does not allow a copy",
+   "skill resolve-dependency-alert: its licence does not allow a copy",
+   "skill security-diff-scan: its licence does not allow a copy",
+   "skill security-scan: its licence does not allow a copy",
+   "skill threat-model-visualize: its licence does not allow a copy",
+   "skill threat-model: its licence does not allow a copy",
+   "skill track-findings: its licence does not allow a copy",
+   "skill triage-finding: its licence does not allow a copy",
+   "skill validation: its licence does not allow a copy",
+   "skill verify-fix: its licence does not allow a copy",
+   "skill vulnerability-writeup: its licence does not allow a copy",
+   "server codex-security: it starts a program on the machine (./scripts/launch_codex_security_mcp --stdio)",
+   "10 files: it is not text that an agent could read: mcp/native/darwin-arm64/unix.node, mcp/native/darwin-x64/unix.node, mcp/native/linux-arm64-gnu/unix.node and 7 more"
+  ],
+  "holds": 0,
+  "added": "nothing to add"
+ },
+ {
+  "harness": "Agent Plugins",
+  "at": "cloudflare/skills@632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "format": "agent-plugin",
+  "fits": "partly",
+  "licence": "Apache-2.0",
+  "skills": [
+   "agents-sdk",
+   "artifacts",
+   "basin",
+   "cf-cli",
+   "cloudflare-app-bootstrap",
+   "cloudflare-email-service",
+   "cloudflare-one-migrations",
+   "cloudflare-one",
+   "cloudflare",
+   "durable-objects",
+   "flagship",
+   "frameworks-on-cloudflare",
+   "gateway-workers",
+   "k2",
+   "nextjs-on-cloudflare",
+   "programmable-flow-protection",
+   "sandbox-migrate-to-next",
+   "sandbox-next",
+   "sandbox-stable",
+   "turnstile-spin",
+   "web-perf",
+   "workers-best-practices",
+   "workers-development",
+   "workers-profiling",
+   "wrangler"
+  ],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [
+   "cloudflare https://mcp.cloudflare.com/mcp"
+  ],
+  "keys": [],
+  "left": [
+   "rules for an editor: they count for every file there. Take what you want into the text of a worker"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "Droid",
+  "at": "Factory-AI/factory-plugins/plugins/droid-control@6be7ba1c254be102777bbb770143cd7ccce77018",
+  "format": "claude-plugin",
+  "fits": "partly",
+  "licence": null,
+  "skills": [
+   "droid-control"
+  ],
+  "fromCommands": [
+   "demo",
+   "qa-test",
+   "verify"
+  ],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "programs in bin/: they would run on your machine",
+   "10 files: it is not text that an agent could read: diagrams/architecture-routing.svg, diagrams/capture-compose-verify.svg, fframes/media/Geist-Bold.ttf and 7 more"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "DeepSeek Harness",
+  "at": "jojo-adam/dsh-git-workflow@2eae6dff7d58caf6b76bce5c418bde973dc611c2",
+  "format": "deepseek-plugin",
+  "fits": "partly",
+  "licence": "MIT",
+  "skills": [
+   "git-commit-convention",
+   "git-disaster-recovery",
+   "git-history-surgery",
+   "git-pr-review",
+   "git-release-versioning",
+   "git-workflow-sop",
+   "git-workflow-studio"
+  ],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "its program (1 file, 4 KB): it runs inside DeepSeek Harness with all rights of that program. Daychain never runs it"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "DeepSeek Harness",
+  "at": "renorai/dsh-renor@1c72608b3314e05cec82c85c7130f2f6dcd11f1b",
+  "format": "deepseek-plugin",
+  "fits": "whole",
+  "licence": "MIT",
+  "skills": [],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [
+   "renor https://mcp.renor.cloud/mcp"
+  ],
+  "keys": [
+   "RENOR_API_KEY"
+  ],
+  "left": [],
+  "holds": 0,
+  "added": "nothing to add"
+ },
+ {
+  "harness": "DeepSeek Harness",
+  "at": "yzm889/tianzheng-ai-plugin@16b8fbf4e37185eda51f0032f7edf3f6f166cc06",
+  "format": "deepseek-plugin",
+  "fits": "no",
+  "licence": "MIT",
+  "skills": [],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "its program (41 files, 659 KB): it runs inside DeepSeek Harness with all rights of that program. Daychain never runs it",
+   "server t20_arch: it starts a program on the machine (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionP)"
+  ],
+  "holds": 0,
+  "added": "nothing to add"
+ },
+ {
+  "harness": "DeepSeek Harness",
+  "at": "a895047059/dsh-stack-diagram@677d29257c3249630185e9f5111794a1b2c31e11",
+  "format": "deepseek-plugin",
+  "fits": "partly",
+  "licence": "MIT",
+  "skills": [
+   "stack-diagram"
+  ],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "its program (1 file, 6 KB): it runs inside DeepSeek Harness with all rights of that program. Daychain never runs it",
+   "7 files: it is not text that an agent could read: skill/assets/fonts/Geist.woff2, skill/assets/fonts/JetBrainsMono.woff2, skill/assets/generic/browser.svg and 4 more"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "Pi",
+  "at": "badlogic/pi-skills@90bb51cae36515a648515b633a81c0c6efc8c74d",
+  "format": "skills",
+  "fits": "partly",
+  "licence": "MIT",
+  "skills": [
+   "brave-search",
+   "browser-tools",
+   "gccli",
+   "gdcli",
+   "gmcli",
+   "transcribe",
+   "vscode",
+   "youtube-transcript"
+  ],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "3 files: a dot in front of a name hides them: brave-search/.gitignore, browser-tools/.gitignore, transcribe/.gitignore",
+   "2 files: they are lists for a program that loads packages: brave-search/package-lock.json, browser-tools/package-lock.json"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "Skills",
+  "at": "anthropics/skills@719bc4d770751e89b8937629f83a2f87bcdef070",
+  "format": "skills",
+  "fits": "partly",
+  "licence": null,
+  "skills": [
+   "academy-guide",
+   "algorithmic-art",
+   "brand-guidelines",
+   "canvas-design",
+   "discernment-nudge",
+   "doc-coauthoring",
+   "docx",
+   "frontend-design",
+   "internal-comms",
+   "mcp-builder",
+   "pdf",
+   "pptx",
+   "skill-creator",
+   "slack-gif-creator",
+   "theme-factory",
+   "web-artifacts-builder",
+   "webapp-testing",
+   "xlsx"
+  ],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "skill claude-api: its text has 111 KB, and 60 is the most",
+   "56 files: it is not text that an agent could read: skills/canvas-design/canvas-fonts/ArsenalSC-Regular.ttf, skills/canvas-design/canvas-fonts/BigShoulders-Bold.ttf, skills/canvas-design/canvas-fonts/BigShoulders-Regular.ttf and 53 more"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ },
+ {
+  "harness": "Skills",
+  "at": "trailofbits/skills/plugins/modern-python@c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "format": "claude-plugin",
+  "fits": "partly",
+  "licence": "CC-BY-SA-4.0",
+  "skills": [
+   "modern-python"
+  ],
+  "fromCommands": [],
+  "workers": [],
+  "connectors": [],
+  "keys": [],
+  "left": [
+   "hooks (SessionStart): they run programs on your machine at moments of that program. Here a check of the project does such work",
+   "1 file: it is for the screen of another program: modern-python/agents/openai.yaml",
+   "2 files: it is a link, and links are not followed: hooks/shims/pip3, hooks/shims/python3",
+   "1 file: it is not text that an agent could read: skills/modern-python/assets/trail-of-bits-mark.svg"
+  ],
+  "holds": 0,
+  "added": "all makers, no judge, no new question, no error"
+ }
+]

@@ -1,0 +1,2 @@
+image: node:26.15.0-bookworm-slim
+limits: { memoryMb: 128, cpus: 1, pids: 64, minutes: 15 }

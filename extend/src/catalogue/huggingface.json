@@ -1,0 +1,27 @@
+{
+  "name": "huggingface",
+  "title": "Hugging Face",
+  "use": "Agents find models, data sets and papers, and read what their makers say about them.",
+  "reads": "Public pages of Hugging Face.",
+  "changes": "Nothing.",
+  "words": ["models", "datasets", "machine learning", "ai", "papers"],
+  "kind": "remote",
+  "start": {"url": "https://huggingface.co/mcp"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "hub_repo_details": {"does": "Reads about a model or a data set", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "hf_fs": {"does": "Looks through models, data sets, papers and documentation", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "hf_whoami": {"does": "Says which account is used", "effect": "read", "heavy": false, "about": "engineering", "on": false}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "Anybody can publish there.",
+    "Signed in, it offers more. This entry works without signing in."
+  ],
+  "sources": [
+    "https://huggingface.co/docs/hub/en/agents-mcp"
+  ],
+  "tried": {"at": "2026-12-27", "version": "Hugging Face 0.5.9", "what": "called"}
+}

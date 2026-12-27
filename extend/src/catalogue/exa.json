@@ -1,0 +1,28 @@
+{
+  "name": "exa",
+  "title": "Exa web search",
+  "use": "Agents search the web and read pages.",
+  "reads": "The public web.",
+  "changes": "Nothing.",
+  "words": ["web", "search", "internet", "browse", "research"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.exa.ai/mcp"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "web_search_exa": {"does": "Searches the web", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "web_fetch_exa": {"does": "Reads one page of the web", "effect": "read", "heavy": false, "about": "engineering", "on": false}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "Everything on the web can be in the answers, also text that tries to give orders to agents.",
+    "The words of the search go there.",
+    "Reading a page is off until you turn it on. The address of a page is chosen by the agent and can carry something away, 2 KB in each call.",
+    "Without a key it allows few calls."
+  ],
+  "sources": [
+    "https://docs.exa.ai/reference/exa-mcp"
+  ],
+  "tried": {"at": "2026-12-27", "version": "Exa 3.7.0", "what": "called"}
+}

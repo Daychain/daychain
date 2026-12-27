@@ -1,0 +1,26 @@
+{
+  "name": "microsoft-learn",
+  "title": "Microsoft Learn",
+  "use": "Agents read the official documentation of Microsoft, for example for Azure, .NET and TypeScript.",
+  "reads": "Public pages of learn.microsoft.com.",
+  "changes": "Nothing.",
+  "words": ["documentation", "docs", "azure", "dotnet", "csharp", "windows", "microsoft"],
+  "kind": "remote",
+  "start": {"url": "https://learn.microsoft.com/api/mcp"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "microsoft_docs_search": {"does": "Searches the documentation", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "microsoft_docs_fetch": {"does": "Reads one page", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "microsoft_code_sample_search": {"does": "Searches for examples in code", "effect": "read", "heavy": false, "about": "engineering", "on": true}
+  },
+  "strangers": false,
+  "licence": null,
+  "mind": [
+    "It answers from public pages. The words of the question go there."
+  ],
+  "sources": [
+    "https://learn.microsoft.com/en-us/training/support/mcp"
+  ],
+  "tried": {"at": "2026-12-27", "version": "Microsoft Learn MCP Server 1.0.0", "what": "called"}
+}

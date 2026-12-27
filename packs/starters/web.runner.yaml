@@ -1,0 +1,6 @@
+extends: daychain/node
+# Nothing has to be installed yet. With the first dependency this becomes [npm ci].
+setupCommands: []
+x-daychain:
+  services:
+    - { name: app, command: [npm, start], port: 3000, ready: "/" }

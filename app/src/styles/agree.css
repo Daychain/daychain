@@ -1,0 +1,155 @@
+/* Agreeing with a list: what is new beside the card of a question (styles/ask.css), which it stands in. */
+
+/* Points by who does them. The name of a group is a quiet line, and the numbers go on through all of them. */
+.agree-part h4 {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.agree-part + .agree-part,
+.ask > .agree-part {
+  margin-top: var(--s-8);
+}
+
+.ask > .agree-add {
+  margin-bottom: var(--s-2);
+}
+
+.agree-point > .agree-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.agree-words > textarea {
+  display: block;
+  width: 100%;
+}
+
+.agree-was {
+  padding: 0 var(--s-2) var(--s-4);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+  overflow-wrap: anywhere;
+}
+
+.agree-was > b {
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+/* What stands beside a line stays at its first row, also when its words need three. */
+.agree-point:has(.agree-words) {
+  align-items: flex-start;
+}
+
+.agree-point:has(.agree-words) > .agree-at {
+  padding: calc((var(--row) - var(--l-list)) / 2) 0;
+}
+
+.agree-point .icon-button {
+  margin-top: calc((var(--row) - var(--control)) / 2);
+}
+
+/* No point, but something that was read out of the wish: a mark in place of a number, and no lines between them. */
+.agree-point[data-plain] {
+  border-bottom: 0;
+}
+
+.agree-point[data-plain] textarea {
+  min-height: var(--row-line);
+  padding-block: calc((var(--row-line) - var(--l-list)) / 2);
+  color: var(--text-subtle);
+}
+
+.agree-point[data-plain]:has(.agree-words) > .agree-at {
+  padding: calc((var(--row-line) - var(--l-list)) / 2) 0;
+}
+
+.agree-point[data-plain] .icon-button {
+  margin-block: calc((var(--row-line) - var(--control)) / 2);
+}
+
+/* The way to talk about one line comes when it is touched. A finger rests on nothing, so there it is always. */
+@media (hover: hover) {
+  .agree-talk {
+    opacity: 0;
+  }
+
+  .agree-point:is(:hover, :focus-within) > .agree-talk {
+    opacity: 1;
+  }
+}
+
+.agree-missing {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.agree-missing > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+
+.agree-missing > li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ask-news > p + p {
+  margin-top: var(--s-4);
+}
+
+.agree-left {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+  color: var(--text-subtle);
+}
+
+.agree-left b {
+  display: block;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.agree-prepared {
+  display: block;
+  color: var(--text-meta);
+}
+
+/* What stands where the button was. */
+.agree-yes {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+
+.agree-yes > .mark {
+  margin-top: calc((var(--l-body) - 0.875rem) / 2);
+}
+
+/* With large letters on a phone the words get a row of their own, and the buttons stand below them. */
+@container (max-width: 18rem) {
+  .agree-point {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .agree-point > .agree-words {
+    flex: 1 0 calc(100% - 3rem);
+  }
+
+  .agree-missing > li {
+    flex-wrap: wrap;
+  }
+
+  .agree-missing > li > span {
+    flex-basis: 100%;
+  }
+}

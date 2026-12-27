@@ -1,0 +1,26 @@
+{
+  "name": "npm",
+  "title": "npm registry",
+  "use": "Agents look up a JavaScript package before they add it: licence, size, what it needs and whether it runs something at installation.",
+  "reads": "Public data of the npm registry.",
+  "changes": "Nothing.",
+  "words": ["packages", "javascript", "typescript", "node", "dependencies", "licence", "library"],
+  "kind": "own",
+  "start": {"url": "https://registry.npmjs.org/"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "get_package": {"does": "Reads about one version of a package", "effect": "read", "heavy": false, "about": "dependency", "on": true},
+    "list_versions": {"does": "Lists the versions of a package", "effect": "read", "heavy": false, "about": "dependency", "on": true},
+    "search_packages": {"does": "Searches for packages", "effect": "read", "heavy": false, "about": "dependency", "on": true}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "Descriptions are written by whoever publishes a package."
+  ],
+  "sources": [
+    "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  ],
+  "tried": {"at": "2026-12-27", "version": "Daychain's own", "what": "called"}
+}

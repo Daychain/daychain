@@ -1,0 +1,336 @@
+/* Reports about Daychain, what is new, the tour, and the help. It comes with the screens of report/, so the first page does not carry it. */
+
+/* ── A report ──────────────────────────────────────────────────────────────── */
+
+.report {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.report-lead {
+  color: var(--text-subtle);
+}
+
+.report-quiet {
+  color: var(--text-meta);
+}
+
+.report-silent {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+}
+
+.report-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.report-words > label {
+  font-weight: 500;
+}
+
+.report-words > textarea {
+  flex: 1 0 100%;
+}
+
+.report-tick {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  cursor: pointer;
+}
+
+.report-tick b {
+  display: block;
+  font-weight: 500;
+}
+
+.report-small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+}
+
+.report-small > span {
+  display: grid;
+  flex: 1 1 10rem;
+  justify-items: start;
+  gap: var(--s-2);
+}
+
+.report-look {
+  max-width: 100%;
+  border-radius: var(--r-control);
+}
+
+.report-shot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 9rem;
+  border-radius: var(--r-control);
+  outline: 1px solid var(--border-strong);
+  outline-offset: -1px;
+}
+
+.report-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-6) var(--s-8);
+}
+
+.report-lists h3 {
+  margin-bottom: var(--s-3);
+  font-weight: 600;
+}
+
+.report-lists li {
+  position: relative;
+  padding: var(--s-1) 0 var(--s-1) var(--s-7);
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+
+.report-lists li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--s-1) + var(--l-body) / 2 - var(--s-1));
+  left: var(--s-3);
+  width: var(--s-2);
+  height: var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--text-meta);
+}
+
+.report-letter {
+  max-height: 16rem;
+  margin: 0;
+  padding: var(--s-6);
+  overflow-y: auto;
+  border-radius: var(--r-control);
+  background: var(--subtle);
+  font: 400 var(--t-small)/var(--l-list) var(--font-mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.report-foot-says {
+  margin-bottom: var(--s-5);
+}
+
+/* ── Its picture in large ──────────────────────────────────────────────────── */
+
+.sheet-center .window:has(.report-cover) {
+  width: min(75rem, 100%);
+}
+
+.report-cover {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.report-cover > p {
+  max-width: var(--w-text);
+  color: var(--text-subtle);
+}
+
+.report-cover .buttons {
+  margin-top: 0;
+}
+
+.report-large {
+  display: flex;
+  justify-content: center;
+}
+
+.report-draws {
+  position: relative;
+  max-width: 100%;
+  border-radius: var(--r-control);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.report-draws .report-shot {
+  max-height: max(16rem, calc(100dvh - 22rem));
+}
+
+.report-frame {
+  position: absolute;
+  border: 2px solid var(--accent-mark);
+  border-radius: var(--r-small);
+  background: var(--land);
+  pointer-events: none;
+}
+
+:root[data-view="phone"] .report-lists {
+  grid-template-columns: 1fr;
+}
+
+/* ── The tour, and the quiet card in the column ────────────────────────────── */
+
+.tour-card,
+.quiet-card {
+  position: fixed;
+  z-index: 50;
+  border-radius: var(--r-card);
+  background: var(--popover);
+}
+
+.tour-card {
+  width: min(21rem, calc(100vw - 2 * var(--s-6)));
+  padding: var(--s-7);
+  box-shadow: var(--shadow-popover), 0 0 0 1px var(--border-strong);
+}
+
+.tour-card h2 {
+  font-weight: 600;
+}
+
+.tour-ring {
+  position: fixed;
+  z-index: 49;
+  border: 2px solid var(--accent-mark);
+  border-radius: var(--r-control);
+  pointer-events: none;
+}
+
+.tour-acts {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-7);
+}
+
+/* Each button stands in the host of its tip, which draws no box. */
+.tour-acts > :last-child > .button {
+  margin-left: auto;
+}
+
+.quiet-card {
+  padding: var(--s-5) var(--s-6);
+  box-shadow: 0 0 0 1px var(--ring);
+}
+
+.quiet-card p {
+  color: var(--text-subtle);
+}
+
+.quiet-card b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.quiet-card .tour-acts {
+  margin-top: var(--s-4);
+}
+
+/* ── What is new ───────────────────────────────────────────────────────────── */
+
+.news-lines {
+  display: grid;
+  gap: var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+.news-lines li {
+  color: var(--text-subtle);
+}
+
+.news-lines b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── Help ──────────────────────────────────────────────────────────────────── */
+
+.help-list {
+  display: grid;
+}
+
+.help-asked[data-open] {
+  margin-bottom: var(--s-4);
+  border-radius: var(--r-box);
+  background: var(--subtle);
+}
+
+.help-asked[data-open] > .row .row-title {
+  font-weight: 600;
+}
+
+.help-answer {
+  max-width: 40rem;
+  padding: 0 var(--s-5) var(--s-6);
+  color: var(--text-subtle);
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+}
+
+.help-answer .buttons {
+  margin-top: var(--s-5);
+  font-size: var(--t-body);
+}
+
+.help-back {
+  margin-bottom: var(--s-5);
+}
+
+.help-note {
+  margin-bottom: var(--s-7);
+}
+
+.help-text {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.keys-groups {
+  columns: 2 20rem;
+  column-gap: var(--s-10);
+  margin-top: var(--s-8);
+}
+
+.keys-groups .section {
+  break-inside: avoid-column;
+  margin: 0 0 var(--s-9);
+}
+
+.keys-lines li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding: var(--s-3) 0;
+  break-inside: avoid;
+}
+
+.keys-lines b {
+  display: block;
+  font-weight: 500;
+}
+
+.keys-of {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-2) var(--s-4);
+  max-width: 45%;
+}
+
+/* This page is about the keys, so they stand here on a phone too: a narrow window can have a keyboard. */
+:root[data-view] .keys-lines .kbd {
+  display: inline-flex;
+}
+
+/* A line has no room for the name of its page there. */
+:root[data-view="phone"] .help-parts .row-end {
+  display: none;
+}

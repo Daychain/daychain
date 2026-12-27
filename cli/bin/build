@@ -1,0 +1,14 @@
+#!/bin/sh
+# Makes the one program for this machine: the command, the service that `daychain up` starts, its engines and the pages of the app.
+# Usage: cli/bin/build [file]. Without a file it writes cli/dist/daychain.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+out=${1:-$root/cli/dist/daychain}
+need() { [ -e "$root/$1" ] || { echo "build: $1 is missing. Get it first: $2" >&2; exit 1; }; }
+need app/dist/index.html "cd app && npm ci && npm run build"
+need engine/node_modules/playwright-core "cd engine && bun install --frozen-lockfile"
+need extend/node_modules/@modelcontextprotocol/client "cd extend && bun install --frozen-lockfile"
+mkdir -p "$(dirname -- "$out")"
+bun "$root/tools/compile.ts" "$root/cli/src/main.ts" "$out" >&2
+# Started in an empty folder: a program that still looks for its sources fails here and not at somebody's desk.
+(cd / && "$out" --version)

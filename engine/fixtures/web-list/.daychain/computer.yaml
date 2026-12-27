@@ -1,0 +1,8 @@
+image: node:26.15.0-bookworm-slim
+services:
+  - name: web
+    command: [node, server.js]
+    port: 3000
+    ready: /
+    readySeconds: 20
+limits: { memoryMb: 256, cpus: 1, pids: 64, minutes: 30 }

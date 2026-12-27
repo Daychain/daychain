@@ -1,0 +1,45 @@
+{
+  "name": "neon",
+  "title": "Neon",
+  "use": "Agents read the form of a database at Neon.",
+  "reads": "Tables, branches and the difference between two of them, in one project.",
+  "changes": "As set up here, nothing.",
+  "words": ["database", "postgres", "sql", "branches"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.neon.tech/mcp?readonly=true&secrets=none&projectId={project}"},
+  "asks": [{"name": "project", "label": "The id of the project", "example": "quiet-river-123456"}],
+  "signIn": {
+    "kind": "key",
+    "suggest": "NEON",
+    "put": {"header": "authorization", "before": "Bearer "},
+    "url": "https://console.neon.tech/app/settings/api-keys",
+    "steps": ["Make a key for one project, not for your whole account."],
+    "check": {"method": "GET", "url": "https://console.neon.tech/api/v2/projects/{project}"}
+  },
+  "tools": {
+    "describe_project": {"does": "Reads about the project", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_branches": {"does": "Lists branches", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "describe_branch": {"does": "Lists databases, tables and functions of a branch", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_database_tables": {"does": "Lists tables", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "describe_table_schema": {"does": "Reads the form of a table", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "compare_database_schema": {"does": "Compares two branches", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "run_sql": {"does": "Runs SQL in the database", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "run_sql_transaction": {"does": "Runs several SQL commands", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "get_connection_string": {"does": "Gives out the address with the password", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "create_branch": {"does": "Makes a branch, which can cost money", "effect": "change", "heavy": true, "about": "spend_limit", "on": false},
+    "delete_branch": {"does": "Deletes a branch", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "delete_project": {"does": "Deletes the project", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "create_project": {"does": "Makes a project", "effect": "change", "heavy": true, "about": "spend_limit", "on": false},
+    "set_organization_spending_limit": {"does": "Changes what may be spent", "effect": "change", "heavy": true, "about": "spend_limit", "on": false}
+  },
+  "strangers": true,
+  "licence": "MIT",
+  "mind": [
+    "\"readonly\" and \"secrets=none\" in the address mean that Neon itself refuses changes and keeps passwords back.",
+    "Running SQL is off: it reads whatever is in the tables, also data of customers."
+  ],
+  "sources": [
+    "https://github.com/neondatabase/mcp-server-neon"
+  ],
+  "tried": null
+}

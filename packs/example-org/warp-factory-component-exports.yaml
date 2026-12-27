@@ -1,0 +1,11 @@
+schemaVersion: "0.2.0"
+displayName: How we work at Acme
+bundles:
+  house:
+    settings: [house]
+    blueprints: [way]
+    workers: [reviewer, signer]
+    runners: [web]
+    skills: [house-style]
+    automations: [weekly-tidy]
+    scorers: [kind-words]

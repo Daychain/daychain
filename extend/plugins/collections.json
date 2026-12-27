@@ -1,0 +1,1411 @@
+{
+ "looked": "2026-12-27",
+ "collections": [
+  {
+   "title": "superpowers",
+   "by": "obra",
+   "address": "github.com:obra/superpowers",
+   "path": "",
+   "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+   "licence": "MIT",
+   "skills": [
+    "brainstorming",
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
+    "writing-skills"
+   ]
+  },
+  {
+   "title": "skills",
+   "by": "anthropics",
+   "address": "github.com:anthropics/skills",
+   "path": "",
+   "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
+   "licence": "Apache-2.0",
+   "skills": [
+    "academy-guide",
+    "algorithmic-art",
+    "brand-guidelines",
+    "canvas-design",
+    "discernment-nudge",
+    "docx",
+    "frontend-design",
+    "internal-comms",
+    "mcp-builder",
+    "pdf",
+    "pptx",
+    "skill-creator",
+    "slack-gif-creator",
+    "theme-factory",
+    "web-artifacts-builder",
+    "webapp-testing",
+    "xlsx"
+   ]
+  },
+  {
+   "title": "agent-skills",
+   "by": "addyosmani",
+   "address": "github.com:addyosmani/agent-skills",
+   "path": "",
+   "ref": "702dac3bb2282d8c88c003acb15070e21331cd08",
+   "licence": "MIT",
+   "skills": [
+    "accessibility-engineering",
+    "api-and-interface-design",
+    "browser-testing-with-devtools",
+    "ci-cd-and-automation",
+    "code-review-and-quality",
+    "code-simplification",
+    "constraint-driven-development",
+    "context-engineering",
+    "debugging-and-error-recovery",
+    "deprecation-and-migration",
+    "documentation-and-adrs",
+    "doubt-driven-development",
+    "frontend-ui-engineering",
+    "git-workflow-and-versioning",
+    "idea-refine",
+    "incremental-implementation",
+    "interview-me",
+    "observability-and-instrumentation",
+    "performance-optimization",
+    "planning-and-task-breakdown",
+    "security-and-hardening",
+    "shipping-and-launch",
+    "source-driven-development",
+    "spec-driven-development",
+    "test-driven-development",
+    "using-agent-skills"
+   ]
+  },
+  {
+   "title": "cloudflare",
+   "by": "cloudflare",
+   "address": "github.com:cloudflare/skills",
+   "path": "",
+   "ref": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+   "licence": "Apache-2.0",
+   "skills": [
+    "agents-sdk",
+    "artifacts",
+    "basin",
+    "cf-cli",
+    "cloudflare",
+    "cloudflare-app-bootstrap",
+    "cloudflare-email-service",
+    "cloudflare-one",
+    "cloudflare-one-migrations",
+    "durable-objects",
+    "flagship",
+    "frameworks-on-cloudflare",
+    "gateway-workers",
+    "k2",
+    "nextjs-on-cloudflare",
+    "programmable-flow-protection",
+    "sandbox-migrate-to-next",
+    "sandbox-next",
+    "sandbox-stable",
+    "turnstile-spin",
+    "web-perf",
+    "workers-best-practices",
+    "workers-development",
+    "workers-profiling",
+    "wrangler"
+   ]
+  },
+  {
+   "title": "sentry-skills",
+   "by": "getsentry",
+   "address": "github.com:getsentry/skills",
+   "path": "",
+   "ref": "6bc9c0e69772c3511c424a063e78f396566927dd",
+   "licence": "Apache-2.0",
+   "skills": [
+    "agents-md",
+    "blog-writing-guide",
+    "brand-guidelines",
+    "browse-local-sentry",
+    "claude-settings-audit",
+    "code-review",
+    "code-simplifier",
+    "commit",
+    "create-branch",
+    "django-access-review",
+    "doc-coauthoring",
+    "document-api-endpoint",
+    "find-bugs",
+    "gh-review-requests",
+    "gha-security-review",
+    "iterate-pr",
+    "pr-link-issue",
+    "pr-screenshots",
+    "pr-writer",
+    "presentation-creator",
+    "prompt-optimizer",
+    "review-loop",
+    "secret-serialization",
+    "security-model",
+    "seer-pointer",
+    "skill-scanner",
+    "skill-writer",
+    "sred-project-organizer",
+    "sred-work-summary",
+    "triage-frontend-issues",
+    "typing-exclusion-worker"
+   ]
+  },
+  {
+   "title": "sentry-skills",
+   "by": "getsentry",
+   "address": "github.com:getsentry/skills",
+   "path": "",
+   "ref": "6bc9c0e69772c3511c424a063e78f396566927dd",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "security-review"
+   ]
+  },
+  {
+   "title": "audit-context-building",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/audit-context-building",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "audit-context-building"
+   ]
+  },
+  {
+   "title": "building-secure-contracts",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/building-secure-contracts",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "algorand-vulnerability-scanner",
+    "audit-prep-assistant",
+    "cairo-vulnerability-scanner",
+    "code-maturity-assessor",
+    "cosmos-vulnerability-scanner",
+    "guidelines-advisor",
+    "secure-workflow-guide",
+    "solana-vulnerability-scanner",
+    "substrate-vulnerability-scanner",
+    "token-integration-analyzer",
+    "ton-vulnerability-scanner"
+   ]
+  },
+  {
+   "title": "burpsuite-project-parser",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/burpsuite-project-parser",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "burpsuite-project-parser"
+   ]
+  },
+  {
+   "title": "chrome-mcp-troubleshooting",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/chrome-mcp-troubleshooting",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "chrome-mcp-troubleshooting"
+   ]
+  },
+  {
+   "title": "constant-time-analysis",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/constant-time-analysis",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "constant-time-analysis"
+   ]
+  },
+  {
+   "title": "culture-index",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/culture-index",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "interpreting-culture-index"
+   ]
+  },
+  {
+   "title": "cvss-scoring",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/cvss-scoring",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "cvss-scoring"
+   ]
+  },
+  {
+   "title": "devcontainer-setup",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/devcontainer-setup",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "devcontainer-setup"
+   ]
+  },
+  {
+   "title": "differential-review",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/differential-review",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "differential-review"
+   ]
+  },
+  {
+   "title": "firebase-apk-scanner",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/firebase-apk-scanner",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "firebase-apk-scanner"
+   ]
+  },
+  {
+   "title": "gh-cli",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/gh-cli",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "gh-cli"
+   ]
+  },
+  {
+   "title": "dwarf-expert",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/dwarf-expert",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "dwarf-expert"
+   ]
+  },
+  {
+   "title": "entry-point-analyzer",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/entry-point-analyzer",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "entry-point-analyzer"
+   ]
+  },
+  {
+   "title": "mutation-testing",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/mutation-testing",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "mutation-testing"
+   ]
+  },
+  {
+   "title": "patching-bugs",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/patching-bugs",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "implement-patch",
+    "patching-bugs",
+    "prove-patch",
+    "reproduce-bug",
+    "validate-bug"
+   ]
+  },
+  {
+   "title": "post-patch-validation",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/post-patch-validation",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "post-patch-validation"
+   ]
+  },
+  {
+   "title": "property-based-testing",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/property-based-testing",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "property-based-testing"
+   ]
+  },
+  {
+   "title": "regression-hunt",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/regression-hunt",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "adjudicate-regression",
+    "hunt-regressions",
+    "prepare-regression",
+    "regression-hunt",
+    "replay-regression",
+    "report-regressions",
+    "reproduce-regression"
+   ]
+  },
+  {
+   "title": "semgrep-rule-creator",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/semgrep-rule-creator",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "semgrep-rule-creator"
+   ]
+  },
+  {
+   "title": "semgrep-rule-variant-creator",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/semgrep-rule-variant-creator",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "semgrep-rule-variant-creator"
+   ]
+  },
+  {
+   "title": "sharp-edges",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/sharp-edges",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "sharp-edges"
+   ]
+  },
+  {
+   "title": "static-analysis",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/static-analysis",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "codeql",
+    "sarif-parsing",
+    "semgrep"
+   ]
+  },
+  {
+   "title": "spec-to-code-compliance",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/spec-to-code-compliance",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "spec-to-code-compliance"
+   ]
+  },
+  {
+   "title": "testing-handbook-skills",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/testing-handbook-skills",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "address-sanitizer",
+    "aflpp",
+    "atheris",
+    "cargo-fuzz",
+    "constant-time-testing",
+    "coverage-analysis",
+    "fuzzing-dictionary",
+    "fuzzing-obstacles",
+    "harness-writing",
+    "libafl",
+    "libfuzzer",
+    "ossfuzz",
+    "ruzzy",
+    "testing-handbook-generator",
+    "wycheproof"
+   ]
+  },
+  {
+   "title": "trailmark",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/trailmark",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "audit-augmentation",
+    "crypto-protocol-diagram",
+    "diagramming-code",
+    "genotoxic",
+    "graph-evolution",
+    "mermaid-to-proverif",
+    "slicing-code-context",
+    "taint-trace",
+    "trailmark",
+    "trailmark-finding-triage",
+    "trailmark-review-gate",
+    "trailmark-structural",
+    "trailmark-summary",
+    "trailmark-variant-neighborhood",
+    "vector-forge"
+   ]
+  },
+  {
+   "title": "variant-analysis",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/variant-analysis",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "variant-analysis"
+   ]
+  },
+  {
+   "title": "c-review",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/c-review",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "c-review"
+   ]
+  },
+  {
+   "title": "rust-review",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/rust-review",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "rust-review"
+   ]
+  },
+  {
+   "title": "migrate-orjson-to-meteorjson",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/migrate-orjson-to-meteorjson",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "migrate-orjson-to-meteorjson"
+   ]
+  },
+  {
+   "title": "modern-python",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/modern-python",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "modern-python"
+   ]
+  },
+  {
+   "title": "review-walkthrough",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/review-walkthrough",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "review-walkthrough"
+   ]
+  },
+  {
+   "title": "second-opinion",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/second-opinion",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "second-opinion"
+   ]
+  },
+  {
+   "title": "yara-authoring",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/yara-authoring",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "yara-rule-authoring"
+   ]
+  },
+  {
+   "title": "goal-prompt",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/goal-prompt",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "goal-prompt"
+   ]
+  },
+  {
+   "title": "supply-chain-risk-auditor",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/supply-chain-risk-auditor",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "supply-chain-risk-auditor"
+   ]
+  },
+  {
+   "title": "zeroize-audit",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/zeroize-audit",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "zeroize-audit"
+   ]
+  },
+  {
+   "title": "let-fate-decide",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/let-fate-decide",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "let-fate-decide"
+   ]
+  },
+  {
+   "title": "agentic-actions-auditor",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/agentic-actions-auditor",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "agentic-actions-auditor"
+   ]
+  },
+  {
+   "title": "code-improver",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/code-improver",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "code-improver",
+    "pr-improver",
+    "skill-improver"
+   ]
+  },
+  {
+   "title": "fp-check",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/fp-check",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "fp-check"
+   ]
+  },
+  {
+   "title": "dimensional-analysis",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/dimensional-analysis",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "dimensional-analysis"
+   ]
+  },
+  {
+   "title": "vulnerability-triage-brocards",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/vulnerability-triage-brocards",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "vulnerability-triage-brocards"
+   ]
+  },
+  {
+   "title": "github-triage",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/github-triage",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "github-triage"
+   ]
+  },
+  {
+   "title": "open-sourcing",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/open-sourcing",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "open-sourcing"
+   ]
+  },
+  {
+   "title": "writing-lean-proofs",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/writing-lean-proofs",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "writing-lean-proofs"
+   ]
+  },
+  {
+   "title": "modern-cpp",
+   "by": "trailofbits",
+   "address": "github.com:trailofbits/skills",
+   "path": "plugins/modern-cpp",
+   "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "licence": "CC-BY-SA-4.0",
+   "skills": [
+    "modern-cpp"
+   ]
+  },
+  {
+   "title": "Vercel",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/vercel",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "Apache-2.0",
+   "skills": [
+    "agent-browser",
+    "agent-browser-verify",
+    "ai-elements",
+    "ai-gateway",
+    "ai-generation-persistence",
+    "ai-sdk",
+    "auth",
+    "bootstrap",
+    "cdn-caching",
+    "chat-sdk",
+    "cms",
+    "cron-jobs",
+    "deployments-cicd",
+    "email",
+    "env-vars",
+    "eve",
+    "geist",
+    "geistdocs",
+    "investigation-mode",
+    "json-render",
+    "knowledge-update",
+    "marketplace",
+    "micro",
+    "microfrontends",
+    "ncc",
+    "next-cache-components",
+    "next-forge",
+    "next-upgrade",
+    "nextjs",
+    "observability",
+    "payments",
+    "react-best-practices",
+    "routing-middleware",
+    "runtime-cache",
+    "satori",
+    "shadcn",
+    "sign-in-with-vercel",
+    "swr",
+    "turbopack",
+    "turborepo",
+    "v0-dev",
+    "vercel-agent",
+    "vercel-api",
+    "vercel-cli",
+    "vercel-connect",
+    "vercel-firewall",
+    "vercel-flags",
+    "vercel-functions",
+    "vercel-queues",
+    "vercel-sandbox",
+    "vercel-services",
+    "vercel-storage",
+    "verification",
+    "workflow"
+   ]
+  },
+  {
+   "title": "Game Studio",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/game-studio",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "game-playtest",
+    "game-studio",
+    "game-ui-frontend",
+    "phaser-2d-game",
+    "react-three-fiber-game",
+    "sprite-pipeline",
+    "three-webgl-game",
+    "web-3d-asset-pipeline",
+    "web-game-foundations"
+   ]
+  },
+  {
+   "title": "Superpowers",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/superpowers",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "brainstorming",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
+    "writing-skills"
+   ]
+  },
+  {
+   "title": "CircleCI",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/circleci",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "chunk",
+    "circleci-builds",
+    "circleci-cli",
+    "circleci-config"
+   ]
+  },
+  {
+   "title": "Google Drive",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/google-drive",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "google-docs",
+    "google-drive",
+    "google-drive-comments",
+    "google-sheets",
+    "google-slides"
+   ]
+  },
+  {
+   "title": "Notion",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/notion",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "notion-knowledge-capture",
+    "notion-meeting-intelligence",
+    "notion-research-documentation",
+    "notion-spec-to-implementation"
+   ]
+  },
+  {
+   "title": "Cloudflare",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/cloudflare",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "Apache-2.0",
+   "skills": [
+    "agents-sdk",
+    "cloudflare",
+    "wrangler"
+   ]
+  },
+  {
+   "title": "Cloudflare",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/cloudflare",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "building-ai-agent-on-cloudflare",
+    "building-mcp-server-on-cloudflare",
+    "durable-objects",
+    "sandbox-sdk",
+    "web-perf",
+    "workers-best-practices"
+   ]
+  },
+  {
+   "title": "Sentry",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/sentry",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "Apache-2.0",
+   "skills": [
+    "sentry"
+   ]
+  },
+  {
+   "title": "Build iOS Apps",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/build-ios-apps",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "ios-app-intents",
+    "ios-debugger-agent",
+    "ios-ettrace-performance",
+    "ios-memgraph-leaks",
+    "ios-simulator-browser",
+    "swiftui-liquid-glass",
+    "swiftui-performance-audit",
+    "swiftui-ui-patterns",
+    "swiftui-view-refactor"
+   ]
+  },
+  {
+   "title": "Build macOS Apps",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/build-macos-apps",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "appkit-interop",
+    "build-run-debug",
+    "liquid-glass",
+    "packaging-notarization",
+    "signing-entitlements",
+    "swiftpm-macos",
+    "swiftui-patterns",
+    "telemetry",
+    "test-triage",
+    "view-refactor",
+    "window-management"
+   ]
+  },
+  {
+   "title": "Build Web Apps",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/build-web-apps",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "frontend-app-builder",
+    "frontend-testing-debugging",
+    "react-best-practices",
+    "shadcn",
+    "stripe-best-practices",
+    "supabase-postgres-best-practices"
+   ]
+  },
+  {
+   "title": "Build Web Data Visualization",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/build-web-data-visualization",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "accessibility-and-inclusive-visualization",
+    "canvas2d-data-visualization",
+    "d3-data-visualization",
+    "dashboards-and-real-time-visualization",
+    "data-visualization",
+    "gantt-chart-visualization",
+    "geospatial-and-cartographic-visualization",
+    "grammar-of-graphics-and-declarative-visualization",
+    "node-link-and-diagram-layout",
+    "react-and-nextjs-data-visualization",
+    "reports-pdfs-and-slide-automation",
+    "scrollytelling-and-parallax-data-visualization",
+    "statistical-and-uncertainty-visualization",
+    "testing-data-visualizations",
+    "threejs-data-visualization",
+    "typescript-data-visualization-engineering",
+    "uml-and-software-architecture-visualization",
+    "visualization-strategy-and-critique"
+   ]
+  },
+  {
+   "title": "Test Android Apps",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/test-android-apps",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "Apache-2.0",
+   "skills": [
+    "android-emulator-qa"
+   ]
+  },
+  {
+   "title": "Test Android Apps",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/test-android-apps",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "android-performance"
+   ]
+  },
+  {
+   "title": "Zotero",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/zotero",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "zotero"
+   ]
+  },
+  {
+   "title": "Expo",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/expo",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "building-native-ui",
+    "codex-expo-run-actions",
+    "expo-api-routes",
+    "expo-cicd-workflows",
+    "expo-deployment",
+    "expo-dev-client",
+    "expo-module",
+    "expo-tailwind-setup",
+    "expo-ui-jetpack-compose",
+    "expo-ui-swift-ui",
+    "native-data-fetching",
+    "upgrading-expo",
+    "use-dom"
+   ]
+  },
+  {
+   "title": "CodeRabbit",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/coderabbit",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "code-review"
+   ]
+  },
+  {
+   "title": "Remotion",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/remotion",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "remotion-best-practices",
+    "remotion-captions",
+    "remotion-create",
+    "remotion-docs",
+    "remotion-interactivity",
+    "remotion-maps",
+    "remotion-markup",
+    "remotion-multimedia",
+    "remotion-render",
+    "remotion-saas",
+    "remotion-studio",
+    "remotion-upgrade"
+   ]
+  },
+  {
+   "title": "Plugin Eval",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/plugin-eval",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "evaluate-plugin",
+    "evaluate-skill",
+    "improve-skill",
+    "metric-pack-designer",
+    "plugin-eval"
+   ]
+  },
+  {
+   "title": "Temporal",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/temporal",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "temporal-developer",
+    "temporal-ops",
+    "temporal-serverless"
+   ]
+  },
+  {
+   "title": "HyperFrames by HeyGen",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/hyperframes",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "Apache-2.0",
+   "skills": [
+    "gsap",
+    "hyperframes",
+    "hyperframes-cli",
+    "hyperframes-registry",
+    "website-to-hyperframes"
+   ]
+  },
+  {
+   "title": "Supabase",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/supabase",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "supabase",
+    "supabase-postgres-best-practices"
+   ]
+  },
+  {
+   "title": "Twilio Developer Kit",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/twilio-developer-kit",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "conversation-intelligence",
+    "twilio-account-setup",
+    "twilio-agent-augmentation-architect",
+    "twilio-agent-connect",
+    "twilio-ai-agent-architect",
+    "twilio-call-recordings",
+    "twilio-cli-reference",
+    "twilio-compliance-onboarding",
+    "twilio-compliance-traffic",
+    "twilio-conference-calls",
+    "twilio-content-template-builder",
+    "twilio-conversation-orchestrator",
+    "twilio-conversations-classic-api",
+    "twilio-customer-memory",
+    "twilio-customer-support-architect",
+    "twilio-debugging-observability",
+    "twilio-email-deliverability-advisor",
+    "twilio-email-send",
+    "twilio-enterprise-knowledge",
+    "twilio-iam-auth-setup",
+    "twilio-identity-verification-advisor",
+    "twilio-isv-sms-best-practices",
+    "twilio-lookup-phone-intelligence",
+    "twilio-marketing-promotions-advisor",
+    "twilio-messaging-channel-advisor",
+    "twilio-messaging-overview",
+    "twilio-messaging-services",
+    "twilio-messaging-webhooks",
+    "twilio-notifications-alerts-advisor",
+    "twilio-numbers-senders",
+    "twilio-organizations-setup",
+    "twilio-rcs-messaging",
+    "twilio-regulatory-compliance-bundles",
+    "twilio-reliability-patterns",
+    "twilio-security-api-auth",
+    "twilio-security-compliance-hipaa",
+    "twilio-security-hardening",
+    "twilio-send-message",
+    "twilio-sendgrid-account-setup",
+    "twilio-sendgrid-deliverability-advisor",
+    "twilio-sendgrid-email-send",
+    "twilio-sendgrid-email-settings",
+    "twilio-sendgrid-engagement-quality",
+    "twilio-sendgrid-inbound-parse",
+    "twilio-sendgrid-suppressions",
+    "twilio-sendgrid-webhooks",
+    "twilio-sms-send-message",
+    "twilio-taskrouter-routing",
+    "twilio-verify-send-otp",
+    "twilio-voice-conversation-relay",
+    "twilio-voice-outbound-calls",
+    "twilio-voice-twiml",
+    "twilio-webhook-architecture",
+    "twilio-whatsapp-manage-senders",
+    "twilio-whatsapp-send-message"
+   ]
+  },
+  {
+   "title": "OpenAI Developers",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/openai-developers",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "Apache-2.0",
+   "skills": [
+    "build-chatgpt-app",
+    "chatgpt-app-submission"
+   ]
+  },
+  {
+   "title": "Zoom",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/zoom",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "build-zoom-bot",
+    "build-zoom-contact-center-app",
+    "build-zoom-meeting-app",
+    "build-zoom-meeting-sdk-app",
+    "build-zoom-phone-integration",
+    "build-zoom-rest-api-app",
+    "build-zoom-team-chat-app",
+    "build-zoom-video-sdk-app",
+    "build-zoom-virtual-agent",
+    "choose-zoom-approach",
+    "debug-zoom",
+    "debug-zoom-integration",
+    "plan-zoom-integration",
+    "plan-zoom-product",
+    "probe-sdk",
+    "rivet-sdk",
+    "scribe",
+    "setup-zoom-oauth",
+    "setup-zoom-webhooks",
+    "setup-zoom-websockets",
+    "start",
+    "ui-toolkit",
+    "zoom-apps-sdk",
+    "zoom-cobrowse-sdk",
+    "zoom-contact-center-android",
+    "zoom-contact-center-ios",
+    "zoom-contact-center-web",
+    "zoom-general",
+    "zoom-meeting-sdk-android",
+    "zoom-meeting-sdk-electron",
+    "zoom-meeting-sdk-ios",
+    "zoom-meeting-sdk-linux",
+    "zoom-meeting-sdk-macos",
+    "zoom-meeting-sdk-react-native",
+    "zoom-meeting-sdk-unreal",
+    "zoom-meeting-sdk-web",
+    "zoom-meeting-sdk-web-client-view",
+    "zoom-meeting-sdk-web-component-view",
+    "zoom-meeting-sdk-windows",
+    "zoom-oauth",
+    "zoom-rtms",
+    "zoom-video-sdk-android",
+    "zoom-video-sdk-flutter",
+    "zoom-video-sdk-ios",
+    "zoom-video-sdk-linux",
+    "zoom-video-sdk-macos",
+    "zoom-video-sdk-react-native",
+    "zoom-video-sdk-unity",
+    "zoom-video-sdk-web",
+    "zoom-video-sdk-windows",
+    "zoom-virtual-agent-android",
+    "zoom-virtual-agent-ios",
+    "zoom-virtual-agent-web"
+   ]
+  },
+  {
+   "title": "Mixpanel Headless",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/mixpanel-headless",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "dashboard-expert",
+    "mixpanel-auth",
+    "mixpanel-headless-setup",
+    "mixpanelyst"
+   ]
+  },
+  {
+   "title": "NVIDIA",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/nvidia",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "Apache-2.0 AND CC-BY-4.0",
+   "skills": [
+    "aiq-deploy",
+    "aiq-research",
+    "cuopt-user-rules",
+    "dynamo-interconnect-check",
+    "dynamo-router-starter",
+    "nemoclaw-user-get-started",
+    "nvidia-skill-finder",
+    "omniverse-cad-to-simready",
+    "omniverse-realtime-viewer",
+    "omniverse-usd-performance-tuning",
+    "physical-ai-infrastructure-setup-and-resilient-scaling",
+    "physical-ai-neural-reconstruction"
+   ]
+  },
+  {
+   "title": "PostHog",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/posthog",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "posthog"
+   ]
+  },
+  {
+   "title": "Life Sciences NGS Analysis",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/ngs-analysis",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "ngs-amplicon-microbiome",
+    "ngs-analysis-router",
+    "ngs-atacseq-peaks-qc",
+    "ngs-bcl-to-fastq",
+    "ngs-bulk-rnaseq",
+    "ngs-bulk-rnaseq-counts-qc",
+    "ngs-bulk-rnaseq-differential-expression",
+    "ngs-chip-cutrun-peaks-qc",
+    "ngs-dna-germline-variants",
+    "ngs-dna-somatic-variants",
+    "ngs-dna-umi-panel-variants",
+    "ngs-dna-variant-calling",
+    "ngs-epigenomics-peaks",
+    "ngs-fastq-qc",
+    "ngs-runtime-env",
+    "ngs-scrna-seq",
+    "ngs-shotgun-metagenomics",
+    "scrna-seq-qc"
+   ]
+  },
+  {
+   "title": "MagicPath",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/magicpath",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "Unlicense",
+   "skills": [
+    "magicpath"
+   ]
+  },
+  {
+   "title": "Boltz",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/boltz-api-cli",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "MIT",
+   "skills": [
+    "boltz-check-status",
+    "boltz-cli-setup",
+    "boltz-protein-design",
+    "boltz-protein-screen",
+    "boltz-small-molecule-adme",
+    "boltz-small-molecule-design",
+    "boltz-small-molecule-screen",
+    "boltz-structure-and-binding"
+   ]
+  },
+  {
+   "title": "ChatCut",
+   "by": "openai",
+   "address": "github.com:openai/plugins",
+   "path": "plugins/chatcut",
+   "ref": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+   "licence": "GPL",
+   "skills": [
+    "connect-chatcut-desktop"
+   ]
+  }
+ ]
+}

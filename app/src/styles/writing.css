@@ -1,0 +1,176 @@
+/* The field for a wish or a message. It comes with Writing.tsx, so it is only there once a screen has one. */
+
+.writing {
+  padding: var(--s-5) var(--s-4) var(--s-4) var(--s-6);
+  border-radius: var(--r-composer);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  cursor: text;
+}
+
+.writing:focus-within,
+.writing[data-over] {
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+.writing textarea {
+  display: block;
+  width: 100%;
+  min-height: 1.75rem;
+  /* Eight lines, then it scrolls. */
+  max-height: calc(8 * var(--l-read) + 2 * var(--s-1));
+  padding: var(--s-1) 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-read);
+  line-height: var(--l-read);
+  resize: none;
+}
+
+.writing textarea:focus-visible {
+  outline: none;
+}
+
+.writing-held {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin: 0 var(--s-3) var(--s-5) 0;
+}
+
+.writing-held > span {
+  flex: 1 1 14rem;
+}
+
+.writing-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-bottom: var(--s-4);
+}
+
+.writing-files .chip {
+  max-width: min(16rem, 100%);
+  min-width: 0;
+  height: 1.75rem;
+  padding-right: 0;
+  background: var(--hover);
+}
+
+.writing-files .icon-button {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.writing-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  /* The plus stands under the first letter. */
+  margin-left: calc(-1 * var(--s-4));
+}
+
+.writing-reader {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}
+
+.writing-foot > .writing-reader:first-child {
+  padding-left: var(--s-4);
+}
+
+/* The name of a project in it, which is somebody's words. */
+.writing-reader .text-button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.writing-send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control);
+  height: var(--control);
+  border-radius: var(--r-pill);
+  background: var(--solid);
+  color: var(--on-solid);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.writing-send:hover {
+  background: var(--solid-hover);
+}
+
+.writing-send[aria-disabled="true"] {
+  background: var(--hover);
+  color: var(--text-quiet);
+  cursor: default;
+}
+
+/* ── Phone ─────────────────────────────────────────────────────────────────── */
+
+:root[data-view="phone"] {
+  /* Smaller letters make the page of an iPhone jump closer when a field is touched. */
+  .writing textarea {
+    font-size: max(1rem, 1em);
+  }
+
+  .writing-files .chip {
+    height: var(--touch);
+  }
+
+  .writing-files .icon-button {
+    width: var(--touch);
+    height: var(--touch);
+  }
+
+  .writing-send {
+    width: var(--touch);
+    height: var(--touch);
+  }
+
+  /* One line until it is touched. */
+  .writing[data-empty]:not(:focus-within) {
+    display: flex;
+    align-items: center;
+    padding: var(--s-2) var(--s-2) var(--s-2) var(--s-6);
+  }
+
+  .writing[data-empty]:not(:focus-within) .writing-reader {
+    display: none;
+  }
+
+  .writing[data-empty]:not(:focus-within) textarea::placeholder {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* What a slash opens, above the text and as wide as it. */
+.slash {
+  display: flex;
+  flex-direction: column;
+  max-height: min(22rem, 45vh);
+  margin: 0 calc(-1 * var(--s-4)) var(--s-5) calc(-1 * var(--s-6));
+  border-bottom: 1px solid var(--hairline);
+}
+
+.slash > .finder-list {
+  overflow-y: auto;
+}
+
+.slash-foot {
+  flex: none;
+  padding: var(--s-2) var(--s-7) var(--s-4);
+  color: var(--text-quiet);
+  font-size: var(--t-small);
+  line-height: var(--l-small);
+}

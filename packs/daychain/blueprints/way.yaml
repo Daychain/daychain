@@ -1,0 +1,273 @@
+# How work moves in Daychain. docs/the-daychain-way.md gives the reasons.
+#
+# understand and agree happen once for a goal, plan cuts it into tasks, and test
+# to land happen for every task, side by side where tasks do not share files.
+# try and report happen once, on everything together.
+#
+# "x-daychain: step" says which step of Daychain's engine a stage is. For those the
+# engine keeps count and guards the doors. No route leads past check, review or land.
+
+worker: foreman
+start:
+  to:
+    - stage: agree
+      when: The request is small and clear, and it is known what is there already.
+    - stage: understand
+      when: Anything else.
+
+stages:
+  understand:
+    displayName: Understand
+    worker: explorer
+    inputs: The request, in the person's own words.
+    outputs: What is already there, where it is, and what is still unclear.
+    prompt: >-
+      Find out what this product does today that matters for the request, and what
+      will be in the way. If the request is a question, answer it.
+    to:
+      - stage: agree
+        when: Something has to be made or changed.
+      - stage: report
+        when: It was a question, and the answer is there.
+    x-daychain: { step: understand }
+
+  agree:
+    displayName: Agree
+    worker: foreman
+    inputs: The request, and what is already there.
+    outputs: A numbered list of things a person can see the product do, each with the proof it needs.
+    prompt: >-
+      Write down what "done" means. One line for each thing a person using the
+      product will see, with a number and the kind of proof: a picture, a recording,
+      the output of a command. Include what happens when something goes wrong. Leave
+      out how it will be built. Name what you left out of the request, and why.
+    gates:
+      your_yes:
+        prompt: >-
+          Show the list in everyday words, with what it may cost at most. Ask one
+          question: is this what you want?
+        outputs: "'yes', or what has to be different, or 'stop'."
+    to:
+      - stage: plan
+        when: The list is agreed, or nobody has to be asked.
+      - stage: agree
+        when: The person wants something different.
+      - stage: report
+        when: The person wants to stop.
+    x-daychain: { step: agree }
+
+  plan:
+    displayName: Plan
+    worker: planner
+    inputs: The agreed list.
+    outputs: Small tasks. Each names the numbers it serves, the files it may change and the check it has to pass.
+    prompt: >-
+      Cut the work into tasks that someone can finish without asking you. Every
+      number on the list belongs to a task. Two tasks that run side by side never
+      change the same file.
+    to:
+      - stage: test
+        when: The first task changes what the product does.
+      - stage: build
+        when: The first task changes nothing a test could show, such as text.
+    x-daychain: { step: plan }
+
+  test:
+    displayName: Test
+    worker: tester
+    inputs: One task, and the numbers it serves.
+    outputs: Tests that fail now, because the behaviour is missing.
+    prompt: >-
+      Write the tests for this task before the code exists. Run them. They have to
+      fail for the right reason. Whoever writes the code cannot change them.
+    to:
+      - stage: build
+        when: The tests fail because the behaviour is missing.
+      - stage: test
+        when: They pass already or fail for another reason, and there are tries left.
+      - stage: rescue
+        when: The task cannot be tested as it is written, or there are no tries left.
+    x-daychain: { step: test }
+
+  build:
+    displayName: Build
+    worker: coder
+    inputs: One task, its tests, and why an earlier try was sent back.
+    outputs: The change, and a handover that says what is done, what is not, and what was run.
+    prompt: >-
+      Make the smallest change that does the whole task and passes its tests. Leave
+      the tests as they are. If a test or the task is wrong, stop and say which.
+    to:
+      - stage: check
+        when: A change is handed over.
+      - stage: test
+        when: The tests ask for something the task does not say.
+      - stage: take_over
+        when: The coder is stuck, or has no tries left.
+    x-daychain: { step: build }
+
+  take_over:
+    displayName: Take over
+    worker: senior
+    inputs: The task, its tests, and everything that was tried.
+    outputs: The change and a handover, or what is wrong with the task.
+    prompt: >-
+      Others tried this and it was sent back. Find out why before you write
+      anything. Keep the earlier work or replace it, and say which.
+    to:
+      - stage: check
+        when: A change is handed over.
+      - stage: test
+        when: The tests ask for something the task does not say.
+      - stage: rescue
+        when: The task itself is wrong, or there are no tries left.
+    x-daychain: { step: take_over }
+
+  check:
+    displayName: Check
+    description: The engine does this. No model is asked, and no model can say it went well.
+    worker: foreman
+    inputs: The tests and the change, and nothing else its makers left behind.
+    outputs: What each check printed, and whether it passed.
+    prompt: >-
+      Take a clean copy of the branch, add the tests and the change, and run the
+      check of this task and then the full check of the project. Report the result
+      as it is.
+    to:
+      - stage: review
+        when: Every check passed.
+      - stage: build
+        when: A check failed, and the coder has tries left.
+      - stage: take_over
+        when: A check failed, and the coder has no tries left.
+    x-daychain: { step: check }
+
+  review:
+    displayName: Review
+    worker: reviewer
+    inputs: The task, the agreed numbers and the change. Not what its author says about it.
+    outputs: A yes, or findings that each name the place, what goes wrong and an example.
+    prompt: >-
+      Judge this change. You did not write it. Go through every number it serves,
+      then look for what nobody asked about. Refuse only for something that goes
+      wrong, and say everything at once.
+    to:
+      - stage: sign
+        when: It is good, and it touches a sensitive part of the product.
+      - stage: land
+        when: It is good.
+      - stage: build
+        when: It has to be better, and the coder has tries left.
+      - stage: take_over
+        when: It has to be better, and the coder has no tries left.
+    x-daychain: { step: review }
+
+  sign:
+    displayName: Sign
+    worker: signer
+    inputs: The same as the reviewer, and the promises of the project.
+    outputs: A yes that names what was looked at, or a no with an example.
+    prompt: >-
+      This touches a part where a mistake is expensive. Ask what it could cost
+      someone if it is wrong, and try the dangerous cases. Your word lets it in.
+    to:
+      - stage: land
+        when: It may go in.
+      - stage: build
+        when: It has to be better, and the coder has tries left.
+      - stage: take_over
+        when: It has to be better, and the coder has no tries left.
+    x-daychain: { step: sign }
+
+  land:
+    displayName: Land
+    description: The engine does this. It asks the person first, when there is something only a person decides.
+    worker: foreman
+    inputs: A change that passed every check and was judged good.
+    outputs: One merge on the factory's own branch.
+    prompt: >-
+      Run the full check once more if the branch moved. Then merge the tests and the
+      change into the factory's own branch, never into the main one.
+    gates:
+      yours_to_decide:
+        when: >-
+          The change touches the law or a licence, a promise to customers, who may see
+          data, or how the product goes live, or it makes a protection weaker.
+        prompt: >-
+          Say in everyday words what would change and for whom, with your advice
+          first. Ask one question before anything is merged.
+        outputs: "'yes', or 'send back' with a reason."
+    to:
+      - stage: build
+        when: The person sent it back, or newer work changed the same lines.
+      - stage: test
+        when: It is merged, and the next open task changes what the product does.
+      - stage: build
+        when: It is merged, and the next open task changes nothing a test could show.
+      - stage: try
+        when: No task is open any more.
+    x-daychain: { step: land }
+
+  rescue:
+    displayName: Rescue
+    worker: rescuer
+    inputs: The task, every try and every reason it was sent back.
+    outputs: A better task, a smaller one, new tests, a missing insight, or why it is set aside.
+    prompt: >-
+      This failed more than once, so suspect the task and not the people. Is it
+      wrong, too large, already done, or blocked by something else? Choose one way
+      forward. Never make a check, a test or a promise weaker to get there.
+    to:
+      - stage: test
+        when: The task or its tests have to be written again.
+      - stage: build
+        when: The task is right, and what was missing is now said.
+      - stage: test
+        when: The task is set aside, and the next open task changes what the product does.
+      - stage: build
+        when: The task is set aside, and the next open task changes nothing a test could show.
+      - stage: try
+        when: The task is set aside, and no other task is open.
+    x-daychain: { step: rescue }
+
+  try:
+    displayName: Try it
+    worker: user_tester
+    inputs: The agreed list and the running product. Never the source.
+    outputs: For every number a verdict with its proof, and what felt wrong besides.
+    prompt: >-
+      Use the product the way a customer would. Go through the list one by one and
+      keep the proof at the moment that shows it. Say "not proven" when you could not
+      see it. Then try what customers do without thinking.
+    to:
+      - stage: report
+        when: Every number is proven, or nothing more can be tried.
+      - stage: test
+        when: Something does not hold. Its repair is a task of its own.
+      - stage: rescue
+        when: The same thing still does not hold after several repairs.
+    x-daychain: { step: try }
+
+  report:
+    displayName: Report
+    worker: foreman
+    inputs: The list with its proof, what was set aside, and what was decided along the way.
+    outputs: What works now that did not before, what is proven, and what is not.
+    prompt: >-
+      Tell the person what they have now, in their own words. Say plainly what is not
+      proven or was left out, and what was decided without them.
+    gates:
+      go_live:
+        when: >-
+          Something would leave the factory: a push to the main branch or to a server,
+          a release, or a message to people outside.
+        prompt: >-
+          Say what goes out, to whom, and whether it can be taken back. Ask one
+          question before anything leaves.
+        outputs: "'yes', or 'not yet'."
+    to:
+      - stage: agree
+        when: The person wants something more or something different.
+      - stage: end
+        when: The person knows how it went.
+    x-daychain: { step: report }

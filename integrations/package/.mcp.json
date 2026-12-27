@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "daychain": {
+      "type": "stdio",
+      "command": "daychain",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

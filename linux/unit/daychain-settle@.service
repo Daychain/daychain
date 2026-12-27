@@ -1,0 +1,15 @@
+# Finishes or undoes an update or a restore that was interrupted. Runs as administrator, and
+# only when there is one: when the machine starts, and beside every such command, for which
+# end it waits. Written by server:install.
+
+[Unit]
+Description=Finish or undo what was interrupted in Daychain factory %i
+After=daychaind@%i.service
+ConditionPathExists=/var/lib/daychain-admin/%i/update.json
+
+[Service]
+Type=oneshot
+ExecStart=/opt/daychain/bin/daychain server:settle --factory %i
+
+[Install]
+WantedBy=multi-user.target

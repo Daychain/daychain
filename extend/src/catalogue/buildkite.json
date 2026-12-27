@@ -1,0 +1,41 @@
+{
+  "name": "buildkite",
+  "title": "Buildkite",
+  "use": "Agents look why a build failed.",
+  "reads": "Pipelines, builds and their output.",
+  "changes": "As set up here, nothing.",
+  "words": ["ci", "builds", "pipeline", "tests", "logs"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.buildkite.com/direct/readonly"},
+  "asks": [],
+  "signIn": {"kind": "sign_in", "ways": ["browser", "paste"], "scopes": null, "clients": ["registered"]},
+  "tools": {
+    "list_pipelines": {"does": "Lists pipelines", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_pipeline": {"does": "Reads a pipeline", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_builds": {"does": "Lists builds", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_build": {"does": "Reads a build", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_build_failure_summary": {"does": "Reads in short why a build failed", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_jobs": {"does": "Lists jobs", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_job": {"does": "Reads a job", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "read_logs": {"does": "Reads the output of a job", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_annotations": {"does": "Reads notes on a build", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "compare_builds": {"does": "Compares two builds", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_failed_executions": {"does": "Reads tests that failed", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "create_build": {"does": "Starts a build", "effect": "change", "heavy": true, "about": "release", "on": false},
+    "cancel_build": {"does": "Stops a build", "effect": "change", "heavy": true, "about": "release", "on": false},
+    "create_pipeline": {"does": "Makes a pipeline", "effect": "change", "heavy": true, "about": "operations", "on": false},
+    "create_annotation": {"does": "Writes a note on a build", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "get_cluster_secret": {"does": "Reads about a secret of a cluster", "effect": "read", "heavy": false, "about": "data_policy", "on": false}
+  },
+  "strangers": true,
+  "licence": "MIT",
+  "mind": [
+    "\"readonly\" in the address means that Buildkite itself refuses changes.",
+    "The output of a build can hold anything that a program printed."
+  ],
+  "sources": [
+    "https://buildkite.com/docs/apis/mcp-server/remote/configuring-ai-tools",
+    "https://buildkite.com/docs/apis/mcp-server/tools"
+  ],
+  "tried": null
+}

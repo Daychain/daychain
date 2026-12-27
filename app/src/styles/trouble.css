@@ -1,0 +1,14 @@
+/* Several troubles below each other. It comes with Trouble.tsx, so it is only there once a screen has one. */
+
+.troubles {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.troubles > .alone {
+  margin: 0;
+}
+
+.trouble-none {
+  color: var(--text-meta);
+}

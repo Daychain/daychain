@@ -1,0 +1,1 @@
+{ "name": "letters", "private": true, "license": "Apache-2.0", "type": "module", "scripts": { "start": "bun web.ts", "worker": "bun worker.ts", "change": "bun change.ts" } }

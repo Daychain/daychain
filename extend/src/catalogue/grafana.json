@@ -1,0 +1,57 @@
+{
+  "name": "grafana",
+  "title": "Grafana",
+  "use": "Agents look at numbers and logs of your running product, on your own Grafana.",
+  "reads": "Dashboards, numbers, logs and incidents that the key can see.",
+  "changes": "As set up here, nothing.",
+  "words": ["metrics", "logs", "prometheus", "loki", "monitoring", "dashboards", "incidents"],
+  "kind": "image",
+  "start": {
+    "url": "https://{host}",
+    "image": {"name": "grafana/mcp-grafana@sha256:83f3c84493fe1c5b1edb49d46ca8b71d22154674dde2ba7d9e064ae27a004088", "command": ["-t", "stdio", "--disable-write"], "base": {"env": "GRAFANA_URL", "url": "https://{host}"}}
+  },
+  "asks": [{"name": "host", "label": "The address of your Grafana", "example": "grafana.example.com"}],
+  "signIn": {
+    "kind": "key",
+    "suggest": "GRAFANA",
+    "put": {"header": "authorization", "before": "Bearer "},
+    "url": "https://{host}/org/serviceaccounts",
+    "steps": ["Make a service account with the role \"Viewer\".", "Add a token to it, with an end date."],
+    "check": {"method": "GET", "url": "https://{host}/api/org"}
+  },
+  "tools": {
+    "search_dashboards": {"does": "Searches dashboards", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_dashboard_summary": {"does": "Reads a dashboard in short", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_dashboard_panel_queries": {"does": "Reads what a dashboard asks for", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_datasources": {"does": "Lists data sources", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "query_prometheus": {"does": "Asks for numbers with PromQL", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_prometheus_metric_names": {"does": "Lists the names of numbers", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_prometheus_label_values": {"does": "Lists values of a label", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "query_loki_logs": {"does": "Reads logs with LogQL", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_loki_label_names": {"does": "Lists labels of logs", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "query_loki_stats": {"does": "Says how many logs there are", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "list_incidents": {"does": "Lists incidents", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_incident": {"does": "Reads an incident", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "query_datasource": {"does": "Asks any data source", "effect": "read", "heavy": false, "about": "data_policy", "on": false},
+    "update_dashboard": {"does": "Changes a dashboard", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "create_folder": {"does": "Makes a folder", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "create_datasource": {"does": "Makes a data source", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "update_datasource": {"does": "Changes a data source", "effect": "change", "heavy": true, "about": "data_policy", "on": false},
+    "create_incident": {"does": "Opens an incident", "effect": "change", "heavy": true, "about": "operations", "on": false},
+    "update_incident": {"does": "Changes an incident", "effect": "change", "heavy": true, "about": "operations", "on": false},
+    "add_activity_to_incident": {"does": "Writes on an incident", "effect": "change", "heavy": true, "about": "operations", "on": false}
+  },
+  "strangers": true,
+  "licence": "Apache-2.0",
+  "mind": [
+    "Its program runs in a sealed container on your machine and reaches only your Grafana. The key is added on the way out.",
+    "A Grafana in your own network has to be opened by the owner of the machine first, under \"inside\".",
+    "Logs can hold data of your customers, and text by visitors.",
+    "This is version 2.10.0 of 18 December 2026."
+  ],
+  "sources": [
+    "https://github.com/grafana/mcp-grafana",
+    "https://hub.docker.com/r/grafana/mcp-grafana"
+  ],
+  "tried": null
+}

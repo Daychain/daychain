@@ -1,0 +1,12 @@
+{
+  "name": "todo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.2" },
+  "bin": { "todo": "bin/todo.js" },
+  "scripts": {
+    "start": "node bin/todo.js",
+    "test": "node --test"
+  }
+}

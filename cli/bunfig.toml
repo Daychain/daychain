@@ -1,0 +1,5 @@
+# bin/daychain names this file, so that Bun does not look for one in the folder it is started in.
+# Only settings for the tests belong here.
+
+[test]
+preload = ["./test/clean.ts"]

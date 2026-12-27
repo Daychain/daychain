@@ -1,0 +1,213 @@
+/* For you. It comes with ForYou.tsx, so it is only there once the page is. */
+
+.foryou {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.foryou-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.foryou-scroll:focus-visible {
+  outline: none;
+}
+
+/* Wide enough for a list and a question beside each other, and no wider: a time has to be read with its line. */
+.foryou .page {
+  max-width: calc(1.3 * var(--w-text) + 2 * var(--s-10));
+}
+
+.foryou-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  margin-bottom: var(--s-8);
+}
+
+/* On a phone the parts are wider than the page. They scroll by themselves, and the page does not. */
+.foryou-segments {
+  max-width: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.foryou-segments .segmented {
+  flex-wrap: nowrap;
+  max-width: none;
+}
+
+.foryou-segments .segment {
+  flex: none;
+}
+
+.foryou-parts .field-line {
+  flex: 0 1 14rem;
+}
+
+.foryou-note {
+  max-width: 38rem;
+  margin-top: var(--s-7);
+  color: var(--text-meta);
+}
+
+.foryou-first {
+  margin: 0 0 var(--s-7);
+}
+
+.foryou-mine {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.foryou-new {
+  margin-left: var(--s-2);
+  color: var(--text-meta);
+  font-size: var(--t-small);
+  font-weight: 400;
+}
+
+.foryou-more {
+  margin-top: var(--s-5);
+}
+
+/* In a narrow list the time and what can be done stand below the words and not beside them. */
+.foryou-when {
+  display: none;
+}
+
+@container (max-width: 34rem) {
+  .foryou-when {
+    display: inline;
+  }
+
+  .foryou-parts .field-line {
+    flex: 1 1 100%;
+  }
+
+  .foryou .row-line {
+    flex-wrap: wrap;
+  }
+
+  .foryou .row-full {
+    flex-basis: 100%;
+  }
+
+  .foryou .row-end {
+    display: none;
+  }
+
+  .foryou .row-act {
+    margin: calc(-1 * var(--s-5)) 0 var(--s-2);
+    /* Under the words: the button has as much room at its side as the row has. */
+    padding-left: calc(var(--s-5) + 0.875rem);
+  }
+
+  .foryou .row-line:has(.row-lead > .face) .row-act {
+    padding-left: calc(var(--s-5) + 1.75rem);
+  }
+}
+
+/* ── The list and the question beside each other ───────────────────────────── */
+
+.foryou-beside {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.9fr);
+  gap: var(--s-10);
+  align-items: start;
+}
+
+.foryou-list {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.foryou-list .row-line {
+  border: 1px solid transparent;
+}
+
+.foryou-list .foryou-missing {
+  margin: var(--s-5) 0;
+}
+
+.foryou-list .row-line[data-selected] {
+  border-color: var(--border-strong);
+}
+
+/* The question stays in view while a long list goes by. */
+.foryou-beside > .ask {
+  position: sticky;
+  top: var(--s-6);
+}
+
+/* ── What is not on the page ───────────────────────────────────────────────── */
+
+.foryou-missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  margin: var(--s-6) 0;
+  color: var(--text-subtle);
+}
+
+.foryou-missing > span {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.foryou-missing b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* In a narrow room there is no place for the button at the end. It stands under the words. */
+@container (max-width: 34rem) {
+  .foryou-missing {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .foryou-missing > .mark {
+    margin-top: var(--s-2);
+  }
+
+  .foryou-missing .button {
+    grid-column: 2;
+    justify-self: start;
+    margin-left: calc(-1 * var(--s-5));
+  }
+}
+
+/* ── Another answer ────────────────────────────────────────────────────────── */
+
+.foryou-correct {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.foryou-correct h3 {
+  font-size: var(--t-read);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.foryou-correct p {
+  color: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.foryou-correct p b {
+  color: var(--text);
+  font-weight: 500;
+}

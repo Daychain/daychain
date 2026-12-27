@@ -1,0 +1,30 @@
+{
+  "name": "aws-knowledge",
+  "title": "AWS documentation",
+  "use": "Agents read the official documentation of Amazon Web Services and look up what exists in which region.",
+  "reads": "Public pages of AWS.",
+  "changes": "Nothing.",
+  "words": ["documentation", "docs", "amazon", "cloud", "aws"],
+  "kind": "remote",
+  "start": {"url": "https://knowledge-mcp.global.api.aws"},
+  "asks": [],
+  "signIn": {"kind": "none"},
+  "tools": {
+    "aws___search_documentation": {"does": "Searches the documentation", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "aws___read_documentation": {"does": "Reads pages", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "aws___list_regions": {"does": "Lists the regions", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "aws___get_regional_availability": {"does": "Says what exists in a region", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "aws___retrieve_skill": {"does": "Reads step-by-step instructions of AWS for agents", "effect": "read", "heavy": false, "about": "engineering", "on": false}
+  },
+  "strangers": false,
+  "licence": null,
+  "mind": [
+    "It answers from public pages. The words of the question go there.",
+    "It limits how many calls come from one address.",
+    "Its instructions for agents are off, because skills come in through a list of their own."
+  ],
+  "sources": [
+    "https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server"
+  ],
+  "tried": {"at": "2026-12-27", "version": "AWSKnowledgeMCP 1.0.0", "what": "called"}
+}

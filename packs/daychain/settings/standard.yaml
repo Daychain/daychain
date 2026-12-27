@@ -1,0 +1,43 @@
+# Daychain's defaults. Change one by writing it in your own factory.yaml.
+
+# Closed. To open an address, write in factory.yaml:
+#   networkPolicy: { allowedHosts: [registry.npmjs.org] }
+networkPolicy: {}
+
+x-daychain:
+  # The factory merges here, never into your main branch.
+  branch: agents
+
+  # other-model: nobody is judged by the model that did the work.
+  # same-model: allowed, with a fresh start and without the author's story.
+  judges: other-model
+
+  # Dollars per day, goal and task, and the part of a day for skills it makes for itself. Subscriptions
+  # count at list price. Without a known price, dayMinutes is the limit: minutes of model time in a day.
+  budgets: { dayUsd: 20, goalUsd: 10, taskUsd: 2, extendUsd: 2, dayMinutes: 480, attemptMinutes: 30, attemptTurns: 80 }
+
+  # slots: sessions at the same time. scopeGrowth: how much a goal may grow before you are asked.
+  limits: { slots: 2, attemptsPerModel: 3, fixRounds: 3, rescueRounds: 2, scopeGrowth: 0.5, diffLines: 800 }
+
+  # When a cheaper model is good enough, and how often another one gets a chance.
+  routing: { threshold: 0.7, minSamples: 20, explore: 0.1 }
+
+  # intake: whether a report from outside becomes work. lesson: whether a lesson from past work is used.
+  # extend: whether a skill it made and tried is used. What reaches something new always asks you.
+  # Your other decisions are gates in the blueprint.
+  autonomy: { intake: ask, lesson: auto, extend: auto }
+
+  # Skills that nobody is offered, by name. Their text stays where it is.
+  skills: { off: [] }
+
+  paths:
+    # A change here also needs the signer.
+    sensitive: ["**/{auth,login,payment,payments,billing,migrations}/**"]
+    # No agent may change these.
+    locked: []
+    # What customers were promised. Only a person changes it.
+    promises: []
+    # Several tasks may edit these at the same time.
+    shared: []
+    # A change that stays inside these needs no test first.
+    untested: ["**/*.md"]

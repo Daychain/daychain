@@ -1,0 +1,34 @@
+{
+  "name": "figma",
+  "title": "Figma",
+  "use": "Agents read a design: its layers, sizes, colours and a picture of it.",
+  "reads": "Files that the person who signs in can open.",
+  "changes": "Nothing. Drawing in Figma is off.",
+  "words": ["design", "ui", "mockup", "screenshot", "components", "colours"],
+  "kind": "remote",
+  "start": {"url": "https://mcp.figma.com/mcp"},
+  "asks": [],
+  "signIn": {"kind": "sign_in", "ways": ["browser", "paste"], "scopes": ["mcp:connect"], "clients": ["registered"]},
+  "tools": {
+    "get_design_context": {"does": "Reads a design with code for it", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_metadata": {"does": "Lists the layers of a design", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_screenshot": {"does": "Takes a picture of a design", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_variable_defs": {"does": "Reads colours, sizes and styles", "effect": "read", "heavy": false, "about": "engineering", "on": true},
+    "get_figjam": {"does": "Reads a FigJam board", "effect": "read", "heavy": false, "about": "engineering", "on": false},
+    "get_libraries": {"does": "Lists libraries", "effect": "read", "heavy": false, "about": "engineering", "on": false},
+    "use_figma": {"does": "Draws in a file", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "create_new_file": {"does": "Makes a file", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "upload_assets": {"does": "Puts pictures into a file", "effect": "change", "heavy": false, "about": "operations", "on": false},
+    "generate_image": {"does": "Lets Figma make a picture", "effect": "change", "heavy": true, "about": "spend_limit", "on": false}
+  },
+  "strangers": true,
+  "licence": null,
+  "mind": [
+    "How many calls it allows depends on your plan.",
+    "Pictures are named in the answer but not handed to the agent yet."
+  ],
+  "sources": [
+    "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/"
+  ],
+  "tried": null
+}

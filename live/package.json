@@ -1,0 +1,17 @@
+{
+  "name": "@daychain/live",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contract": "./contract.ts",
+    "./keeper": "./src/keeper/main.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "try": "bun bin/try.ts",
+    "typecheck": "../engine/node_modules/.bin/tsc --noEmit"
+  }
+}
